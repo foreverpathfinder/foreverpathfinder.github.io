@@ -32,6 +32,9 @@ const OUT = path.join(__dirname, '../data/worldmap.json');
       if (!a.some(t => t[1] === p.side && Math.hypot(t[2] + ox - p.x, t[3] + oy - p.y) < 60)) a.push([p.name, p.side, ...P(p.x, p.y)]); });
     M.prof = {};
     pois(/^profession-trainer-/).forEach(p => (M.prof[p.category.slice(19)] = M.prof[p.category.slice(19)] || []).push([p.name, p.side, ...P(p.x, p.y)]));
+    // trainer dentro i dungeon (Twinmap, dungeon-trainers.ts), che Wowhead non ha: Annora (Enchanting fino ad Artisan, l'unica per Artisan) a Uldaman,
+    // al punto dell'ingresso sul retro da cui si arriva (Badlands 65.2 43.5, entrances.json; uimaps.json: 6604 + 2388 × 0.652, 11798 + 1592 × 0.435)
+    if (c.key === 'eastern-kingdoms') (M.prof.enchanting = M.prof.enchanting || []).push(['Annora', 0, 8161, 12491]);
     M.inn = pois('innkeeper').map(p => [p.name, p.side, ...P(p.x, p.y)]);
     M.boat = pois(/^(ship|zeppelin|tram)$/).map(p => [p.name, p.category, p.side, ...P(p.x, p.y)]);
     M.quests = pois(/quest-giver$/).map(p => [p.name, p.side, ...P(p.x, p.y), (p.quests || []).map(q => q[1] + ' (' + q[2] + ')').slice(0, 4).join(', ')]);

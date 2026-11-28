@@ -296,9 +296,9 @@ function renderClass(){
 var PSEC=['Cooking','First Aid','Fishing'],PCUR;
 function pby(n){return (D.profs?D.profs.professions:[]).filter(function(p){return p.name===n})[0]}
 // trainer della profession più vicino; adv = per un grado dopo Apprentice (niente trainer che insegnano solo Apprentice)
-// adv: true = dopo Apprentice; 2/3/4 = grado da imparare (Journeyman, Expert, Artisan): solo chi lo insegna (trainerMax, dal titolo dell'NPC), se c'è
+// adv: true = dopo Apprentice; 2/3/4 = grado da imparare (Journeyman, Expert, Artisan): solo chi lo insegna (trainerMax, dai dati del gioco via Twinmap), se c'è
 function ptrain(p,x,y,adv){var q=pby(p),ap=adv&&q&&q.apprentice||[],tm=q&&q.trainerMax,L=(D.map.prof[pkey(p)]||[]).filter(function(t){return ap.indexOf(t[0])<0});
- if(tm&&adv>2){var K=L.filter(function(t){return (tm[t[0]]||0)>=adv});if(K.length)L=K}return near(L,x,y)}
+ if(tm&&adv>1){var K=L.filter(function(t){return (tm[t[0]]||0)>=adv});if(K.length)L=K}return near(L,x,y)}
 var RANKN={Journeyman:2,Expert:3,Artisan:4};
 function renderProf(){var P=CL.professions,X=D.profs;
  $('profc').innerHTML='<div class="card"><h3>Main: gold subito</h3><p>'+(P.gold||C.profGold)+'</p></div><div class="card"><h3>Main: più forza in leveling</h3><p>'+P.power+'</p></div><div class="card"><h3>Il consiglio per il '+CL.name+'</h3><p>'+P.advice+(X&&X.classPicks&&X.classPicks[S.c]?'<br>'+X.classPicks[S.c]:'')+'</p></div>';

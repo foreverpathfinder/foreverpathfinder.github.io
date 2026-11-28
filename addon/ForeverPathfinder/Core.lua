@@ -2605,7 +2605,7 @@ nearestTrainer = function(prof, adv)
     end
     return best or any
   end
-  return type(adv) == "number" and adv > 2 and pick(adv) or pick(nil)
+  return type(adv) == "number" and adv > 1 and pick(adv) or pick(nil)
 end
 -- al massimo del grado (75, 150, 225) una riga in chat, una volta per profession e grado: cosa imparare e da chi
 local function capCheck()
