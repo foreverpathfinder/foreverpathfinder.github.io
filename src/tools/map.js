@@ -22,15 +22,28 @@ const OUT = path.join(__dirname, '../data/worldmap.json');
     // ox/oy: posizione del continente nella tela del mondo (per mostrarli tutti insieme); tiles: tessere esistenti per zoom → riga → [[col0,col1]]
     const tiles = {};
     Object.entries(D.manifest.continents[c.key].zooms).forEach(([z, v]) => { tiles[z] = {}; Object.entries(v.rows).forEach(([row, r]) => tiles[z][row] = r); });
-    // Forever ha spostato il bordo ovest di Redridge di 110,4 yard verso est (Classic −1570,83 → −1681,25 nei file del gioco): Wowhead mette
-    // ancora NPC e mob con le coordinate di zona del Classic, 106 pixel troppo a est. QuestieDB e il nodo di volo di Lakeshire (dati del gioco)
-    // concordano (verifica del 28 nov). Solo questi: altri NPC di Redridge (Yorus Barleybrew, Matthew Hooper, Guard Parker…) Wowhead li ha già giusti.
-    // Luoghi e zone di Wowhead sono giusti. Se Wowhead li corregge, il confronto con QuestieDB li darà spostati di 5,1 verso ovest: toglili da qui.
-    const RR = new Set(['Alma Jainrose', 'Ariena Stormfeather', 'Bailiff Conacher', 'Barkeep Daniels', 'Chef Breanna', 'Corporal Keeshan', 'Crystal Boughman', 'Darcy',
-      'Deputy Feldon', 'Dockmaster Baren', 'Dorin Songblade', 'Foreman Oslow', 'Guard Berton', 'Guard Howe', 'Innkeeper Brianna', 'Lucius', 'Magistrate Solomon',
-      'Marshal Marris', 'Martie Jainrose', 'Shawn', 'Verner Osgood', 'Wiley the Black', 'Wilma Ranthal']);
-    const rr = (D.places.find(p => p.uiMap === 1433 && p.rect) || {}).rect, inRR = p => rr && p.x >= rr[0][0] && p.x <= rr[1][0] && p.y >= rr[0][1] && p.y <= rr[1][1];
-    const npcs = cat => pois(cat).map(p => RR.has(p.name) && inRR(p) ? { ...p, x: p.x - 106 } : p);
+    // Zone rimappate in Forever: in % della zona, Classic → Forever x' = a·x + b, y' = c·y + d (t = [a, b, c, d], stimata da QuestieDB confrontando lo
+    // stesso NPC nel database del Classic e in quello di Forever: residuo 0; per Stormwind la conferma il nodo di volo del gioco, per Redridge quello di
+    // Lakeshire). Wowhead ha alcuni NPC e mob ancora al Classic (Redridge: va applicata t) e altri convertiti due volte (Stormwind, Mulgore, Eastern
+    // Plaguelands: va tolta una t; es. Dane Lindgren 57.4 16.3 → 64.1 37.0 → 69.2 53.2). Solo i nomi trovati così (verifiche del 28 e 29 nov):
+    // gli altri NPC di queste zone Wowhead li ha giusti. Se Wowhead li corregge, il confronto con QuestieDB li darà di nuovo spostati: toglili da qui.
+    // ponytail: per nome dentro il rettangolo della zona; un mob con più punti nella stessa zona li sposterebbe tutti.
+    const REMAP = {
+      1433: { t: [1, -5.09, 1, 0], classic: true, names: ['Alma Jainrose', 'Ariena Stormfeather', 'Bailiff Conacher', 'Barkeep Daniels', 'Chef Breanna', 'Corporal Keeshan',
+        'Crystal Boughman', 'Darcy', 'Deputy Feldon', 'Dockmaster Baren', 'Dorin Songblade', 'Foreman Oslow', 'Guard Berton', 'Guard Howe', 'Innkeeper Brianna', 'Lucius',
+        'Magistrate Solomon', 'Marshal Marris', 'Martie Jainrose', 'Shawn', 'Verner Osgood', 'Wiley the Black', 'Wilma Ranthal'] },
+      1453: { t: [0.774, 19.68, 0.774, 24.434], names: ['Bartleby', 'Betty Quin', 'Borgus Steelhand', 'Dane Lindgren', 'Dashel Stonefist', 'Donyal Tovald',
+        'General Marcus Jonathan', 'High Sorcerer Andromath', 'Major Mattingly', 'Orphan Matron Nightingale', 'Osric Strang', 'Randal Worth', 'Rema Schneider', 'Shylamiir',
+        'Simon Tanner', 'Sprite Jumpsprocket'] },
+      1412: { t: [0.835, 7.004, 0.835, 13.155], names: ['Antur Fallow', 'Baine Bloodhoof', 'Battleboar', 'Brave Windfeather', 'Chaw Stronghide', 'Flatland Cougar',
+        'Flatland Prowler', 'Krang Stonehoof', 'Mountain Cougar', 'Plainstrider', 'Prairie Wolf', 'Prairie Wolf Alpha', 'Pyall Silentstride', 'Twizwick Sprocketgrind',
+        'Uthan Stillwater', 'Vira Younghoof', 'Yaw Sharpmane', 'Yonn Deepcut', 'Zarlman Two-Moons'] },
+      1423: { t: [0.9, -1.647, 0.9, -3.779], names: ['Anthion Harmon', 'Argent Medic'] } };
+    const remap = p => { for (const [u, m] of Object.entries(REMAP)) { const rc = (D.places.find(q => q.uiMap === +u && q.rect) || {}).rect; if (!rc || !m.names.includes(p.name)) continue;
+      const w = rc[1][0] - rc[0][0], h = rc[1][1] - rc[0][1], px = (p.x - rc[0][0]) / w * 100, py = (p.y - rc[0][1]) / h * 100; if (px < 0 || px > 100 || py < 0 || py > 100) continue;
+      const [a, b, c, d] = m.t, nx = m.classic ? a * px + b : (px - b) / a, ny = m.classic ? c * py + d : (py - d) / c;
+      return { ...p, x: rc[0][0] + nx / 100 * w, y: rc[0][1] + ny / 100 * h }; } return p; };
+    const npcs = cat => pois(cat).map(remap);
     const M = out.continents[c.key] = { w: c.width, h: c.height, ox: c.canvasX, oy: c.canvasY, tiles };
     M.zones = D.places.filter(p => p.kind === 'zone' && inC(p.x, p.y)).map(p => [p.name, p.levels || '', ...P(p.x, p.y)]);
     M.places = D.places.filter(p => p.kind !== 'zone' && inC(p.x, p.y)).map(p => [p.name, p.kind, p.side || 0, ...P(p.x, p.y)]);
