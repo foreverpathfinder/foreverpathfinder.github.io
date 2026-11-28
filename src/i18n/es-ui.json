@@ -172,7 +172,6 @@
 ["'Pet da tame'","'Mascotas domables'"],
 ["Sulla tua rotta</span>","En tu ruta</span>"],
 ["' ★ nuovo'","' ★ nuevo'"],
-["' · Ingresso: '","' · Entrada: '"],
 ["'<br>Livelli '","'<br>Niveles '"],
 ["'</b><br>Livelli '","'</b><br>Niveles '"],
 ["<b class=\"t\">Tappa '+(i+1)+' di '+steps.length+' · livelli '","<b class=\"t\">Etapa '+(i+1)+' de '+steps.length+' · niveles '"],

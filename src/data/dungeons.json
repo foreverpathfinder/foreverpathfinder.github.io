@@ -1496,7 +1496,7 @@
      ]
     ]
    },
-   "e": "Valley of Spears, Desolace: l’ingresso (29.1 62.5) porta nelle grotte esterne; tre portali (viola, arancione e, con lo Scepter of Celebras, quello interno).",
+   "e": "Valley of Spears, Desolace: l’ingresso (29.1 62.5) porta nelle grotte esterne; tre portali: viola (30.2 54.5), arancione (36.0 64.1) e, con lo Scepter of Celebras, quello interno.",
    "v": {
     "A": [
      "go",
@@ -2062,7 +2062,7 @@
      ]
     ]
    },
-   "e": "Feralas, a nord-est di Camp Mojache (59.2 45.1, accanto alla meeting stone); porte delle ali: North 62.5 24.9, West 60.3 30.2, East 64.8 30.2. East si apre dal cortile centrale o da Eldreth Row; West e North dal cortile, con la Crescent Key.",
+   "e": "Feralas, a nord-est di Camp Mojache (59.2 45.1, accanto alla meeting stone); porte delle ali: North 62.5 24.9, West 60.3 30.2, East 64.8 30.2, più l’ingresso est sul retro vicino a Lariss Pavilion (76.4 35.9). East si apre dal cortile centrale o da Eldreth Row; West e North dal cortile, con la Crescent Key.",
    "k": {
     "A": "Crescent Key: la lascia Pusillin in Dire Maul East; apre West e North.",
     "H": "Crescent Key: la lascia Pusillin in Dire Maul East; apre West e North."

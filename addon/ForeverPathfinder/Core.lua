@@ -67,7 +67,7 @@ local TT = {
     qOff = "Questie non è attivo: spunte automatiche, mappa e schede delle quest passano da Questie.", qSync = "Spuntate %d voci già fatte (quest consegnate, spell già apprese o talenti spesi).",
     ofa = "Apri in OneForAll", ofaTip = "Carica questa build (fino al 60) nel calcolatore dei talenti di OneForAll",
     ofaFail = "OneForAll non ha caricato la build da solo: copiala con Ctrl+C e incollala in Import.",
-    dgMap = "Ingresso", dgMapTip = "Apre la mappa del mondo sull'ingresso, con il segnaposto", dgMapMU = "Clic sull'icona d'ingresso di MapUtils: si apre la mappa interna del dungeon",
+    dgMap = "Ingresso", dgTrainer = "Trainer di %s", dgMapTip = "Apre la mappa del mondo sull'ingresso, con il segnaposto", dgMapMU = "Clic sull'icona d'ingresso di MapUtils: si apre la mappa interna del dungeon",
     dgLoot = "Boss e loot", dgLootTip = "Apre il dungeon in OneForAll (boss, loot, quest)",
     dbgSpell = "Spell nel libro: %d · voce Trainer %s, mancano: %s",
     dbgAddons = "Addon collegati: Questie %s · OneForAll %s · MapUtils %s",
@@ -131,7 +131,7 @@ local TT = {
     qOff = "Questie is not active: automatic ticks, map and quest details go through Questie.", qSync = "Ticked %d items already done (quests turned in, spells already learned or talents spent).",
     ofa = "Open in OneForAll", ofaTip = "Loads this build (up to 60) into OneForAll's talent calculator",
     ofaFail = "OneForAll did not load the build by itself: copy it with Ctrl+C and paste it into Import.",
-    dgMap = "Entrance", dgMapTip = "Opens the world map on the entrance, with the waypoint", dgMapMU = "Click MapUtils' entrance icon: the dungeon's own map opens",
+    dgMap = "Entrance", dgTrainer = "%s Trainer", dgMapTip = "Opens the world map on the entrance, with the waypoint", dgMapMU = "Click MapUtils' entrance icon: the dungeon's own map opens",
     dgLoot = "Bosses and loot", dgLootTip = "Opens the dungeon in OneForAll (bosses, loot, quests)",
     dbgSpell = "Spells in the spellbook: %d · Trainer item %s, missing: %s",
     dbgAddons = "Linked addons: Questie %s · OneForAll %s · MapUtils %s",
@@ -195,7 +195,7 @@ local TT = {
     qOff = "Questie no está activo: las marcas automáticas, el mapa y los detalles de las misiones pasan por Questie.", qSync = "Marcadas %d tareas ya hechas (misiones entregadas, hechizos ya aprendidos o talentos gastados).",
     ofa = "Abrir en OneForAll", ofaTip = "Carga esta build (hasta el 60) en la calculadora de talentos de OneForAll",
     ofaFail = "OneForAll no ha cargado la build solo: cópiala con Ctrl+C y pégala en Import.",
-    dgMap = "Entrada", dgMapTip = "Abre el mapa del mundo en la entrada, con el punto", dgMapMU = "Haz clic en el icono de entrada de MapUtils: se abre el mapa de la mazmorra",
+    dgMap = "Entrada", dgTrainer = "Entrenador de %s", dgMapTip = "Abre el mapa del mundo en la entrada, con el punto", dgMapMU = "Haz clic en el icono de entrada de MapUtils: se abre el mapa de la mazmorra",
     dgLoot = "Jefes y botín", dgLootTip = "Abre la mazmorra en OneForAll (jefes, botín, misiones)",
     dbgSpell = "Hechizos en el libro: %d · Tarea del entrenador %s, faltan: %s",
     dbgAddons = "Addons enlazados: Questie %s · OneForAll %s · MapUtils %s",
@@ -259,7 +259,7 @@ local TT = {
     qOff = "Questie n’est pas actif : les coches automatiques, la carte et les détails des quêtes passent par Questie.", qSync = "%d tâches déjà faites cochées (quêtes rendues, sorts déjà appris ou talents dépensés).",
     ofa = "Ouvrir dans OneForAll", ofaTip = "Charge ce build (jusqu’au 60) dans le calculateur de talents de OneForAll",
     ofaFail = "OneForAll n’a pas chargé le build tout seul : copiez-le avec Ctrl+C et collez-le dans Import.",
-    dgMap = "Entrée", dgMapTip = "Ouvre la carte du monde sur l’entrée, avec le repère", dgMapMU = "Cliquez sur l’icône d’entrée de MapUtils : la carte du donjon s’ouvre",
+    dgMap = "Entrée", dgTrainer = "Trainer de %s", dgMapTip = "Ouvre la carte du monde sur l’entrée, avec le repère", dgMapMU = "Cliquez sur l’icône d’entrée de MapUtils : la carte du donjon s’ouvre",
     dgLoot = "Boss et butin", dgLootTip = "Ouvre le donjon dans OneForAll (boss, butin, quêtes)",
     dbgSpell = "Sorts dans le grimoire : %d · Tâche du Trainer %s, manquants : %s",
     dbgAddons = "Addons liés : Questie %s · OneForAll %s · MapUtils %s",
@@ -1145,7 +1145,7 @@ local function dgFind(title) -- il nome più lungo con cui comincia il titolo ("
   if not DPOS or DPOS.lang ~= LANG then -- più voci con lo stesso nome = più ingressi (la prima è la principale): ognuna li ha tutti in .all
     DPOS = { lang = LANG }; local by = {} -- d.es, d.fr: il nome nella lingua dell'addon, come nei titoli
     for _, d in ipairs(ForeverPathfinderDungeonPos or {}) do
-      local p = { d[2], d[3], d[4], d[1], norm(d[LANG] or d[1]), z = d.z, l = d.l }
+      local p = { d[2], d[3], d[4], d[1], norm(d[LANG] or d[1]), z = d.z, l = d.l and (d.l[LANG] or d.l.en) }
       local k = p[5]; by[k] = by[k] or {}; p.all = by[k]; by[k][#by[k] + 1] = p; DPOS[#DPOS + 1] = p
     end
   end
@@ -1405,8 +1405,8 @@ local function pvPin(n, x, yy, tip, pic)
   if not door and not ok then o.pic:SetTexture(type(pic) == "string" and ("Interface\\Icons\\" .. pic) or SKULL); o.pic:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
   o:SetSize(door and 26 or 24, door and 26 or 24)
   o.bd:SetShown(not door or not ok); o.bg:SetShown(not door or not ok)
-  for _, t in ipairs({ o.nf, o.nb }) do t:SetShown(not door) end
-  o.fs:SetText(door and "" or tostring(n)); o.tip, o.x, o.y = tip, x, yy
+  for _, t in ipairs({ o.nf, o.nb }) do t:SetShown(not door and n ~= false) end -- n = false: senza numero (trainer)
+  o.fs:SetText((door or n == false) and "" or tostring(n)); o.tip, o.x, o.y = tip, x, yy
   o:Show(); return o
 end
 local function dgPlan(d, wings)
@@ -1456,6 +1456,8 @@ local function dgPlan(d, wings)
   for i, b in ipairs(m.b) do bs[i] = { b[1], b[2], b[3], at(b[1]), i, b[4] } end
   table.sort(bs, function(a, b) if a[4] ~= b[4] then return a[4] < b[4] end return a[5] < b[5] end)
   if m.e then pvPin("", m.e[1], m.e[2], T.dgEntr) end
+  for _, e in ipairs(m.x or {}) do pvPin("", e[1], e[2], e.l[LANG] or e.l.en) end -- altri ingressi
+  for _, t in ipairs(m.t or {}) do pvPin(false, t[2], t[3], t[1] .. " · " .. T.dgTrainer:format(t[5]), t[4]) end -- trainer delle profession
   for k, b in ipairs(bs) do pvPin(k, b[2], b[3], k .. ". " .. b[1], b[6]) end
   pv.fit()
   y = y - 8 - VH - 10 - 16 - 8
@@ -1571,7 +1573,7 @@ function drawDungeons(g)
     if p then -- un pulsante per ingresso, in fila (a capo se non ci stanno)
       y = y - 8; local bx = PAD
       for _, q in ipairs(p.all or { p }) do
-        local b = button(q.l and (T.dgMap .. ": " .. q.l) or T.dgMap, bx, y, function() dgMap(q) end)
+        local b = button(q.l or T.dgMap, bx, y, function() dgMap(q) end)
         if bx > PAD and bx + b:GetWidth() > BW - PAD then y = y - 30; bx = PAD; b:ClearAllPoints(); b:SetPoint("TOPLEFT", bx, y) end
         bx = bx + b:GetWidth() + 8
       end

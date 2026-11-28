@@ -68,6 +68,10 @@ function hull(pts) { const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1
 // maschera dell'addon: TGA 32 bit, bianco con l'opacità della sagoma (origine in alto a sinistra)
 function tga(alpha, n) { const b = Buffer.alloc(18 + n * n * 4); b[2] = 2; b.writeUInt16LE(n, 12); b.writeUInt16LE(n, 14); b[16] = 32; b[17] = 0x28;
   for (let i = 0; i < n * n; i++) b.set([255, 255, 255, alpha[i]], 18 + i * 4); return b; }
+// altri ingressi visti da dentro (x) e trainer delle profession dentro i dungeon (t), per numero della mappa, in yard come i boss.
+// Da Twinmap (dungeon-doors.ts MORE_DOORS.inside, dungeon-trainers.ts; fonte CMaNGOS classic-db): t = [nome, u, v, icona, profession, nota]
+const INSIDE = { 70: { x: [['Ingresso sul retro', 16684.2, 17279.6]], t: [['Annora', 16870.5, 17226.5, 'trade_engraving', 'Enchanting', 'Trainer di Enchanting, tutti i gradi fino ad Artisan']] },
+  129: { t: [['Henry Stern', 16361.1, 14463.6, 'inv_misc_food_15', 'Cooking', 'Ricetta di Cooking: Goldthorn Tea']] } };
 const MASKS = path.join(ROOT, 'addon/ForeverPathfinder/Masks'), MR = 80, MF = 25; // yard di margine e di sfumatura della sagoma
 
 // sul sito il ritratto è la miniatura del modello su Wowhead: c'è solo per i modelli che Wowhead ha già (non per molti nuovi di Forever);
@@ -147,15 +151,16 @@ const webPic = (n) => { const d = did(n); return typeof d === 'number' ? (d > 0 
     fs.writeFileSync(path.join(OUT, file), Buffer.from(res.url.split(',')[1], 'base64'));
     if (res.mk) fs.writeFileSync(path.join(MASKS, slug + '.tga'), tga(res.mk, 128));
     const nodid = d.bosses.filter((b) => !did(nm(b[0]))).map((b) => b[0]); if (nodid.length) console.log('  senza ritratto:', nodid.join(', '));
+    const I = INSIDE[d.map] || {}, in1 = (f, tail) => ({ ...(I.x && { x: I.x.map((e) => [e[0], ...f(e[1], e[2])]) }), ...(I.t && { t: I.t.map((t) => [t[0], ...f(t[1], t[2]), ...tail(t)]) }) });
     const P = (u, v) => [Math.round((u - x0) * s), Math.round((v - y0) * s)];
     out.push({ k: key, n: d.name, img: 'dgmap/' + file, w: Math.round(W * s), h: Math.round(H * s),
-      e: d.entrance ? P(d.entrance[0], d.entrance[1]) : null, b: d.bosses.map((x) => [nm(x[0]), ...P(x[1], x[2]), webPic(nm(x[0]))]) });
+      e: d.entrance ? P(d.entrance[0], d.entrance[1]) : null, b: d.bosses.map((x) => [nm(x[0]), ...P(x[1], x[2]), webPic(nm(x[0]))]), ...in1(P, (t) => [t[3], t[5]]) });
     // per l'addon (pianta nella scheda Dungeon): terreno g = [FileID, x, y] (blocchi di BY yard) con la maschera mk, stanze p, tutto in yard
     { const r1 = (n) => Math.round(n * 10) / 10, Y = (u, v) => [r1(u - x0), r1(v - y0)], gm = GROUND[d.map], g = [];
       for (const k of blocks) { const id = gm && gm.get(k.row * 64 + k.col); if (id) g.push([id, ...Y(k.col * BY, k.row * BY)]); }
       if (blocks.length && g.length < blocks.length) console.log('  terreno senza FileID:', blocks.length - g.length);
       plan.push({ k: key, n: d.name, w: r1(W), h: r1(H), e: d.entrance ? Y(d.entrance[0], d.entrance[1]) : null, b: d.bosses.map((x) => [nm(x[0]), ...Y(x[1], x[2]), did(nm(x[0]))]), g,
-        mk: res.mk ? slug : null, p: pieces.map((q) => [q.file, ...Y(q.u, q.v), r1(q.w), r1(q.h), Math.round(q.a * 1e4) / 1e4, q.lv]) }); }
+        ...in1(Y, (t) => [t[3], t[4]]), mk: res.mk ? slug : null, p: pieces.map((q) => [q.file, ...Y(q.u, q.v), r1(q.w), r1(q.h), Math.round(q.a * 1e4) / 1e4, q.lv]) }); }
     console.log(file, outdoor ? 'aperto' : 'chiuso', Math.round(W * s) + 'x' + Math.round(H * s), 'blocchi', blocks.length, 'stanze', pieces.length, (fs.statSync(path.join(OUT, file)).size / 1024).toFixed(0) + ' KB');
   }
   await br.close();

@@ -1,6 +1,5 @@
-### 1.10.20
+### 1.10.21
 
-- Druid Balance build (B) updated for the Nov 25 hotfix (build 1.60.1.71139): Starlight Wrath and Moon and Stars replace Improved Wrath and Improved Moonfire, and the point that went into Moonfury (removed) now goes into Improved Starfire at 39, as in the wowforever.gg build of Nov 26. New Balance tree from the client data.
-- Dungeon quests of The Drowned City, Krol'dok Stronghold, Blackmaw Hold and Alcaz Prison: prerequisite quests added (QuestieDB of Nov 28).
-- Level 60 milestone "Journeyman Riding (about 1000 g)" no longer shown to Paladins and Warlocks, who learn it with their class mount quest.
-- Warrior: date of the Mobalytics guide by Ahlaundoh corrected to Nov 19 (talents checked on Nov 28: unchanged).
+- Dungeons, "How to get there": one button for every door of the dungeons that have more than one, named as the door is (Front and Back entrance of Uldaman; Purple and Orange entrance of Maraudon, new; North, West and East entrance of Dire Maul, plus the new East back entrance near Lariss Pavilion).
+- Dungeon map: Uldaman shows its back entrance inside, and the profession trainers who stand inside a dungeon have their pin: Annora (Enchanting up to Artisan) in Uldaman and Henry Stern (Goldthorn Tea, Cooking) in Razorfen Downs.
+- Professions: Annora and Henry Stern in the tips of Enchanting and Cooking; Goldthorn Tea says where to learn it.

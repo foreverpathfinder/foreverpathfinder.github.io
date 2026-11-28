@@ -258,7 +258,9 @@ for (const [L, suf, nome] of LANGS) {
   // mappa: solo nomi; in spagnolo e francese quelli di names-<l>.json, se no quelli tradotti nei dati (es. "Scarlet Monastery: Library"), così coincidono
   const MT = L === 'en' ? {} : T, nm = v => typeof v === 'string' ? (v in NM ? NM[v] : v in MT ? MT[v] : v) : Array.isArray(v) ? v.map(nm) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, nm(x)])) : v;
   const DATA = Object.fromEntries(Object.entries(ALL).map(([k, v]) => [k, k === 'talents' ? v : k === 'map' ? nm(v) : tr(v)]));
-  if (DATA.dgmaps) DATA.dgmaps.forEach((m, i) => { m.k = ALL.dgmaps[i].k; }); // k = chiave della scheda Dungeon, non un testo
+  if (DATA.dgmaps) DATA.dgmaps.forEach((m, i) => { m.k = ALL.dgmaps[i].k; });
+  // etichette degli ingressi (entrances.json, «Ingresso sul retro»…): testi, tradotti anche in inglese (la mappa altrimenti ha solo nomi)
+  DATA.map.dg.forEach((d, i) => { const l = ALL.map.dg[i][6]; if (l) d[6] = l in T ? T[l] : (miss.add(l), l); }); // k = chiave della scheda Dungeon, non un testo
   // D.en: nome tradotto → inglese, per le chiavi dei dati scritte in inglese (dungeon e boss: EN() in engine.js); anche i nomi dei dungeon tradotti nei testi
   if (L !== 'en') {
     const js = JSON.stringify(ALL), st = s => s.replace(/[★✔🟡]/g, '').trim();

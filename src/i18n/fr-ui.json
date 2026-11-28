@@ -172,7 +172,6 @@
 ["'Pet da tame'","'Familiers apprivoisables'"],
 ["Sulla tua rotta</span>","Sur votre parcours</span>"],
 ["' ★ nuovo'","' ★ nouveau'"],
-["' · Ingresso: '","' · Entrée : '"],
 ["'<br>Livelli '","'<br>Niveaux '"],
 ["'</b><br>Livelli '","'</b><br>Niveaux '"],
 ["<b class=\"t\">Tappa '+(i+1)+' di '+steps.length+' · livelli '","<b class=\"t\">Étape '+(i+1)+' sur '+steps.length+' · niveaux '"],

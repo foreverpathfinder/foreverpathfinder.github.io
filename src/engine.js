@@ -86,7 +86,7 @@ function npcLinks(html,skip){var t=txt(html),h='',seen=skip||{};RT.quests.forEac
 // milestone: {t, r?:[razze], f?:'A'|'H', n?:[[npc,x,y]]} → solo quelle della tua razza/fazione, con 📍 sugli NPC
 function msFor(l){return [].concat(RT.milestones[l]||[],CL.milestones[l]||[],(FA.milestones&&FA.milestones[l])||[]).filter(function(m){return (!m.r||m.r.indexOf(S.r)>-1)&&(!m.f||m.f===RA.faction)&&(!m.c||m.c.indexOf(S.c)>-1)&&(!m.b||m.b.indexOf(CL.B?CL.B.id:'a')>-1)})}
 function msBtns(m){var seen={},h=(m.n||[]).map(function(n){seen[n[0]]=1;return goBtn(n[0],n[1],n[2],6.25,'<b>'+n[0]+'</b>')}).join('');return h+npcLinks(m.t,seen)}
-function dgBtn(name){var n=EN(name.replace(/[★✔🟡]/g,'').trim()).toLowerCase(),d=D.map.dg.filter(function(x){return EN(x[0]).toLowerCase()===n||n.indexOf(EN(x[0]).toLowerCase())>-1||EN(x[0]).toLowerCase().indexOf(n)>-1})[0];return d?goBtn(name,d[2],d[3],5.5,'<b>⚔ '+d[0]+'</b><br>Livelli '+d[1]):''}
+function dgBtn(name,all){var n=EN(name.replace(/[★✔🟡]/g,'').trim()).toLowerCase(),d=D.map.dg.filter(function(x){return EN(x[0]).toLowerCase()===n||n.indexOf(EN(x[0]).toLowerCase())>-1||EN(x[0]).toLowerCase().indexOf(n)>-1})[0];if(!d)return '';return (all?D.map.dg.filter(function(x){return x[0]===d[0]}):[d]).map(function(x){return goBtn(x[6]&&all?x[6]:name,x[2],x[3],5.5,'<b>⚔ '+x[0]+'</b><br>Livelli '+x[1]+(x[6]?' · '+x[6]:''))}).join(' ')}
 document.addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;e.preventDefault();
  if(b.dataset.lv){S.L=+b.dataset.lv;renderLevel();return}
  if(b.dataset.sec){showTab('talent');$(b.dataset.sec).scrollIntoView({behavior:SM});return}
@@ -276,7 +276,7 @@ function renderClass(){
  $('dlist').innerHTML=FA.dungeons.filter(function(d){return d[1]<=MAXL+2}).sort(function(a,b){return sk(a)-sk(b)||a[1]-b[1]}).map(function(d){var x=dx(d),v=(x.v||{})[fk],q=x.q||{},
    mq=(q[fk]||[]).concat(q.N||[]),cq=(q.C||[]).filter(function(c){return c[1]===S.c}),V={go:['p-ok','✔ Vai'],opt:['p-wa','🟡 Facoltativo'],skip:['p-bad','✖ Salta']}[v&&v[0]];
   return '<details class="dg'+(v&&v[0]==='skip'?' skip':'')+'" data-a="'+d[1]+'" data-b="'+d[2]+'"><summary><span><b>'+d[0]+'</b><small>Livelli '+d[1]+'–'+d[2]+' · '+d[3]+'</small></span>'+(V?'<span class="pill '+V[0]+'">'+V[1]+(v[1]?' '+v[1]:'')+'</span>':'')+'</summary>'+
-   (v&&v[2]?'<p><b>'+v[2]+'</b></p>':'')+(x.e?'<p>📍 '+x.e+' '+dgBtn(d[0])+' '+dgmBtn(dk(d))+'</p>':'<p>'+dgBtn(d[0])+' '+dgmBtn(dk(d))+'</p>')+(x.k&&x.k[fk]?'<p>🔑 <b>Chiave:</b> '+x.k[fk]+'</p>':'')+
+   (v&&v[2]?'<p><b>'+v[2]+'</b></p>':'')+(x.e?'<p>📍 '+x.e+' '+dgBtn(d[0],1)+' '+dgmBtn(dk(d))+'</p>':'<p>'+dgBtn(d[0],1)+' '+dgmBtn(dk(d))+'</p>')+(x.k&&x.k[fk]?'<p>🔑 <b>Chiave:</b> '+x.k[fk]+'</p>':'')+
    (mq.length||cq.length?'<h4>Prima di entrare, prendi le quest</h4><ul>'+ql(mq,x,d)+ql(cq,x,d)+'</ul>':'')+bl(x)+
    '</details>'}).join('');
  dgNow();
@@ -452,7 +452,7 @@ function drawMap(){
    MG.stepM=steps.map(function(s,i){var m=LF.marker(ll(s[2],s[3]),{zIndexOffset:1000,icon:LF.divIcon({className:'spin',html:'<img loading="lazy" src="'+IC(s[5])+'" alt=""><b>'+(i+1)+'</b>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(g);m.on('click',function(){go(i,true)});return m})},
   fp:function(g){D.map.fp.filter(function(f){return mine(f[1])}).forEach(function(f){var on=RT.fpNames.indexOf(f[0])>-1;LF.marker(ll(f[2],f[3]),{icon:pin('ability_mount_gryphon_01',on?28:20,on?'':'dim'),zIndexOffset:on?500:0}).bindPopup('<b>✈ '+(f[4]||f[0])+'</b><br>Flight Master: '+f[0]+(on?'<br><span style="color:#7dff9a">Sulla tua rotta</span>':'')).addTo(g)})},
   q:function(g){RT.quests.forEach(function(q){LF.marker(ll(q[2],q[3]),{zIndexOffset:1200,icon:LF.divIcon({className:'',html:'<span class="qm">!</span>',iconSize:[20,26],iconAnchor:[10,13]})}).bindPopup('<b>'+q[0]+'</b><br>'+q[1]).addTo(g)})},
-  dg:function(g){D.map.dg.forEach(function(d){var lv=parseInt(d[1])||99,nr=lv<=MAXL+2;LF.marker(ll(d[2],d[3]),{icon:pin('achievement_dungeon_classicdungeonmaster',nr?28:20,nr?'':'dim')}).bindPopup('<b>⚔ '+d[0]+'</b>'+(d[6]?' · Ingresso: '+d[6]:'')+(d[4]?' ★ nuovo':'')+(d[5]?' (raid)':'')+'<br>Livelli '+(d[1]||'—')).addTo(g)})},
+  dg:function(g){D.map.dg.forEach(function(d){var lv=parseInt(d[1])||99,nr=lv<=MAXL+2;LF.marker(ll(d[2],d[3]),{icon:pin('achievement_dungeon_classicdungeonmaster',nr?28:20,nr?'':'dim')}).bindPopup('<b>⚔ '+d[0]+'</b>'+(d[6]?' · '+d[6]:'')+(d[4]?' ★ nuovo':'')+(d[5]?' (raid)':'')+'<br>Livelli '+(d[1]||'—')).addTo(g)})},
   boat:function(g){D.map.ships.forEach(function(s){LF.polyline(PL(s[1]),{color:s[0]==='zeppelin'?'#ffb070':'#7fd3ff',weight:2.5,dashArray:'6 6',opacity:.8,interactive:false}).addTo(g)});
    D.map.boat.filter(function(b){return mine(b[2])}).forEach(function(b){LF.marker(ll(b[3],b[4]),{icon:pin(b[1]==='tram'?'inv_gizmo_02':b[1]==='zeppelin'?'inv_misc_enggizmos_06':'inv_misc_anchor',24)}).bindPopup('<b>'+({tram:'Deeprun Tram',zeppelin:'Zeppelin',ship:'Boat'}[b[1]]||b[1])+'</b><br>'+b[0]).addTo(g)})},
   tr:function(g){(D.map.trainers[S.c]||[]).filter(function(t){return mine(t[1])}).forEach(function(t){LF.marker(ll(t[2],t[3]),{icon:pin('classicon_'+S.c,24)}).bindPopup('<b>'+CL.name+' Trainer</b><br>'+t[0]).addTo(g)})},
@@ -500,6 +500,8 @@ function dgmShow(i){var L=D.dgmaps||[],m=L[i];if(!m||!LF)return;DM.cur=i;$('dgse
  map.setMaxBounds(bounds.pad(.25));map.invalidateSize();map.fitBounds(bounds);
  var bs=dgmBoss(m);
  if(m.e)LF.marker(P(m.e[0],m.e[1]),{icon:LF.divIcon({className:'dpin in',html:'<b>➜</b>',iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip('Ingresso').addTo(DM.g);
+ (m.x||[]).forEach(function(e){LF.marker(P(e[1],e[2]),{icon:LF.divIcon({className:'dpin in',html:'<b>➜</b>',iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip(e[0]).addTo(DM.g)});
+ (m.t||[]).forEach(function(t){LF.marker(P(t[1],t[2]),{icon:LF.divIcon({className:'dpin pic',html:'<i style="'+dgmPic(t[3])+'"></i>',iconSize:[40,40],iconAnchor:[20,20]})}).bindTooltip('<b>'+t[0]+'</b><br>'+t[4]).addTo(DM.g)});
  bs.forEach(function(b,k){b.mk=LF.marker(P(b.x,b.y),{icon:LF.divIcon({className:'dpin pic',html:'<i style="'+dgmPic(b.d)+'"></i><b>'+(k+1)+'</b>',iconSize:[40,40],iconAnchor:[20,20]})}).bindTooltip(b.n).addTo(DM.g)});
  $('dbos').innerHTML=bs.map(function(b,k){return '<li><button type="button" data-k="'+k+'"><i style="'+dgmPic(b.d)+'"></i><b>'+(k+1)+'</b> '+b.n+'</button></li>'}).join('');
  $('dbos').onclick=function(e){var t=e.target.closest('button');if(!t)return;var b=bs[+t.dataset.k];map.setView(b.mk.getLatLng(),Math.max(map.getZoom(),0),{animate:!RM});b.mk.openTooltip()}}

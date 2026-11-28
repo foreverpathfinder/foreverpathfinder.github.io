@@ -305,7 +305,7 @@
     ],
     [
      "Goldthorn Tea",
-     "non trovato",
+     "ricetta di Cooking (Henry Stern, Razorfen Downs)",
      "+15 Herbalism per un po', nuovo: utile nella fascia 205–225"
     ],
     [
@@ -1386,7 +1386,8 @@
    ],
    "tips": [
     "Coppia suggerita con Tailoring: il Tailoring fornisce stoffa dagli umanoidi, Enchanting ricicla il gear (WT, Gfinity).",
-    "Disincantare gear Green o superiore dà materiali: il materiale dipende dal livello dell'oggetto (WT)."
+    "Disincantare gear Green o superiore dà materiali: il materiale dipende dal livello dell'oggetto (WT).",
+    "Annora insegna Enchanting fino ad Artisan dentro Uldaman: si arriva dall’ingresso sul retro (Dustwind Gulch, Badlands 65.2 43.5); è segnata sulla mappa del dungeon (Twinmap)."
    ],
    "route": [
     [
@@ -3458,7 +3459,8 @@
    ],
    "tips": [
     "Per Artisan: Zesty Clam Meat dal Big-mouth Clam (costa est di Tanaris) e Giant Egg dai mob dei Sandfury (wowforever.be).",
-    "Cooking e Fishing sono consigliati a tutti, non occupano posti primari (WT)."
+    "Cooking e Fishing sono consigliati a tutti, non occupano posti primari (WT).",
+    "Henry Stern, dentro Razorfen Downs, insegna la ricetta Goldthorn Tea (+15 Herbalism per un po’); è segnato sulla mappa del dungeon (Twinmap)."
    ],
    "route": [
     [
@@ -4217,6 +4219,13 @@
    "date": "non trovato",
    "signal": "Pagina non letta (Icy Veins blocca). Solo snippet. 🟡",
    "used": "Mail tra personaggi dello stesso account istantanea"
+  },
+  {
+   "name": "Twinmap (twinmap.app)",
+   "url": "https://twinmap.app",
+   "date": "28 novembre 2026",
+   "signal": "Mappa del gioco ricostruita dai file del client; trainer dentro i dungeon da CMaNGOS classic-db.",
+   "used": "Annora (Enchanting, Uldaman) e Henry Stern (Goldthorn Tea, Razorfen Downs), trainer dentro i dungeon."
   }
  ],
  "doubts": [

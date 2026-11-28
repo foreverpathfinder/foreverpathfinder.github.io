@@ -414,6 +414,22 @@
      200,
      5988
     ]
+   ],
+   "x": [
+    [
+     "Ingresso sul retro",
+     208,
+     834
+    ]
+   ],
+   "t": [
+    [
+     "Annora",
+     580,
+     728,
+     "trade_engraving",
+     "Trainer di Enchanting, tutti i gradi fino ad Artisan"
+    ]
    ]
   },
   {
@@ -560,6 +576,15 @@
      459,
      577,
      7971
+    ]
+   ],
+   "t": [
+    [
+     "Henry Stern",
+     970,
+     177,
+     "inv_misc_food_15",
+     "Ricetta di Cooking: Goldthorn Tea"
     ]
    ]
   },
