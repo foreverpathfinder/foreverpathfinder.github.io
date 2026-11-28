@@ -1,3 +1,3 @@
-### 1.10.22
+### 1.10.23
 
-- Professions: the trainer shown for each rank now comes from the game's trainer data, not from the NPC's title (in Classic the title is one rank above what the trainer teaches). Artisan Enchanting now points to Annora in Uldaman (back entrance, Badlands 65.2 43.5) instead of Kitta Firewind or Hgarth, who teach up to Expert; the same fix for every crafting profession, Journeyman included.
+- Redridge Mountains: 23 NPCs (Innkeeper Brianna, flight master Ariena Stormfeather, the trainers and quest givers of Lakeshire, Corporal Keeshan, Wilma Ranthal…) were about 110 yards too far east on the map, at their Classic coordinates: Forever moved the edge of the zone. They are now where the game has them (checked against QuestieDB and the Lakeshire flight point of the game files).
