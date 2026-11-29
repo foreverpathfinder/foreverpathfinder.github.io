@@ -264,7 +264,7 @@ body.home main,body.home nav,body.home #cbar,body:not(.home) #home{display:none}
 .cbar .addb{background:var(--card2);border-color:var(--ac);color:var(--tx);text-decoration:none}.addb small{color:var(--mu)}
 @media(max-width:520px){.cbar{flex-wrap:wrap}.cbar .pres{flex-basis:100%}.cbar .pers{flex:1;justify-content:center}}
 /* telefono: tutto ciò che si tocca è alto almeno 44px (si usa con un pollice mentre si gioca) */
-@media(max-width:520px){.btn,nav button,.go,.cbar .pre,#lfs{min-height:44px}.hero .lang>summary{min-width:44px;min-height:44px;justify-content:center}.lang a{min-height:44px}input[type=range]{height:44px}.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}}
+@media(max-width:520px){.btn,nav button,.go,.cbar .pre,.lfs,#prof button[data-pv],#prof button[data-ps]{min-height:44px}.hero .lang>summary{min-width:44px;min-height:44px;justify-content:center}.lang a{min-height:44px}input[type=range]{height:44px}.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}}
 /* chi ha chiesto meno animazioni al sistema: scorrimenti e barre arrivano subito (anche i voli della mappa, in engine.js) */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
 /* freccia per tornare in alto: compare dopo un po' di scorrimento, in basso a destra (sopra la barra di sistema del telefono) */

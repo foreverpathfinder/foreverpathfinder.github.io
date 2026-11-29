@@ -843,7 +843,6 @@
   "🟡 Remorseless Attacks: wowforever.be e Method la prendevano ×2 all'inizio; con l'albero del 3 nov wowforever.gg la mette fra il 41 e il 50.",
   "🟡 Puncturing Wounds (wowforever.be, Warcraft Tavern) o Endurance + Improved Sprint (Mobalytics ×2, video ufficiale, Method per chi non usa pugnali): scegli in base all'arma.",
   "🟡 Livello e nome della class quest del 10 non verificati per ogni razza in Forever: Mobalytics e Method dicono solo che dà Blade of Cunning (pugnale). Le catene di Classic: Human 'Seek out SI:7', Dwarf/Gnome 'Snatch and Grab', Night Elf 'Destiny Calls' (warcraft.wiki.gg, Classic, non Forever).",
-  "🟡 The Eye of Bhossca: db livello 25, in beta mail a 30; The Horn of Xelthos livello 20 (ConquestCapped); un'altra fonte lo mette a 23 (Wiki, Classic).",
   "🟡 Alcuni racial hanno numeri diversi tra le fonti (Human Ruthless +1% vs +2%, Wind Blessed +2% vs 3%); Skyborne Horde S-tier (Rogue's Diary) contro 'debole' (Warcraft Tavern).",
   "Non trovato: Icy Veins e Wowhead (corpo guida) bloccati; nessuna trascrizione dei video. Non trovato: elenco spell con ranks per livello da Wowhead; ho preso le abilità dal Trainer da Warcraft Tavern (nuove) e DonTheCrown (rank-up, 🟡): Backstab al 4, Gouge al 6, Evasion all'8, ecc. La tabella di DonTheCrown mostra Stealth R2 al 20.",
   "Non trovato: mount del Rogue (nessuna quest di classe per il mount); Apprentice Riding al 40.",
@@ -852,7 +851,6 @@
   "🟡 Quest di classe al 10 (Blade of Cunning) non trovata nell'indice: non inserita come quest sicura.",
   "🟡 Lockpicking: WT dice 70, un commento 80, il JSON precedente 80. Non risolto.",
   "🟡 Dove imparare Lockpicking non verificato.",
-  "🟡 Lettera 'C' di The Horn of Xelthos e The Eye of Bhossca: non trovate nell'indice, non inserite.",
   "🟡 Quest Orda Mission: Possible But Not Probable: WT dà la Lockpicking 70 per il forziere; il JSON precedente diceva 'Barrens, Venture Co. tower' per la location, indice dice Sludge Fen."
  ],
  "builds": [
