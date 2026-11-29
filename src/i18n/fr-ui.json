@@ -73,10 +73,7 @@
 ["<h2>Fonti e affidabilità</h2>","<h2>Sources et fiabilité</h2>"],
 ["FN={A:'Alleanza',H:'Orda'}","FN={A:'Alliance',H:'Horde'}"],
 ["'Impara <b>'","'Apprenez <b>'"],
-["'</b> dal Trainer (Apprentice, skill 1–75)'","'</b> auprès du Trainer (Apprentice, skill 1–75)'"],
 ["': raccogli lungo la rotta mentre fai quest.'","' : récoltez sur le parcours pendant vos quêtes.'"],
-["'</b>: Journeyman (skill 50 → max 150) dal Trainer.'","'</b> : Journeyman (skill 50 → max 150) auprès du Trainer.'"],
-["'</b>: Expert (skill 125 → max 225) dal Trainer.'","'</b> : Expert (skill 125 → max 225) auprès du Trainer.'"],
 ["P.join(' e ')","P.join(' et ')"],
 [">Calcolatore ›</button>",">Calculateur ›</button>"],
 ["'Le <b>Waylaid Crates</b> diventano utilizzabili (consegna: '","'Les <b>Waylaid Crates</b> deviennent utilisables (à rendre : '"],
@@ -321,5 +318,9 @@
 ["<h2>Rotation</h2>","<h2>Rotation</h2>"],
 ["<h2>Bags</h2>","<h2>Sacs</h2>"],
 ["class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Talent tree</button>","class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Arbre de talents</button>"],
-["$('wfTreeBtn').textContent=tree+' talent tree'","$('wfTreeBtn').textContent=tree+' : arbre de talents'"]
+["$('wfTreeBtn').textContent=tree+' talent tree'","$('wfTreeBtn').textContent=tree+' : arbre de talents'"],
+["Non riesco a caricare i dati della guida: controlla la connessione e ricarica la pagina.","Impossible de charger les données du guide : vérifiez votre connexion et rechargez la page."],
+["'</b> dal Trainer ('","'</b> auprès du Trainer ('"],
+["'</b>: '+r[1]","'</b> : '+r[1]"],
+["' dal Trainer.'","' auprès du Trainer.'"]
 ]

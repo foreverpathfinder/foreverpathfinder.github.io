@@ -1,6 +1,5 @@
-### 1.10.27
+### 1.10.28
 
-- Smoother with the window or the world map open: quest progress redraws the window at most every 0.3 s, quest chains are worked out once, and the trainer and reagent vendor pins are no longer recalculated on every event.
-- A character set with /fp set that no longer exists after an update falls back to automatic detection instead of blocking the guide.
-- /fp lang with an unknown language now says so instead of switching to another one; /fp find no longer cuts an accented letter in half; /fp help lists the languages and /fp help itself.
-- Reagent vendor pins wait for Questie's zone data instead of failing.
+- Groundwork for the 30–60 update: the game rules the guide relies on (max level, first talent level) now come from the guide data instead of being written into the addon.
+- Dungeon tips are matched to their boss when the guide is built, the same in every language: in Spanish and French the Sneed tip in The Deadmines now sits under its boss as in English.
+- /fp dungeon lists class quests with the same rules as the Dungeon tab.

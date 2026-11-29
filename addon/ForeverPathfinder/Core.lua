@@ -293,6 +293,8 @@ local tab, viewCh = "livello" -- scheda aperta, tappa mostrata nel Percorso
 -- Classe: V.clsSec sezione, V.rotSel rotazione, V.spAll tutte le spell, V.noteSel consiglio; Profession: V.profSel aperta, V.profAll anche le altre,
 -- V.profMore novità aperte, V.profShop lista della spesa aperta
 local V = {}
+-- regole del gioco da src/data/common.json (scritte da addon.js in Data.lua): livello massimo, primo talento
+V.K = ForeverPathfinderConst or { maxLevel = 60, talentStart = 10 }
 
 local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cfff1eee8Forever Pathfinder|r " .. msg) end
 
@@ -331,7 +333,7 @@ local function guide()
     for item in POOL[v.tal]:gmatch("[^;]+") do
       local rat, txt = item:match("^@(%d+):(.*)$")
       if rat then v._rat, v._rtxt, v._rtal = tonumber(rat), txt, {}; list = v._rtal
-      else local name, tree = item:match("^(.*):([^:]*)$"); list[#list + 1] = { 9 + #list + 1, name, tree } end
+      else local name, tree = item:match("^(.*):([^:]*)$"); list[#list + 1] = { V.K.talentStart + #list, name, tree } end
     end
   end
   return g, k, v
@@ -642,7 +644,10 @@ local COL = {}
 for k, h in pairs(HEX) do COL[k] = { tonumber(h:sub(1, 2), 16) / 255, tonumber(h:sub(3, 4), 16) / 255, tonumber(h:sub(5, 6), 16) / 255 } end
 local FONTS = "Interface\\AddOns\\ForeverPathfinder\\Fonts\\"
 local function font(file, size)
-  local fo = CreateFont("ForeverPathfinderFont" .. file:gsub("%W", "") .. size)
+  -- stesso carattere e grandezza (h2 e nav): lo stesso oggetto, creato una volta sola
+  local name = "ForeverPathfinderFont" .. file:gsub("%W", "") .. size
+  if _G[name] then return _G[name] end
+  local fo = CreateFont(name)
   -- se il carattere dell'addon non si carica, quello standard del gioco
   if fo:SetFont(FONTS .. file, size, "") == false then fo:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", size, "") end
   fo:SetShadowOffset(0, 0)
@@ -964,19 +969,20 @@ local function label(s, c, fo, yy, w)
   if yy then o:SetPoint("TOPLEFT", PAD, yy) end
   return o
 end
+-- mappa di una quest: segnaposto di Questie, altrimenti il punto della voce (p); pulsante mappa di un segnaposto a destra della riga
+function V.questMap(q, p) if not QZ() then say(T.qWait) elseif qMap(q) then return elseif p then mapAt(p) else say(T.qNoPoint:format(q)) end end
+function V.pinBtn(p, yy) mini("inv_misc_map_01", BW - PAD - 20, yy, p[4], T.pinTip, function() mapAt(p) end) end
 -- pulsanti a destra di una voce: con quest → mappa e scheda di Questie; altrimenti il segnaposto della voce. Restituisce lo spazio
 local function rowButtons(t, yy)
   local L = LINKS[t[4]]
   local q, p = L and not L.any and L.q[1], L and L.p[1] -- lettere di classe: niente pulsanti di Questie (la quest giusta dipende dalla classe)
   if q and on("map") then
-    mini("inv_misc_map_01", BW - PAD - 20, yy, q, T.qMapTip, function()
-      -- la mappa del mondo sta sotto la guida: la guida si chiude (si riapre dall'icona)
-      if not QZ() then say(T.qWait) elseif qMap(q) then return elseif p then mapAt(p) else say(T.qNoPoint:format(q)) end
-    end)
+    -- la mappa del mondo sta sotto la guida: la guida si chiude (si riapre dall'icona)
+    mini("inv_misc_map_01", BW - PAD - 20, yy, q, T.qMapTip, function() V.questMap(q, p) end)
     mini("inv_misc_book_09", BW - PAD - 46, yy, q, T.qInfoTip, function() if not (QZ() and qInfo(q)) then say(T.qWait) end end)
     return 54
   elseif p and on("map") then
-    mini("inv_misc_map_01", BW - PAD - 20, yy, p[4], T.pinTip, function() mapAt(p) end)
+    V.pinBtn(p, yy)
     return 28
   end
   return 0
@@ -1088,7 +1094,7 @@ drawPath = function(g, k, v)
     local bx = CX
     if on("map") and (q or p) then
       local b = button(T.nowMap, bx, y, function()
-        if q then if not QZ() then say(T.qWait) elseif qMap(q) then return elseif p then mapAt(p) else say(T.qNoPoint:format(q)) end else mapAt(p) end
+        if q then V.questMap(q, p) else mapAt(p) end
       end, true, "inv_misc_map_01")
       bx = bx + b:GetWidth() + 8
     end
@@ -1136,7 +1142,7 @@ drawPath = function(g, k, v)
       y = y - 8
       local zt = y
       label(p.lv or "", "dim")
-      if on("map") then mini("inv_misc_map_01", BW - PAD - 20, y + 2, p[4], T.pinTip, function() mapAt(p) end) end
+      if on("map") then V.pinBtn(p, y + 2) end
       local o = str(F.p, "tx", "{" .. p[4] .. "}  |cffa5a199" .. T.zRow2:format(nq) .. "|r", CX, BW - PAD - CX - 28)
       y = zt - math.max(18, o:GetStringHeight()) - 8
       box("bd", 1, PAD, y, BW - 2 * PAD, 1, true)
@@ -1209,13 +1215,16 @@ local drawDungeons
 do
 local VCOL = { go = "ok", opt = "warn", skip = "dim" }
 local function low(x) return (x:gsub("’", "'"):lower()) end
--- quest di un dungeon per il tuo personaggio: quelle della fazione più quelle della tua classe, { nome, da chi, di classe }
-local function dgQuests(d)
-  local out, cls = {}, low(select(2, UnitClass("player")) or "")
+-- quest di un dungeon per il personaggio: quelle della fazione più quelle della classe cls (di base la tua), { nome, da chi, di classe };
+-- le usa anche /fp dungeon (V.dgQuests) con la classe della guida
+local function dgQuests(d, cls)
+  local out = {}
+  cls = cls or low(select(2, UnitClass("player")) or "")
   for _, q in ipairs(d[8]) do if V.forMe(q[3], q[4]) then out[#out + 1] = { q[1], q[2] } end end
   for _, q in ipairs(d[9]) do if low(q[2]) == cls and V.forMe(q[4]) then out[#out + 1] = { q[1], q[3], true } end end
   return out
 end
+V.dgQuests = dgQuests
 -- quante ne hai: totale, nel registro, fatte (da Questie)
 local function dgCount(d)
   local qs, lg, dn, ready = dgQuests(d), 0, 0, QZ()
@@ -1522,13 +1531,8 @@ function drawDungeons(g)
   if ql then line("0", ql) end
   -- sezioni a pulsanti, come nella scheda Classe: Quest, Boss, Come arrivarci, Consigli (solo quelle con contenuto)
   local used, loose = {}, 0
-  for _, b in ipairs(d[11]) do
-    local bn = low(b:gsub("%s*%b()", ""))
-    for i, t in ipairs(d[12]) do
-      local bold = t:match("{([^}]*)}")
-      if not used[i] and bold and bold ~= "" and (low(bold):find(bn, 1, true) or bn:find(low(bold), 1, true)) then used[i] = b end
-    end
-  end
+  -- consiglio → boss: d[16] da build.js (numero del boss in d[11], 0 = in generale), uguale in tutte le lingue
+  for i in ipairs(d[12]) do local bi = d[16] and d[16][i]; if bi and bi > 0 then used[i] = d[11][bi] end end
   for i in ipairs(d[12]) do if not used[i] then loose = loose + 1 end end
   local qs = dgQuests(d)
   local secs = { { "q", T.dgSecQ .. "  " .. #qs } }
@@ -1683,7 +1687,7 @@ function V.drawTalents(g, k, v)
   local me, fin = UnitLevel("player"), v._rtal or v._tal
   -- «Perché questa build»: per B e C il loro «quando sceglierla», non il riepilogo della A
   local SUM = (CD.bsum and C.opt.b and CD.bsum[C.opt.b]) or CD.summary
-  local first, last = v._tal[1] and v._tal[1][1] or 10, fin[#fin] and fin[#fin][1] or 10
+  local first, last = v._tal[1] and v._tal[1][1] or V.K.talentStart, fin[#fin] and fin[#fin][1] or V.K.talentStart
   local L = math.max(first, math.min(last, V.talLv or me))
   local list = talOf(v, L)
   local rk, cur, maxOf, at = {}, nil, {}, {}
@@ -1795,11 +1799,11 @@ function V.drawTalents(g, k, v)
 end
 
 -- Classe: sezioni a pulsanti (Rotazione, Spell, Razza, Consigli)
-local function rangeOf(title) -- "10–19 · …" → 10, 19; "20+ · …" → 20, 60; "30 · …" → 30, 30
+local function rangeOf(title) -- "10–19 · …" → 10, 19; "20+ · …" → 20, livello massimo; "30 · …" → 30, 30
   local t = title:gsub("–", "-") -- la lineetta (3 byte) diventa un trattino
   local a, b = t:match("^(%d+)%-(%d+)")
   if a then return tonumber(a), tonumber(b) end
-  a = title:match("^(%d+)%+"); if a then return tonumber(a), 60 end
+  a = title:match("^(%d+)%+"); if a then return tonumber(a), V.K.maxLevel end
   a = title:match("^(%d+)"); if a then return tonumber(a), tonumber(a) end
 end
 function V.drawClass(g, k, v)
@@ -2787,7 +2791,7 @@ local function tick(quiet)
         fk = fk or fpKnown()
         all = fpDone(t[3], fk)
       elseif on("tal") and t[3]:gsub("^%^[^%^]*%^", ""):find("^Talent:") then
-        -- voce Talent del livello L = punto numero L-9 dell'ordine della guida: spuntata quando ne hai spesi almeno tanti
+        -- voce Talent del livello L = punto numero L - talentStart + 1 dell'ordine della guida: spuntata quando ne hai spesi almeno tanti
         tp = tp or { talentPoints() }
         if tp[3] then for i, x in ipairs(talOf(v, t[1])) do if x[1] == t[1] then all = tp[1] >= i end end end
       end
@@ -3037,8 +3041,7 @@ SlashCmdList.FOREVERPATHFINDER = function(msg)
       say("|cff7fd4b0" .. dgLabel(d) .. "|r " .. d[6])
       if d[7] ~= "" then DEFAULT_CHAT_FRAME:AddMessage("  " .. T.dgEntry:format(d[7])) end
       DEFAULT_CHAT_FRAME:AddMessage("  " .. T.dgQuests)
-      for _, q in ipairs(d[8]) do if V.forMe(q[3], q[4]) then DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r: " .. q[2]) end end
-      for _, q in ipairs(d[9]) do if q[2] == cls and V.forMe(q[4]) then DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r " .. T.dgClass .. ": " .. q[3]) end end
+      for _, q in ipairs(V.dgQuests(d, cls)) do DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r" .. (q[3] and " " .. T.dgClass or "") .. ": " .. q[2]) end
     end
     return
   elseif cmd == "cerca" or cmd == "find" or cmd == "search" then

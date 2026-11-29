@@ -15,7 +15,8 @@ function card(icon,title,body,pill){return '<div class="card" style="margin:0;pa
 function srcRow(s){return '<tr><td>'+(s[1]?'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>':s[0])+'</td><td>'+(s[2]||'')+'</td><td>'+(s[3]||'')+'</td></tr>'}
 function txt(h){return String(h||'').replace(/<[^>]+>/g,'')}
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
-var MAXL=C.maxLevel,FN={A:'Alleanza',H:'Orda'},CN={kalimdor:'Kalimdor','eastern-kingdoms':'Eastern Kingdoms','zephras-isle':'Zephras Isle'};
+// regole del gioco in common.json (M13): livello massimo, primo talento, gradi delle profession
+var MAXL=C.maxLevel,T0=C.talentStart,FN={A:'Alleanza',H:'Orda'},CN={kalimdor:'Kalimdor','eastern-kingdoms':'Eastern Kingdoms','zephras-isle':'Zephras Isle'};
 var PROFS=D.profs?D.profs.professions.filter(function(p){return p.type!=='secondary'}).map(function(p){return [p.name,p.icon]}):[['Alchemy','trade_alchemy'],['Blacksmithing','trade_blacksmithing'],['Enchanting','trade_engraving'],['Engineering','trade_engineering'],['Herbalism','trade_herbalism'],['Leatherworking','trade_leatherworking'],['Mining','trade_mining'],['Skinning','inv_misc_pelt_wolf_01'],['Tailoring','trade_tailoring']];
 var pkey=function(n){return n.toLowerCase().replace(/ /g,'-')};
 function lv0(s){return parseInt(s)||1}
@@ -70,9 +71,9 @@ function compose(){
 function off(){return S.o.tal?5:0}
 // respec (build B/C): dal livello respec.at vale il secondo ordine, contato dal primo punto
 function bAt(l){return CL.respec&&l>=CL.respec.at?CL.respec.build:CL.build}
-function rankAt(l){var b=bAt(l),s={},n=Math.min(b.length,Math.max(0,l-9+off()));for(var i=0;i<n;i++)s[b[i]]=(s[b[i]]||0)+1;return s}
+function rankAt(l){var b=bAt(l),s={},n=Math.min(b.length,Math.max(0,l-T0+1+off()));for(var i=0;i<n;i++)s[b[i]]=(s[b[i]]||0)+1;return s}
 function tEnc(l,fc){var s=rankAt(l);return TAL.trees.map(function(t,i){return ((fc&&fc[i])||t[2]).map(function(n){return n&&s[t[0]+'/'+n]||0}).join('').replace(/0+$/,'')}).join('-').replace(/-+$/,'')}
-function tAt(l){var b=bAt(l),i=l-10+off();return i>=0&&i<b.length?b[i]:null}
+function tAt(l){var b=bAt(l),i=l-T0+off();return i>=0&&i<b.length?b[i]:null}
 
 /* ---- click and go: pulsanti che portano sulla mappa ---- */
 function mine(side){return !side||side===(RA.faction==='A'?1:2)}
@@ -101,11 +102,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('.go');if(!
 /* ---- attività per livello: usate da percorso e planner ---- */
 function stepRange(i){var a=lv0(RT.steps[i][1]),n=RT.steps[i+1];return [i?a:1,n?Math.max(a,lv0(n[1])-1):MAXL]}
 function stepAt(l){var k=0;RT.steps.forEach(function(s,i){if(lv0(s[1])<=l)k=i});return k}
-function profTasks(l){var P=S.o.prof;if(!P.length)return [];var a=esc(P.join(' e '));
- if(l===5)return ['Impara <b>'+a+'</b> dal Trainer (Apprentice, skill 1–75)'+(P.some(function(p){return /Mining|Herbalism|Skinning/.test(p)})?': raccogli lungo la rotta mentre fai quest.':'.')];
- if(l===10)return ['<b>'+a+'</b>: Journeyman (skill 50 → max 150) dal Trainer.'];
- if(l===20)return ['<b>'+a+'</b>: Expert (skill 125 → max 225) dal Trainer.'];
- if(l===35)return ['<b>'+a+'</b>: Artisan (skill 200 → max 300).'];return []}
+// gradi delle profession (common.json profRanks: [livello, grado, skill da, skill max]); l'ultimo non è dal Trainer comune
+function profTasks(l){var P=S.o.prof,R=C.profRanks,k=-1;R.forEach(function(x,i){if(x[0]===l)k=i});if(!P.length||k<0)return [];var a=esc(P.join(' e ')),r=R[k];
+ if(!k)return ['Impara <b>'+a+'</b> dal Trainer ('+r[1]+', skill '+r[2]+'–'+r[3]+')'+(P.some(function(p){return /Mining|Herbalism|Skinning/.test(p)})?': raccogli lungo la rotta mentre fai quest.':'.')];
+ return ['<b>'+a+'</b>: '+r[1]+' (skill '+r[2]+' → max '+r[3]+')'+(k<R.length-1?' dal Trainer.':'.')]}
 function tasksFor(l,first){var t=[],sp=CL.spells.filter(function(x){return x[0]===l}),b=tAt(l);
  if(CL.respec&&l===CL.respec.at)t.push(['<b>Respec:</b> '+CL.respec.text,'<button class="go" data-sec="build">Calcolatore ›</button>']);
  if(b){var n=TAL.n[b];t.push([img(n[1])+'<b>Talent:</b> '+n[0]+' '+rankAt(l)[b]+'/'+n[2]+' <span class="note">'+(CL.why[n[0]]||'')+'</span>','<button class="go" data-sec="build">Calcolatore ›</button>'])}
@@ -114,7 +114,7 @@ function tasksFor(l,first){var t=[],sp=CL.spells.filter(function(x){return x[0]=
  profTasks(l).forEach(function(m){var s=RT.steps[stepAt(l)];t.push([m,S.o.prof.map(function(p){return npcBtn(ptrain(p,s[2],s[3],l>5),p+' Trainer')}).join('')])});
  if(l===10)t.push(['Le <b>Waylaid Crates</b> diventano utilizzabili (consegna: '+(FA.crates||'—')+')','']);
  // dungeon nella checklist: stesso giudizio della scheda Dungeon (niente "salta"), con il suo perché al posto delle note interne
- if(S.o.dg)FA.dungeons.forEach(function(d){var x=((D.dungeons||{}).dungeons||{})[EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()]||{},v=(x.v||{})[RA.faction];if(v?v[0]==='skip':/non consigliat|not recommended|no recomendad|déconseill/i.test(d[4]||''))return;if(d[1]===l||(first&&d[1]<l&&d[2]>=l&&d[1]>=l-1))t.push(['⚔ <b>'+d[0]+'</b> ('+d[1]+'–'+d[2]+'): entra una volta, con tutte le quest.'+(v&&v[2]?' '+v[2]:''),dgBtn(d[0])])});
+ if(S.o.dg)FA.dungeons.forEach(function(d){var x=((D.dungeons||{}).dungeons||{})[EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()]||{},v=(x.v||{})[RA.faction];if(v&&v[0]==='skip')return;if(d[1]===l||(first&&d[1]<l&&d[2]>=l&&d[1]>=l-1))t.push(['⚔ <b>'+d[0]+'</b> ('+d[1]+'–'+d[2]+'): entra una volta, con tutte le quest.'+(v&&v[2]?' '+v[2]:''),dgBtn(d[0])])});
  return t}
 // id della voce = capitolo + livello + posizione: uguale in tutte le lingue (i vecchi id, dal testo italiano, vengono convertiti)
 var SEQ={};
@@ -201,7 +201,7 @@ $('lvr').oninput=function(){S.L=+this.value;if(!LVQ)LVQ=requestAnimationFrame(fu
 
 /* ---- talent: ordine + calcolatore di wowforever.be ---- */
 function drawOrder(){
- var g=[],cnt={},o='',f=10-off();
+ var g=[],cnt={},o='',f=T0-off();
  var R=CL.respec,push=function(b,lv){if(lv>MAXL)return;if(g.length&&g[g.length-1].k===b&&!g[g.length-1].rs){g[g.length-1].n++;g[g.length-1].to=lv}else g.push({k:b,n:1,from:lv,to:lv})};
  CL.build.forEach(function(b,i){if(!R||f+i<R.at)push(b,f+i)});
  // respec: i punti fino al livello del respec si rimettono tutti insieme, poi uno per livello
@@ -231,14 +231,14 @@ function wfLoad(){if(!WF.vis||WF.loading!==null||WF.want===WF.shown)return;if(st
  f.onload=function(){if(WF.loading!==u)return;f.style.visibility='visible';wfF[wfA].style.visibility='hidden';wfA=1-wfA;WF.shown=u;WF.loading=null;wfBadge.hidden=true;wfLoad()};
  f.src=u}
 // albero cambiato e wowforever.be ancora vecchio (TAL.fc): niente iframe, «Apri ↗» porta al calcolatore di foreverchanges.pro (non si può incorporare)
-function wfSet(){var lv=Math.max(10-off(),S.L),fc=!!TAL.fc;$('wfLv').textContent=lv;
+function wfSet(){var lv=Math.max(T0-off(),S.L),fc=!!TAL.fc;$('wfLv').textContent=lv;
  ['wfBox','wfModes','wfNote'].forEach(function(i){$(i).style.display=fc?'none':''});$('fcNote').style.display=fc?'':'none';
  if(fc){$('wfLink').href='https://foreverchanges.pro/talents/'+S.c+'?b='+tEnc(lv,TAL.fc)+'&l='+lv;return}
  var u=wfUrl(tEnc(lv));$('wfLink').href=u;
  WF.want=u;clearTimeout(WF.t);WF.t=setTimeout(wfLoad,WF.shown?700:0)}
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){WF.vis=es[0].isIntersecting;wfLoad()},{rootMargin:'400px'}).observe(wfBox);else WF.vis=true;
-$('wfm').onclick=function(){S.L=Math.max(10-off(),S.L-1);renderLevel()};
-$('wfp').onclick=function(){S.L=Math.max(10-off(),S.L)+1;renderLevel()};
+$('wfm').onclick=function(){S.L=Math.max(T0-off(),S.L-1);renderLevel()};
+$('wfp').onclick=function(){S.L=Math.max(T0-off(),S.L)+1;renderLevel()};
 $('wfModes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;WF.mode=b.dataset.m;
  [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});wfFit()});
 addEventListener('resize',wfFit);
@@ -275,8 +275,9 @@ function renderClass(){
  // scheda Dungeon: una scheda apribile per dungeon (D.dungeons da data/dungeons.json), giudizio per la tua fazione, quest tue e della tua classe
  var DG=D.dungeons||{dungeons:{},general:[]},fk=RA.faction,ql=function(a,x,d){return a.map(function(q){var p=(x.qp||{})[(q.k||'C')+'|'+EN(q[0])];return '<li><b>'+q[0]+'</b> · '+q[q.length-1]+(p?' '+goBtn(p[2],p[0],p[1],6.25,'<b>'+q[0]+'</b><br>'+p[2]):p===0?' '+dgBtn(d[0]):'')+'</li>'}).join('')},
   // boss in ordine, ognuno con il suo consiglio (il consiglio che nomina il boss); quelli che non nominano un boss vanno in "In generale"
-  bl=function(x){var used={},li=(x.b||[]).map(function(b){var n=b.replace(/\s*\(.*$/,''),t=(x.t||[]).filter(function(t){return !used[t]&&(t.indexOf('<b>'+n)>-1||t.indexOf('<b>'+n.replace(/'/g,'’'))>-1||n.indexOf('Sneed')===0&&t.indexOf('<b>Sneed</b>')>-1)})[0];if(t)used[t]=1;return '<li>'+(t||'<b>'+b+'</b>')+(t&&b!==n?' <span class="note">'+b.slice(n.length).trim()+'</span>':'')+'</li>'}).join(''),
-   rest=(x.t||[]).filter(function(t){return !used[t]});return (li?'<h4>Boss, in ordine: cosa fare</h4><ol>'+li+'</ol>':'')+(rest.length?'<h4>In generale</h4><ul>'+rest.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')};
+  // x.tb: per ogni consiglio il numero del boss che nomina (-1 = in generale), calcolato da build.js sui nomi inglesi
+  bl=function(x){var tb=x.tb||[],li=(x.b||[]).map(function(b,bi){var n=b.replace(/\s*\(.*$/,''),t=(x.t||[])[tb.indexOf(bi)];return '<li>'+(t||'<b>'+b+'</b>')+(t&&b!==n?' <span class="note">'+b.slice(n.length).trim()+'</span>':'')+'</li>'}).join(''),
+   rest=(x.t||[]).filter(function(t,i){return !(tb[i]>=0)});return (li?'<h4>Boss, in ordine: cosa fare</h4><ol>'+li+'</ol>':'')+(rest.length?'<h4>In generale</h4><ul>'+rest.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')};
  $('dgen').innerHTML='<b class="t">Come conviene farli</b><ul>'+DG.general.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+(DG.glossary?'<p class="note">'+DG.glossary+'</p>':'');
  var dk=function(d){return EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()},dx=function(d){return DG.dungeons[dk(d)]||{}},sk=function(d){var v=(dx(d).v||{})[fk];return v&&v[0]==='skip'?1:0};
  $('dlist').innerHTML=FA.dungeons.filter(function(d){return d[1]<=MAXL+2}).sort(function(a,b){return sk(a)-sk(b)||a[1]-b[1]}).map(function(d){var x=dx(d),v=(x.v||{})[fk],q=x.q||{},
@@ -468,7 +469,7 @@ function drawMap(){
   fly:function(g){D.map.flights.filter(function(f){return mine(f[0])}).forEach(function(f){LF.polyline(PL(f[1]),{color:'#cfe8ff',weight:1.5,opacity:.55,interactive:false}).addTo(g)})},
   pet:function(g){D.map.pets.forEach(function(p){LF.circleMarker(ll(p[3],p[4]),{radius:4,color:'#000',weight:1,fillColor:'#ffd75a',fillOpacity:.95}).bindTooltip(p[0]+' ('+p[1]+(p[2]?', liv. '+p[2]:'')+')').addTo(g)})},
   ore:function(g){nodes(g,'ore')},herb:function(g){nodes(g,'herb')}};
- function nodes(g,t){Object.keys(NODE).forEach(function(k){if(NODE[k][0]!==t)return;var a=D.map.nodes[k]||[],n=NODE[k];for(var i=0;i<a.length;i+=2)LF.circleMarker(ll(a[i],a[i+1]),{radius:3.5,color:'#000',weight:1,fillColor:n[2],fillOpacity:.95}).bindTooltip(n[1]).addTo(g)})}
+ function nodes(g,t){if(!D.map.nodes){part('nodes').then(function(){nodes(g,t)});return}Object.keys(NODE).forEach(function(k){if(NODE[k][0]!==t)return;var a=D.map.nodes[k]||[],n=NODE[k];for(var i=0;i<a.length;i+=2)LF.circleMarker(ll(a[i],a[i+1]),{radius:3.5,color:'#000',weight:1,fillColor:n[2],fillOpacity:.95}).bindTooltip(n[1]).addTo(g)})}
  function show(k,on){if(on){if(!G[k]){G[k]=MG[k]=LF.layerGroup();make[k](G[k])}G[k].addTo(map)}else if(G[k])map.removeLayer(G[k])}
  var vis=function(l){return hidden[l[0]]===undefined?!!l[3]:!hidden[l[0]]};
  $('lchips').innerHTML=LAY.map(function(l){var dot=l[0]==='fly'?'<i style="background:#cfe8ff"></i>':l[0]==='q'?'<span class="qm" style="width:14px;font-size:16px;line-height:18px">!</span>':'<img loading="lazy" src="'+IC(l[2])+'" alt="">';
@@ -612,7 +613,7 @@ $('svLoad').onchange=function(){var f=this.files[0];this.value='';if(f)f.text().
  if(!confirm('Caricare '+p.list.length+(p.list.length>1?' personaggi':' personaggio')+' dal salvataggio? Sostituisce quelli su questo dispositivo.'))return;
  p.in=1;store('wfcP',JSON.stringify(p));location.href=location.pathname})};
 function drawPresets(){$('pre').innerHTML=preBtns(true);$('cpre').innerHTML=preBtns(false);$('pDel').disabled=P.list.length<2}
-function usePreset(i){P.cur=i;S=fix(P.list[i].s);save();setHash();renderAll();if(!HOME)showTab(S.tab||'livello')}
+function usePreset(i){P.cur=i;S=fix(P.list[i].s);save();setHash();renderAll(function(){if(!HOME)showTab(S.tab||'livello')})}
 document.addEventListener('click',function(e){var b=e.target.closest('.pre[data-pi]');if(!b)return;
  if(b.dataset.pi==='new'){P.list.push({n:'',s:{}});usePreset(P.list.length-1);$('pg').scrollIntoView({behavior:SM})}else if(+b.dataset.pi!==P.cur)usePreset(+b.dataset.pi)});
 $('pRen').onclick=function(){var p=P.list[P.cur],n=prompt('Nome del personaggio (vuoto = razza e classe)',p.n||'');if(n===null)return;p.n=n.trim().slice(0,30);save();drawPresets()};
@@ -633,5 +634,17 @@ function pickInfo(){var A=D.alts||{},ar=(A.altRaces||[]).filter(function(x){retu
   box('classicon_'+S.c,CL.name+(ac?' <small>'+ac.role+'</small>':''),'<ul>'+pro(B.pros||[])+con(B.cons||[])+'</ul>'+(CL.chips.length?'<p class="note">'+CL.chips.map(function(c){return img(c[0])+' '+c[1]}).join(' · ')+'</p>':''))+
   box('classicon_'+S.c,RA.name+' '+CL.name,'<ul>'+(cr?pro([cr]):'')+(best.indexOf(S.r)>-1?pro(['Tra le razze più consigliate per '+CL.name]):best.length?con(['Per '+CL.name+' sono più consigliate: '+best.map(function(k){return D.races[k].name}).join(', ')]):'')+'</ul>')}
 
-function renderAll(){bind();drawPick();renderClass();$('bSel').innerHTML=bCards();renderPath();drawMap();renderLevel();bugLink();unsure();dgmInit();if(S.tab==='mappa')setTimeout(function(){dgmShow(DM.want)},40)}
-initMap();renderAll();$('bSure').checked=!!P.sure;document.body.classList.toggle('sure',!!P.sure);goHome(HOME);
+// classe (con i talenti), rotte e nodi Ore/Herb sono file a parte (build.js, split): ognuno si scarica una volta, quando serve
+var GOT={};
+function part(f){if(GOT[f])return GOT[f];
+ return GOT[f]=fetch((f==='nodes'?'data/':'data/'+document.documentElement.lang+'/')+f+'.json?'+D.parts[f]).then(function(r){if(!r.ok)throw Error(f+' '+r.status);return r.json()}).then(function(o){
+  if(f==='nodes')D.map.nodes=o;else if(f.slice(0,2)==='r-')D.routes[f.slice(2)]=o;else{D.classes[f]=o.c;D.talents[f]=o.t}GOT[f]=true},function(e){delete GOT[f];throw e})}
+function loadAll(){return Promise.all(Object.keys(D.parts).map(part))}
+// file che servono al personaggio: classe, rotta di partenza e, col cambio di continente, la rotta d'arrivo
+function needs(){var r=D.races[S.r],R=D.routes[r.start],to=R.trunk==='kalimdor'?'eastern-kingdoms':'kalimdor',t=S.o.x&&D.transfers&&D.transfers[r.faction+':'+R.trunk+'>'+to],a=[S.c,'r-'+r.start];
+ if(t&&D.routes[t.joinRoute])a.push('r-'+t.joinRoute);return a.filter(function(f){return GOT[f]!==true})}
+// then: cosa fare dopo il disegno (anche quando prima va scaricato un file)
+function renderAll(then){var w=needs();
+ if(w.length){Promise.all(w.map(part)).then(function(){renderAll(then)},function(e){console.error(e);$('plan').innerHTML='<p class="note">Non riesco a caricare i dati della guida: controlla la connessione e ricarica la pagina.</p>'});return}
+ bind();drawPick();renderClass();$('bSel').innerHTML=bCards();renderPath();drawMap();renderLevel();bugLink();unsure();dgmInit();if(S.tab==='mappa')setTimeout(function(){dgmShow(DM.want)},40);if(then)then()}
+initMap();renderAll(function(){$('bSure').checked=!!P.sure;document.body.classList.toggle('sure',!!P.sure);goHome(HOME)});

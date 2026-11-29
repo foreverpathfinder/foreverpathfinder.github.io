@@ -73,10 +73,7 @@
 ["<h2>Fonti e affidabilità</h2>","<h2>Fuentes y fiabilidad</h2>"],
 ["FN={A:'Alleanza',H:'Orda'}","FN={A:'Alianza',H:'Horda'}"],
 ["'Impara <b>'","'Aprende <b>'"],
-["'</b> dal Trainer (Apprentice, skill 1–75)'","'</b> en el entrenador (Apprentice, skill 1–75)'"],
 ["': raccogli lungo la rotta mentre fai quest.'","': recolecta por la ruta mientras haces misiones.'"],
-["'</b>: Journeyman (skill 50 → max 150) dal Trainer.'","'</b>: Journeyman (skill 50 → máx. 150) en el entrenador.'"],
-["'</b>: Expert (skill 125 → max 225) dal Trainer.'","'</b>: Expert (skill 125 → máx. 225) en el entrenador.'"],
 ["P.join(' e ')","P.join(' y ')"],
 [">Calcolatore ›</button>",">Calculadora ›</button>"],
 ["'Le <b>Waylaid Crates</b> diventano utilizzabili (consegna: '","'Las <b>Waylaid Crates</b> se pueden usar (entrega: '"],
@@ -321,5 +318,9 @@
 ["<h2>Rotation</h2>","<h2>Rotación</h2>"],
 ["<h2>Bags</h2>","<h2>Bolsas</h2>"],
 ["class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Talent tree</button>","class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Árbol de talentos</button>"],
-["$('wfTreeBtn').textContent=tree+' talent tree'","$('wfTreeBtn').textContent=tree+': árbol de talentos'"]
+["$('wfTreeBtn').textContent=tree+' talent tree'","$('wfTreeBtn').textContent=tree+': árbol de talentos'"],
+["Non riesco a caricare i dati della guida: controlla la connessione e ricarica la pagina.","No se han podido cargar los datos de la guía: revisa la conexión y recarga la página."],
+["'</b> dal Trainer ('","'</b> en el entrenador ('"],
+["' → max '","' → máx. '"],
+["' dal Trainer.'","' en el entrenador.'"]
 ]
