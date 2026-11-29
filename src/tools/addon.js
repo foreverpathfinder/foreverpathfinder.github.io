@@ -74,8 +74,11 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
    const G=(D.dungeons||{}).dungeons||{},dg={};
    for(const f of ['A','H'])dg[f]=D.factions[f].dungeons.filter(d=>d[1]<=MAXL+2).map(d=>{const x=G[EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()]||{},v=(x.v||{})[f]||[],q=x.q||{},last=a=>a.filter(s=>typeof s==='string').pop()||'';
     // dal menu dei dungeon (1.5): anche dove si trova e nota della fazione, catena della chiave, boss e consigli; senza giudizio, "salta" se la nota lo sconsiglia
+    // chi può fare le quest (x.qa da QuestieDB, come nella scheda Dungeon del sito): via quelle dell'altra fazione; razze e classi
+    // ammesse ("human,dwarf", "" = tutte) le controlla l'addon col personaggio
+    const qa=x.qa||{},qf=n=>{const a=qa[EN(n)];return !a||!a[0]||a[0]===f},qx=n=>{const a=qa[EN(n)]||[];return [(a[1]||[]).join(','),(a[2]||[]).join(',')]};
     const skip=!v[0]&&/non consigliat|not recommended|no recomendad|déconseill/i.test(d[4]||'');
-    return [d[0].replace(/[★✔🟡]/g,'').trim(),d[1],d[2],v[0]||(skip?'skip':''),v[1]||'',v[2]||'',x.e||'',(q[f]||[]).concat(q.N||[]).map(y=>[y[0],last(y.slice(1))]),(q.C||[]).map(y=>[y[0],y[1],last(y.slice(2))]),
+    return [d[0].replace(/[★✔🟡]/g,'').trim(),d[1],d[2],v[0]||(skip?'skip':''),v[1]||'',v[2]||'',x.e||'',(q[f]||[]).concat(q.N||[]).filter(y=>qf(y[0])).map(y=>[y[0],last(y.slice(1)),...qx(y[0])]),(q.C||[]).filter(y=>qf(y[0])).map(y=>[y[0],y[1],last(y.slice(2)),qx(y[0])[0]]),
      (x.k||{})[f]||'',x.b||[],x.t||[],d[3]||'',d[4]||'',/★/.test(d[0])]});
    // scheda Profession (1.7): percorsi 1–300 di profs.json, già nella lingua della pagina
    const X=D.profs;const nm=t=>String(t).replace(/\s*🟡/g,'');out._prof={ranks:X.ranks,src:nm(X.routeSource),picks:Object.fromEntries(Object.entries(X.classPicks||{}).map(([c,t])=>[c,nm(t)])),list:X.professions.map(p=>({name:p.name,icon:p.icon,type:p.type,route:p.route||[],alt:p.alt||[],altTitle:p.altTitle||'',how:p.rankHow||{},forever:p.forever||[],camp:p.camp||'',gold:p.gold||'',tips:p.tips||[],ap:p.apprentice||[]}))};
@@ -143,7 +146,7 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  const tx=x=>lua(clean(String(x).replace(/<[^>]+>/g,''))),txb=x=>lua(clean(String(x).replace(/<b>/g,'{').replace(/<\/b>/g,'}').replace(/<[^>]+>/g,'')));
  s+='}\nForeverPathfinderDungeons = {\n';
  for(const l of LL){s+=' '+l+' = {\n';
-  for(const f of ['A','H'])s+='  '+f+' = {\n'+all[l]._dg[f].map(d=>'   { '+tx(d[0])+', '+d[1]+', '+d[2]+', '+lua(d[3])+', '+tx(d[4])+', '+tx(d[5])+', '+tx(d[6])+',\n    { '+d[7].map(q=>'{ '+tx(q[0])+', '+tx(q[1])+' }').join(', ')+' },\n    { '+d[8].map(q=>'{ '+tx(q[0])+', '+lua(q[1])+', '+tx(q[2])+' }').join(', ')+' },\n    '+tx(d[9])+', { '+d[10].map(tx).join(', ')+' }, { '+d[11].map(txb).join(', ')+' }, '+tx(d[12])+', '+tx(d[13])+', '+(d[14]?'true':'false')+' },').join('\n')+'\n  },\n';
+  for(const f of ['A','H'])s+='  '+f+' = {\n'+all[l]._dg[f].map(d=>'   { '+tx(d[0])+', '+d[1]+', '+d[2]+', '+lua(d[3])+', '+tx(d[4])+', '+tx(d[5])+', '+tx(d[6])+',\n    { '+d[7].map(q=>'{ '+tx(q[0])+', '+tx(q[1])+', '+lua(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    { '+d[8].map(q=>'{ '+tx(q[0])+', '+lua(q[1])+', '+tx(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    '+tx(d[9])+', { '+d[10].map(tx).join(', ')+' }, { '+d[11].map(txb).join(', ')+' }, '+tx(d[12])+', '+tx(d[13])+', '+(d[14]?'true':'false')+' },').join('\n')+'\n  },\n';
   // consigli generali e glossario della scheda Dungeon del sito
   s+='  info = { '+all[l]._dginfo[0].map(txb).join(', ')+' }, glossary = '+txb(all[l]._dginfo[1])+',\n';
   s+=' },\n'}

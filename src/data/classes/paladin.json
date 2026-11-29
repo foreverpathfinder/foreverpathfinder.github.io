@@ -637,7 +637,7 @@
    "npc": [
     "Marshal McBride"
    ],
-   "t": "<b>A Scribbled Letter</b> / <b>Consecrated Letter</b>: prendi la quest da Marshal McBride a Northshire Abbey. Segui la catena di Northshire (kobold, Defias) e torna dal Trainer della tua zona. Il Paladin inizia così."
+   "t": "<b>Consecrated Letter</b>: prendi la quest da Marshal McBride a Northshire Abbey. Segui la catena di Northshire (kobold, Defias) e torna dal Trainer della tua zona. Il Paladin inizia così."
   },
   {
    "l": 1,
@@ -648,7 +648,7 @@
    "npc": [
     "Sten Stoutarm"
    ],
-   "t": "<b>Consecrated Rune</b> / <b>Archaic Rune</b>: prendi la quest da Sten Stoutarm. Segui la catena della tua zona di partenza e torna dal Trainer."
+   "t": "<b>Consecrated Rune</b>: prendi la quest da Sten Stoutarm. Segui la catena della tua zona di partenza e torna dal Trainer."
   },
   {
    "l": 1,

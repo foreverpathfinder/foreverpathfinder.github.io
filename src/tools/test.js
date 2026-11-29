@@ -30,6 +30,33 @@ const r=await p.evaluate(async()=>{const bad=[];let n=0;const LG=document.docume
  const go=document.querySelector('#qgo .go[data-x]');go.click();await new Promise(r=>setTimeout(r,800));
  goHome(true);scan();
  return {lang:LG,n,bad:bad.slice(0,10),nbad:bad.length,okc,zoom:MAP.getZoom(),popup:!!document.querySelector('.leaflet-popup'),ita:[...ita],eng:[...eng]}});
+// filtro per personaggio: in ogni razza × classe × cambio continente × build, nel Percorso e nella scheda Dungeon non devono comparire
+// quest che quel personaggio non può fare (classe, razza o fazione da QuestieDB, questinfo.json; quest omonime: quelle entro 10 livelli)
+// né pulsanti 📍 su NPC della fazione nemica (worldmap.json) o su punti dentro una città nemica
+const QJ=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/questinfo.json'),'utf8')),QI=QJ.quests,WMC=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/worldmap.json'),'utf8')).continents;
+// fazione degli NPC: QuestieDB (friendlyToFaction: A, H, AH = neutrale) dove c'è, altrimenti il lato di Wowhead (che per i goblin dà la fazione delle quest)
+const SIDE={},TOWN=[];for(const M of Object.values(WMC)){for(const p of [...M.quests,...M.inn,...M.fp,...Object.values(M.trainers).flat(),...Object.values(M.prof).flat()])(SIDE[p[0]]=SIDE[p[0]]||[]).push(p[1]);
+ for(const p of M.places)if(p[2]&&(p[1]==='capital'||p[1]==='town'))TOWN.push([p[0],p[2],p[3]+M.ox,p[4]+M.oy,p[1]==='capital'?400:150])}
+for(const [n,f] of Object.entries(QJ.npc||{}))SIDE[n]=[{A:1,H:2,AH:0}[f]];
+const NOTQ=[...new Set(Object.values(WMC).flatMap(M=>[...M.dg,...M.places,...M.zones].map(x=>x[0])))];
+const filt=await p.evaluate(({QI,SIDE,TOWN,NOTQ})=>{const bad=[],RID={human:1,orc:2,dwarf:3,nightelf:4,undead:5,tauren:6,gnome:7,troll:8,skyborne_a:33,skyborne_h:34},CID={warrior:1,paladin:2,hunter:3,rogue:4,priest:5,shaman:7,mage:8,warlock:9,druid:11};
+ const bit=(m,n)=>!m||Math.floor(m/2**(n-1))%2===1,nq=new Set(NOTQ.concat(Object.values(D.factions).flatMap(F=>F.dungeons.map(d=>d[0].replace(/[★✔🟡]/g,'').trim()))).map(n=>n.replace(/^The /,'')));
+ const can=(n,l,dg)=>{const e=QI[n];if(!e||(!dg&&nq.has(n.replace(/^The /,''))))return true;const near=e.filter(x=>Math.abs(x[3]-l)<=10),E=near.length&&!dg?near:e,s=RA.faction==='A'?1:2;
+  return E.some(x=>(!x[0]||x[0]===s)&&bit(x[1],RID[S.r])&&bit(x[2],CID[S.c]))};
+ const pin=(g,l,who)=>{const n=EN(g.textContent.replace(/^\W+/,'').trim()),s=RA.faction==='A'?1:2,sd=SIDE[n],x=+g.dataset.x,y=+g.dataset.y;
+  if(sd&&!sd.some(v=>!v||v===s))return who+' liv. '+l+': 📍 '+n+' è della fazione nemica';
+  const t=!nq.has(n.replace(/[★✔🟡]/g,'').trim().replace(/^The /,''))&&TOWN.find(t=>t[1]!==s&&(t[2]-x)**2+(t[3]-y)**2<t[4]**2);if(t&&!(sd&&sd.some(v=>v===s)))return who+' liv. '+l+': 📍 '+n+' è dentro '+t[0]};
+ for(const r of Object.keys(D.races))for(const c of D.races[r].classes)for(const x of [0,1])for(const B of (D.classes[c].builds||[{id:'a'}])){
+  S.r=r;S.c=c;S.o.x=x;S.o.b[c]=B.id;S.o.dg=1;try{renderAll()}catch(e){bad.push(r+'-'+c+' '+e.message);continue}if(x&&!PT)continue;const who=r+'-'+c+(x?'-x':'')+'-'+B.id;
+  document.querySelectorAll('#chaps .chap').forEach(ch=>{const l0=+(ch.querySelector('summary small').textContent.match(/\d+/)||[1])[0];
+   ch.querySelectorAll('.body>.btns .go[data-x]').forEach(g=>{const m=pin(g,l0,who);if(m)bad.push(m)});
+   ch.querySelectorAll('.task').forEach(t=>{const l=+t.querySelector('.lv').textContent.replace(/\D/g,'')||l0;
+    t.querySelectorAll('.tx b').forEach(b=>{const n=EN(b.textContent.replace(/[:\s]+$/,'').trim());if(!can(n,l))bad.push(who+' liv. '+l+': quest «'+n+'» non è per '+r+' '+c)});
+    t.querySelectorAll('.go[data-x]').forEach(g=>{const m=pin(g,l,who);if(m)bad.push(m)})})});
+  document.querySelectorAll('#dlist .dg').forEach(d=>d.querySelectorAll('ul.dq>li').forEach(li=>{const b=li.querySelector('b');if(b&&!can(EN(b.textContent.trim()),+d.dataset.a,1))bad.push(who+' dungeon '+d.querySelector('summary b').textContent+': quest «'+EN(b.textContent.trim())+'» non è per '+r+' '+c);
+   li.querySelectorAll('.go[data-x]').forEach(g=>{const m=pin(g,+d.dataset.a,who+' dungeon');if(m)bad.push(m)})}))}
+ S.o.b={};renderAll();return [...new Set(bad)]},{QI,SIDE,TOWN,NOTQ});
+r.nfiltro=filt.length;r.nbad+=filt.length;r.bad=r.bad.concat(filt).slice(0,10);if(filt.length)fs.writeFileSync(path.join(__dirname,'../i18n/filtro-'+lang+'.txt'),filt.join('\n')+'\n');
 // frasi inglesi: non contano quelle che lo sono solo per nomi propri rimasti in inglese (testi uguali in italiano e in inglese: zone, quest, fonti)
 const EW=/(?<![\w’'-])(the|and|with|you|your|when|after|before|from|this|that|which|until|then|only|into|while|because|should|level|levels|quests? giver|to get|you can)(?![\w’'-])/i;
 r.eng=r.eng.filter(s=>{for(const n of IDN)if(s.includes(n))s=s.split(n).join(' ');return EW.test(s)});

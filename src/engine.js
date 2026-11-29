@@ -84,8 +84,10 @@ function hubBtns(s){var x=s[2],y=s[3],h=goBtn(s[0],x,y,s[4],'<b>'+s[0]+'</b>');
  S.o.prof.forEach(function(p){h+=npcBtn(near(D.map.prof[pkey(p)],x,y),p+' Trainer')});return h}
 function npcLinks(html,skip){var t=txt(html),h='',seen=skip||{};RT.quests.forEach(function(q){if(!seen[q[0]]&&t.indexOf(q[0])>-1){seen[q[0]]=1;h+=goBtn(q[0],q[2],q[3],6.25,'<b>'+q[0]+'</b><br>'+q[1])}});return h}
 // milestone: {t, r?:[razze], f?:'A'|'H', n?:[[npc,x,y]]} → solo quelle della tua razza/fazione, con 📍 sugli NPC
+// quest di un dungeon che il personaggio può fare (x.qa da QuestieDB: [fazione, razze, classi], 0 = tutte)
+function qOk(x,n){var a=(x.qa||{})[EN(n)];return !a||((!a[0]||a[0]===RA.faction)&&(!a[1]||a[1].indexOf(S.r)>-1)&&(!a[2]||a[2].indexOf(S.c)>-1))}
 function msFor(l){return [].concat(RT.milestones[l]||[],CL.milestones[l]||[],(FA.milestones&&FA.milestones[l])||[]).filter(function(m){return (!m.r||m.r.indexOf(S.r)>-1)&&(!m.f||m.f===RA.faction)&&(!m.c||m.c.indexOf(S.c)>-1)&&(!m.b||m.b.indexOf(CL.B?CL.B.id:'a')>-1)})}
-function msBtns(m){var seen={},h=(m.n||[]).map(function(n){seen[n[0]]=1;return goBtn(n[0],n[1],n[2],6.25,'<b>'+n[0]+'</b>')}).join('');return h+npcLinks(m.t,seen)}
+function msBtns(m){var seen={},h=(m.n||[]).filter(function(n){return mine(n[3])}).map(function(n){seen[n[0]]=1;return goBtn(n[0],n[1],n[2],6.25,'<b>'+n[0]+'</b>')}).join('');return h+npcLinks(m.t,seen)}
 function dgBtn(name,all){var n=EN(name.replace(/[★✔🟡]/g,'').trim()).toLowerCase(),d=D.map.dg.filter(function(x){return EN(x[0]).toLowerCase()===n||n.indexOf(EN(x[0]).toLowerCase())>-1||EN(x[0]).toLowerCase().indexOf(n)>-1})[0];if(!d)return '';return (all?D.map.dg.filter(function(x){return x[0]===d[0]}):[d]).map(function(x){return goBtn(x[6]&&all?x[6]:name,x[2],x[3],5.5,'<b>⚔ '+x[0]+'</b><br>Livelli '+x[1]+(x[6]?' · '+x[6]:''))}).join(' ')}
 document.addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;e.preventDefault();
  if(b.dataset.lv){S.L=+b.dataset.lv;renderLevel();return}
@@ -267,17 +269,17 @@ function renderClass(){
  $('camp').innerHTML=CL.camp.map(function(c,i){return card(c[2],c[0],c[3],'<span class="note">· '+c[1]+'</span>'+(i<3?' <span class="pill p-ok">priorità '+(i+1)+'</span>':''))}).join('');
  // dungeon
  // scheda Dungeon: una scheda apribile per dungeon (D.dungeons da data/dungeons.json), giudizio per la tua fazione, quest tue e della tua classe
- var DG=D.dungeons||{dungeons:{},general:[]},fk=RA.faction,ql=function(a,x,d){return a.map(function(q){var p=(x.qp||{})[EN(q[0])];return '<li><b>'+q[0]+'</b> · '+q[q.length-1]+(p?' '+goBtn(p[2],p[0],p[1],6.25,'<b>'+q[0]+'</b><br>'+p[2]):p===0?' '+dgBtn(d[0]):'')+'</li>'}).join('')},
+ var DG=D.dungeons||{dungeons:{},general:[]},fk=RA.faction,ql=function(a,x,d){return a.map(function(q){var p=(x.qp||{})[(q.k||'C')+'|'+EN(q[0])];return '<li><b>'+q[0]+'</b> · '+q[q.length-1]+(p?' '+goBtn(p[2],p[0],p[1],6.25,'<b>'+q[0]+'</b><br>'+p[2]):p===0?' '+dgBtn(d[0]):'')+'</li>'}).join('')},
   // boss in ordine, ognuno con il suo consiglio (il consiglio che nomina il boss); quelli che non nominano un boss vanno in "In generale"
   bl=function(x){var used={},li=(x.b||[]).map(function(b){var n=b.replace(/\s*\(.*$/,''),t=(x.t||[]).filter(function(t){return !used[t]&&(t.indexOf('<b>'+n)>-1||t.indexOf('<b>'+n.replace(/'/g,'’'))>-1||n.indexOf('Sneed')===0&&t.indexOf('<b>Sneed</b>')>-1)})[0];if(t)used[t]=1;return '<li>'+(t||'<b>'+b+'</b>')+(t&&b!==n?' <span class="note">'+b.slice(n.length).trim()+'</span>':'')+'</li>'}).join(''),
    rest=(x.t||[]).filter(function(t){return !used[t]});return (li?'<h4>Boss, in ordine: cosa fare</h4><ol>'+li+'</ol>':'')+(rest.length?'<h4>In generale</h4><ul>'+rest.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')};
  $('dgen').innerHTML='<b class="t">Come conviene farli</b><ul>'+DG.general.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+(DG.glossary?'<p class="note">'+DG.glossary+'</p>':'');
  var dk=function(d){return EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()},dx=function(d){return DG.dungeons[dk(d)]||{}},sk=function(d){var v=(dx(d).v||{})[fk];return v&&v[0]==='skip'?1:0};
  $('dlist').innerHTML=FA.dungeons.filter(function(d){return d[1]<=MAXL+2}).sort(function(a,b){return sk(a)-sk(b)||a[1]-b[1]}).map(function(d){var x=dx(d),v=(x.v||{})[fk],q=x.q||{},
-   mq=(q[fk]||[]).concat(q.N||[]),cq=(q.C||[]).filter(function(c){return c[1]===S.c}),V={go:['p-ok','✔ Vai'],opt:['p-wa','🟡 Facoltativo'],skip:['p-bad','✖ Salta']}[v&&v[0]];
+   tag=function(a,k){return (a||[]).map(function(c){var o=c.slice();o.k=k;return o})},mq=tag(q[fk],fk).concat(tag(q.N,'N')).filter(function(c){return qOk(x,c[0])}),cq=(q.C||[]).filter(function(c){return c[1]===S.c&&qOk(x,c[0])}),V={go:['p-ok','✔ Vai'],opt:['p-wa','🟡 Facoltativo'],skip:['p-bad','✖ Salta']}[v&&v[0]];
   return '<details class="dg'+(v&&v[0]==='skip'?' skip':'')+'" data-a="'+d[1]+'" data-b="'+d[2]+'"><summary><span><b>'+d[0]+'</b><small>Livelli '+d[1]+'–'+d[2]+' · '+d[3]+'</small></span>'+(V?'<span class="pill '+V[0]+'">'+V[1]+(v[1]?' '+v[1]:'')+'</span>':'')+'</summary>'+
    (v&&v[2]?'<p><b>'+v[2]+'</b></p>':'')+(x.e?'<p>📍 '+x.e+' '+dgBtn(d[0],1)+' '+dgmBtn(dk(d))+'</p>':'<p>'+dgBtn(d[0],1)+' '+dgmBtn(dk(d))+'</p>')+(x.k&&x.k[fk]?'<p>🔑 <b>Chiave:</b> '+x.k[fk]+'</p>':'')+
-   (mq.length||cq.length?'<h4>Prima di entrare, prendi le quest</h4><ul>'+ql(mq,x,d)+ql(cq,x,d)+'</ul>':'')+bl(x)+
+   (mq.length||cq.length?'<h4>Prima di entrare, prendi le quest</h4><ul class="dq">'+ql(mq,x,d)+ql(cq,x,d)+'</ul>':'')+bl(x)+
    '</details>'}).join('');
  dgNow();
  // fonti

@@ -304,6 +304,13 @@ local function charKey()
   return r and c and (r .. "-" .. c:lower())
 end
 
+-- quest di un dungeon per il personaggio (razze e classi ammesse da QuestieDB, "human,dwarf"; "" o nil = tutte)
+function V.forMe(races, classes) -- in V: il file ha già 200 variabili locali
+  local r, c = (charKey() or ""):match("^(.-)%-(%a+)$")
+  local has = function(list, x) return not list or list == "" or not x or ("," .. list .. ","):find("," .. x .. ",", 1, true) ~= nil end
+  return has(races, r) and has(classes, c)
+end
+
 -- variante della guida per le opzioni scelte (build, dungeon, cambio continente), decodificata una volta sola
 local function guide()
   local k = charKey()
@@ -1201,8 +1208,8 @@ local function low(x) return (x:gsub("’", "'"):lower()) end
 -- quest di un dungeon per il tuo personaggio: quelle della fazione più quelle della tua classe, { nome, da chi, di classe }
 local function dgQuests(d)
   local out, cls = {}, low(select(2, UnitClass("player")) or "")
-  for _, q in ipairs(d[8]) do out[#out + 1] = { q[1], q[2] } end
-  for _, q in ipairs(d[9]) do if low(q[2]) == cls then out[#out + 1] = { q[1], q[3], true } end end
+  for _, q in ipairs(d[8]) do if V.forMe(q[3], q[4]) then out[#out + 1] = { q[1], q[2] } end end
+  for _, q in ipairs(d[9]) do if low(q[2]) == cls and V.forMe(q[4]) then out[#out + 1] = { q[1], q[3], true } end end
   return out
 end
 -- quante ne hai: totale, nel registro, fatte (da Questie)
@@ -3011,8 +3018,8 @@ SlashCmdList.FOREVERPATHFINDER = function(msg)
       say("|cff7fd4b0" .. dgLabel(d) .. "|r " .. d[6])
       if d[7] ~= "" then DEFAULT_CHAT_FRAME:AddMessage("  " .. T.dgEntry:format(d[7])) end
       DEFAULT_CHAT_FRAME:AddMessage("  " .. T.dgQuests)
-      for _, q in ipairs(d[8]) do DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r: " .. q[2]) end
-      for _, q in ipairs(d[9]) do if q[2] == cls then DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r " .. T.dgClass .. ": " .. q[3]) end end
+      for _, q in ipairs(d[8]) do if V.forMe(q[3], q[4]) then DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r: " .. q[2]) end end
+      for _, q in ipairs(d[9]) do if q[2] == cls and V.forMe(q[4]) then DEFAULT_CHAT_FRAME:AddMessage("   - |cffffd100" .. q[1] .. "|r " .. T.dgClass .. ": " .. q[3]) end end
     end
     return
   elseif cmd == "cerca" or cmd == "find" or cmd == "search" then

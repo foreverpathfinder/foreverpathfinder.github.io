@@ -269,6 +269,29 @@ check(f.shown and said(DM) and has(DM), "/fp cerca apre il Percorso sulla tappa 
 local lv0 = LEVEL; LEVEL = 18; fp("dungeon"); LEVEL = lv0
 check(said(N("Red Silk Bandanas")) and said(N("The Defias Brotherhood")), "/fp dungeon elenca le quest dei Deadmines")
 local n0 = #chat; fp("find zzzzzz"); check(#chat == n0 + 1, "ricerca senza risultati: un solo messaggio")
+-- 4e) quest dei dungeon solo per chi le può fare (QuestieDB, questinfo.json): per ogni razza-classe /fp dungeon, dal 15 al 60, non
+-- nomina quest di un'altra classe, razza o fazione (RESTRICT da addon-test.js; prima Tabetha's Task, quest del Mage da Ursyn Ghull a
+-- Thunder Bluff, compariva a tutti, anche a un Human Paladin)
+local RESTRICT = load(RESTRICT_SRC)()
+local seen = 0
+for _, k in ipairs(keys) do
+  fp("set " .. k)
+  local r, c, side = k:match("^(.-)%-(%a+)$"); side = D[k].faction
+  local lv0 = LEVEL
+  for lv = 15, 60, 3 do
+    local n0 = #chat; LEVEL = lv; fp("dungeon")
+    for i = n0 + 1, #chat do for name, a in pairs(RESTRICT) do
+      if chat[i]:find("|cffffd100" .. N(name) .. "|r", 1, true) then
+        seen = seen + 1
+        local ok = (a[1] == "" or a[1] == side) and (a[2] == "" or ("," .. a[2] .. ","):find("," .. r .. ",", 1, true)) and (a[3] == "" or ("," .. a[3] .. ","):find("," .. c .. ",", 1, true))
+        check(ok, k .. " al " .. lv .. ": /fp dungeon nomina " .. name .. ", che non è per questo personaggio")
+      end
+    end end
+  end
+  LEVEL = lv0
+end
+check(seen > 0, "la prova delle quest dei dungeon non ha visto nessuna quest limitata")
+fp("set " .. EXPECT_KEY)
 -- 4c) /fp debug: versioni, token di razza e guida riconosciuta
 fp("auto"); n0 = #chat; fp("debug")
 local dbg = table.concat(chat, "\n", n0 + 1)
