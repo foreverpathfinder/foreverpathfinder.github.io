@@ -116,6 +116,8 @@
 ["'<div class=\"box\"><b class=\"t\">Dungeon nel range</b>'","'<div class=\"box\"><b class=\"t\">Mazmorras a tu nivel</b>'"],
 ["Il calcolatore di wowforever.be usa i cookie di Google Analytics. Lo carico solo se accetti.","La calculadora de wowforever.be usa cookies de Google Analytics. Solo se carga si aceptas."],
 ["Accetta e carica","Aceptar y cargar"],
+[" (quelli già salvati da wowforever.be si cancellano dalle impostazioni del browser)"," (las cookies que wowforever.be ya guardó se borran desde los ajustes del navegador)"],
+["Contatore di hits.sh: niente cookie, riceve solo indirizzo IP e browser. ","Contador de visitas de hits.sh: sin cookies, solo recibe tu dirección IP y tu navegador. "],
 ["Ritira il consenso ai cookie","Retirar el consentimiento de cookies"],
 ["'Carico il talent tree…'","'Cargando el árbol de talentos…'"],
 ["'wowforever.be non risponde: tocca “Apri ↗”'","'wowforever.be no responde: toca “Abrir ↗”'"],
@@ -318,6 +320,6 @@
 ["<h2 id=\"bTitle\">Talents</h2>","<h2 id=\"bTitle\">Talentos</h2>"],
 ["<h2>Rotation</h2>","<h2>Rotación</h2>"],
 ["<h2>Bags</h2>","<h2>Bolsas</h2>"],
-["class=\"on\" id=\"wfTreeBtn\">Talent tree</button>","class=\"on\" id=\"wfTreeBtn\">Árbol de talentos</button>"],
+["class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Talent tree</button>","class=\"on\" aria-pressed=\"true\" id=\"wfTreeBtn\">Árbol de talentos</button>"],
 ["$('wfTreeBtn').textContent=tree+' talent tree'","$('wfTreeBtn').textContent=tree+': árbol de talentos'"]
 ]

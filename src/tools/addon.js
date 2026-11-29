@@ -18,19 +18,21 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
   await p.goto('file:///'+path.join(ROOT,'WoW_Forever_Leveling_Companion'+f+'.html').replace(/\\/g,'/')+'#gnome-mage',{waitUntil:'load'});
   all[l]=await p.evaluate(TABS=>{
    // una scheda del sito → righe: "1"/"2"/"3" titoli, "0" paragrafi; grassetto tra \x01 e \x02 (l'addon lo colora)
+   // voci dell'ordine dei talent point (pulsanti sul sito): una riga ciascuna, senza icona; le card delle build (Scegli la build) no
+   const isO=n=>n.tagName==='BUTTON'&&n.classList.contains('o');
    const SKIP=/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|SVG|SCRIPT|STYLE|CANVAS|DIALOG|NAV)$/,BLOCK=/^(DIV|P|UL|OL|LI|TABLE|THEAD|TBODY|TR|H1|H2|H3|H4|H5|DETAILS|SUMMARY|SECTION|HEADER|FOOTER|BLOCKQUOTE|PRE|FIGURE|LABEL|DL|DT|DD)$/;
    // via ciò che vale solo sul sito: mappe, il calcolatore dei talent (iframe di wowforever.be), i pulsanti-link
-   const hidden=e=>e.hidden||e.getAttribute('aria-hidden')==='true'||e.style.display==='none'||e.classList.contains('lwrap')||e.id==='wfBox'||e.classList.contains('wfhead')||e.classList.contains('wfmodes')||(e.previousElementSibling||{}).id==='wfBox'||(e.tagName==='A'&&e.classList.contains('btn'));
+   const hidden=e=>e.hidden||e.classList.contains('bcard')||e.classList.contains('visits')||e.getAttribute('aria-hidden')==='true'||e.style.display==='none'||e.classList.contains('lwrap')||e.id==='wfBox'||e.classList.contains('wfhead')||e.classList.contains('wfmodes')||(e.previousElementSibling||{}).id==='wfBox'||(e.tagName==='A'&&e.classList.contains('btn'));
    // elementi non "inline" (span in flex o in griglia) sul sito sono separati dal layout: qui da uno spazio
    // icona del gioco (Wowhead usa gli stessi nomi del client): \x03nome\x04, poi la riga la porta davanti come "^nome^"
    const ico=n=>{const m=(n.getAttribute('src')||'').match(/zamimg\.com\/images\/wow\/icons\/\w+\/([\w-]+)\.jpg/);return m?'\x03'+m[1]+'\x04':''};
-   const inl=n=>{if(n.nodeType===3)return n.textContent;if(n.nodeType===1&&n.tagName==='IMG')return ico(n);if(n.nodeType!==1||SKIP.test(n.tagName)||hidden(n))return'';if(n.tagName==='BR')return'\n';
+   const inl=n=>{if(n.nodeType===3)return n.textContent;if(n.nodeType===1&&n.tagName==='IMG')return n.closest('.order')?'':ico(n);if(n.nodeType!==1||SKIP.test(n.tagName)||hidden(n))return'';if(n.tagName==='BR')return'\n';
     const t=[].map.call(n.childNodes,inl).join(''),sp=getComputedStyle(n).display!=='inline'?' ':'';return sp+(/^(B|STRONG)$/.test(n.tagName)&&t.trim()?'\x01'+t+'\x02':t)+sp};
    // le icone della riga vanno davanti (al massimo 8, es. la sequenza della rotation): tipo + "^nome,nome^" + testo
    const icoFront=x=>{const m=[...new Set([...x.matchAll(/\x03([^\x04]+)\x04/g)].map(z=>z[1]))].slice(0,8),r=x.slice(1).replace(/\x03[^\x04]*\x04/g,'').replace(/^\s+/,'');return m.length?x[0]+'^'+m.join(',')+'^'+r:x[0]+r};
    const lines=root=>{const out=[];let buf='';const flush=()=>{const t=buf.replace(/\s*\n\s*/g,'\n').replace(/[ \t\r]+/g,' ').trim();if(t.replace(/[\x01\x02]|\x03[^\x04]*\x04/g,'').trim())out.push('0'+t);buf=''};
     const walk=el=>{for(const n of el.childNodes){
-     if(n.nodeType!==1||!BLOCK.test(n.tagName)){buf+=inl(n);continue}
+     if(n.nodeType!==1||!(BLOCK.test(n.tagName)||isO(n))){buf+=inl(n);continue}
      if(hidden(n))continue;flush();const tg=n.tagName;
      if(/^H[1-5]$/.test(tg)||tg==='SUMMARY'){const t=inl(n).replace(/[\x01\x02]/g,'').replace(/\s+/g,' ').trim();if(t)out.push((tg==='H2'?'1':tg==='H3'?'2':'3')+t);continue}
      if(tg==='TR'){const c=[].map.call(n.children,td=>{const t=inl(td).replace(/\s+/g,' ').trim();return td.tagName==='TH'&&t?'\x01'+t+'\x02':t}).filter(x=>x.replace(/[\x01\x02]/g,'').trim());if(c.length)out.push('0'+c.join(' · '));continue}
@@ -48,7 +50,7 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
      S.o.b[c]=bb;S.o.dg=dg;S.o.x=x;renderAll();
      const ch=[],tasks=[];document.querySelectorAll('#chaps .chap').forEach((d,i)=>{ch.push(d.querySelector('summary b').textContent);
       // solo il testo della voce: via i pulsanti (mappa, calcolatore), liste separate da "; "
-      d.querySelectorAll('label.task').forEach(t=>{const y=t.querySelector('.tx').cloneNode(true);y.querySelectorAll('button,a').forEach(e=>e.remove());y.querySelectorAll('br').forEach(e=>e.replaceWith(' '));y.querySelectorAll('li').forEach(e=>e.append('; '));
+      d.querySelectorAll('.task').forEach(t=>{const y=t.querySelector('.tx').cloneNode(true);y.querySelectorAll('button,a').forEach(e=>e.remove());y.querySelectorAll('br').forEach(e=>e.replaceWith(' '));y.querySelectorAll('li').forEach(e=>e.append('; '));
        const im=t.querySelector('img.ic'),ic=im?ico(im).replace(/^\x03(.*)\x04$/,'^$1^'):'';
        // segnaposti 📍 (coordinate globali della mappa del sito) e nomi in grassetto (candidati quest)
        const pins=[...t.querySelectorAll('button.go[data-x]')].map(e=>[+e.dataset.x,+e.dataset.y,e.textContent.replace(/^\W+/,'').trim()]);

@@ -23,4 +23,7 @@ for(const c of CASES){const L=lauxlib.luaL_newstate();lualib.luaL_openlibs(L);
  for(const [k,v] of Object.entries({DIR,LEVEL:1,FREE:0,SPENT:0,RESTRICT_SRC,...c})){if(typeof v==='number')lua.lua_pushinteger(L,v);else lua.lua_pushstring(L,to_luastring(v));lua.lua_setglobal(L,to_luastring(k))}
  const st=lauxlib.luaL_loadfile(L,to_luastring(path.join(__dirname,'addon-test.lua')))||lua.lua_pcall(L,0,0,0);
  if(st){bad++;console.log('ERRORE',c.EXPECT_KEY,c.LOCALE,'\n'+lua.lua_tojsstring(L,-1))}}
+// Lua accetta 200 local per file: Core.lua deve lasciarne almeno 3 liberi (variabili nuove nella tabella V o in un blocco do … end)
+{const src=fs.readFileSync(DIR+'/Core.lua','utf8'),NL=String.fromCharCode(10);let n=0;for(;n<=3;n++){const L=lauxlib.luaL_newstate();if(lauxlib.luaL_loadstring(L,to_luastring(src+NL+Array.from({length:n+1},(_,i)=>'local zz'+i).join(NL)))!==0)break}
+ if(n<3){bad++;console.log('ERRORE Core.lua: solo',n,'local liberi su 200 (ne servono almeno 3)')}}
 console.log(bad?bad+' prove fallite':'addon: tutte le prove ok');process.exitCode=bad?1:0;

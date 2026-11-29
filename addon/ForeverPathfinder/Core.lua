@@ -26,7 +26,7 @@ local TT = {
     level = "Liv. %d", stageWord = "TAPPA", build = "Build: %s",
     talentNow = "Talento da prendere ora: %s (%s)", talentNext = "Prossimo talento al liv. %d: %s (%s)", talentDone = "Talenti della guida completati.",
     unknown = "Razza o classe non riconosciute. Scrivi /fp set razza-classe (es. /fp set human-warrior); /fp list per l'elenco.",
-    help = "/fp apre o chiude · /fp opzioni · /fp dungeon · /fp cerca parola · /fp set razza-classe · /fp auto · /fp list · /fp lang · /fp debug · /fp bug",
+    help = "/fp apre o chiude · /fp opzioni · /fp dungeon · /fp cerca parola · /fp set razza-classe · /fp auto · /fp list · /fp lang it/en/es/fr · /fp debug · /fp bug · /fp help",
     bug = "Segnala un errore", bugTxt = "Il link è già selezionato: copialo con Ctrl+C e aprilo nel browser. La pagina non chiede di registrarti.",
     dungeon = "Dungeon: %s · /fp dungeon per le quest", go = "vai", opt = "facoltativo", skip = "da saltare",
     dgAll = "‹ Tutti i dungeon", dgPick = "Clic su un dungeon: quest, boss, come arrivarci. |cff7fd4b0•|r = nuovo in Forever.", dgYou = "adatto al tuo livello", dgLv = "Livelli %d–%d",
@@ -41,7 +41,7 @@ local TT = {
     cSpNow = "Da comprare e prossime", cSpAll = "Tutte", cSpNone = "Niente da comprare adesso: torna dal trainer tra qualche livello.", cBuy = "da comprare", cHave = "appresa",
     cSoon = "al liv. %d", cTal = "talent", cSpTip = "Passa sopra una spell per la descrizione.", cStats = "Stats e armi", cForever = "Novità di Forever",
     dgNone = "Nessun dungeon consigliato al liv. %d.", dgEntry = "Ingresso: %s", dgQuests = "Prima di entrare prendi:", dgClass = "(di classe)",
-    found = "Trovate %d voci per \"%s\":", notFound = "Nessuna voce della guida contiene \"%s\".", lv = "Liv.",
+    found = "Trovate %d voci per \"%s\":", notFound = "Nessuna voce della guida contiene \"%s\".", langBad = "Lingua sconosciuta: %s. Scrivi /fp lang it, en, es o fr.", lv = "Liv.",
     loaded = "caricato: clic sull'icona della minimappa o /fp per aprire la guida.",
     dbgGuide = "Guida: %s (%s)", dbgAuto = "automatica", dbgHand = "scelta a mano",
     dbgTal = "Talenti: spesi %s, liberi %d", dbgSave = "Salvataggi: caricamenti %d, spunte %d",
@@ -91,7 +91,7 @@ local TT = {
     level = "Lvl %d", stageWord = "STAGE", build = "Build: %s",
     talentNow = "Talent to take now: %s (%s)", talentNext = "Next talent at lvl %d: %s (%s)", talentDone = "Guide talents done.",
     unknown = "Race or class not recognized. Type /fp set race-class (e.g. /fp set human-warrior); /fp list for the list.",
-    help = "/fp opens or closes · /fp options · /fp dungeon · /fp find word · /fp set race-class · /fp auto · /fp list · /fp lang · /fp debug · /fp bug",
+    help = "/fp opens or closes · /fp options · /fp dungeon · /fp find word · /fp set race-class · /fp auto · /fp list · /fp lang it/en/es/fr · /fp debug · /fp bug · /fp help",
     bug = "Report an error", bugTxt = "The link is already selected: copy it with Ctrl+C and open it in your browser. The page doesn't ask you to sign up.",
     dungeon = "Dungeon: %s · /fp dungeon for the quests", go = "go", opt = "optional", skip = "skip",
     dgAll = "‹ All dungeons", dgPick = "Click a dungeon: quests, bosses, how to get there. |cff7fd4b0•|r = new in Forever.", dgYou = "right for your level", dgLv = "Levels %d–%d",
@@ -106,7 +106,7 @@ local TT = {
     cSpNow = "To buy and next", cSpAll = "All", cSpNone = "Nothing to buy now: go back to the trainer in a few levels.", cBuy = "to buy", cHave = "learned",
     cSoon = "at lvl %d", cTal = "talent", cSpTip = "Hover a spell for its description.", cStats = "Stats and weapons", cForever = "New in Forever",
     dgNone = "No recommended dungeon at lvl %d.", dgEntry = "Entrance: %s", dgQuests = "Before going in, pick up:", dgClass = "(class)",
-    found = "Found %d items for \"%s\":", notFound = "No guide item contains \"%s\".", lv = "Lvl",
+    found = "Found %d items for \"%s\":", notFound = "No guide item contains \"%s\".", langBad = "Unknown language: %s. Type /fp lang it, en, es or fr.", lv = "Lvl",
     loaded = "loaded: click the minimap icon or type /fp to open the guide.",
     dbgGuide = "Guide: %s (%s)", dbgAuto = "automatic", dbgHand = "picked by hand",
     dbgTal = "Talents: spent %s, free %d", dbgSave = "Saved data: loads %d, checks %d",
@@ -155,7 +155,7 @@ local TT = {
     level = "Nv. %d", stageWord = "ETAPA", build = "Build: %s",
     talentNow = "Talento que coger ahora: %s (%s)", talentNext = "Próximo talento al nv. %d: %s (%s)", talentDone = "Talentos de la guía completados.",
     unknown = "Raza o clase no reconocida. Escribe /fp set raza-clase (p. ej. /fp set human-warrior); /fp list para la lista.",
-    help = "/fp abre o cierra · /fp options · /fp dungeon · /fp find palabra · /fp set raza-clase · /fp auto · /fp list · /fp lang · /fp debug · /fp bug",
+    help = "/fp abre o cierra · /fp options · /fp dungeon · /fp find palabra · /fp set raza-clase · /fp auto · /fp list · /fp lang it/en/es/fr · /fp debug · /fp bug · /fp help",
     bug = "Informar de un error", bugTxt = "El enlace ya está seleccionado: cópialo con Ctrl+C y ábrelo en tu navegador. La página no pide registrarse.",
     dungeon = "Mazmorra: %s · /fp dungeon para las misiones", go = "ve", opt = "opcional", skip = "sáltala",
     dgAll = "‹ Todas las mazmorras", dgPick = "Haz clic en una mazmorra: misiones, jefes, cómo llegar. |cff7fd4b0•|r = novedad de Forever.", dgYou = "adecuada para tu nivel", dgLv = "Niveles %d–%d",
@@ -170,7 +170,7 @@ local TT = {
     cSpNow = "Para comprar y próximos", cSpAll = "Todos", cSpNone = "Nada que comprar ahora: vuelve al entrenador dentro de unos niveles.", cBuy = "comprar", cHave = "aprendido",
     cSoon = "al nv. %d", cTal = "talento", cSpTip = "Pasa el ratón por un hechizo para ver su descripción.", cStats = "Estadísticas y armas", cForever = "Novedades de Forever",
     dgNone = "Ninguna mazmorra recomendada al nv. %d.", dgEntry = "Entrada: %s", dgQuests = "Antes de entrar, coge:", dgClass = "(clase)",
-    found = "Encontradas %d tareas para \"%s\":", notFound = "Ninguna tarea de la guía contiene \"%s\".", lv = "Nv.",
+    found = "Encontradas %d tareas para \"%s\":", notFound = "Ninguna tarea de la guía contiene \"%s\".", langBad = "Idioma desconocido: %s. Escribe /fp lang it, en, es o fr.", lv = "Nv.",
     loaded = "cargado: haz clic en el icono del minimapa o escribe /fp para abrir la guía.",
     dbgGuide = "Guía: %s (%s)", dbgAuto = "automática", dbgHand = "elegida a mano",
     dbgTal = "Talentos: gastados %s, libres %d", dbgSave = "Datos guardados: cargas %d, marcas %d",
@@ -219,7 +219,7 @@ local TT = {
     level = "Niv. %d", stageWord = "ÉTAPE", build = "Build : %s",
     talentNow = "Talent à prendre maintenant : %s (%s)", talentNext = "Prochain talent au niv. %d : %s (%s)", talentDone = "Talents du guide terminés.",
     unknown = "Race ou classe non reconnue. Tapez /fp set race-classe (ex. /fp set human-warrior) ; /fp list pour la liste.",
-    help = "/fp ouvre ou ferme · /fp options · /fp dungeon · /fp find mot · /fp set race-classe · /fp auto · /fp list · /fp lang · /fp debug · /fp bug",
+    help = "/fp ouvre ou ferme · /fp options · /fp dungeon · /fp find mot · /fp set race-classe · /fp auto · /fp list · /fp lang it/en/es/fr · /fp debug · /fp bug · /fp help",
     bug = "Signaler une erreur", bugTxt = "Le lien est déjà sélectionné : copiez-le avec Ctrl+C et ouvrez-le dans votre navigateur. La page ne demande pas d’inscription.",
     dungeon = "Donjon : %s · /fp dungeon pour les quêtes", go = "allez-y", opt = "optionnel", skip = "à éviter",
     dgAll = "‹ Tous les donjons", dgPick = "Cliquez sur un donjon : quêtes, boss, comment y aller. |cff7fd4b0•|r = nouveauté de Forever.", dgYou = "adapté à votre niveau", dgLv = "Niveaux %d–%d",
@@ -234,7 +234,7 @@ local TT = {
     cSpNow = "À acheter et prochains", cSpAll = "Tous", cSpNone = "Rien à acheter maintenant : retournez voir le Trainer dans quelques niveaux.", cBuy = "à acheter", cHave = "appris",
     cSoon = "au niv. %d", cTal = "talent", cSpTip = "Survolez un sort pour sa description.", cStats = "Stats et armes", cForever = "Nouveautés de Forever",
     dgNone = "Aucun donjon conseillé au niv. %d.", dgEntry = "Entrée : %s", dgQuests = "Avant d’entrer, prenez :", dgClass = "(classe)",
-    found = "%d tâches trouvées pour \"%s\" :", notFound = "Aucune tâche du guide ne contient \"%s\".", lv = "Niv.",
+    found = "%d tâches trouvées pour \"%s\" :", notFound = "Aucune tâche du guide ne contient \"%s\".", langBad = "Langue inconnue : %s. Tapez /fp lang it, en, es ou fr.", lv = "Niv.",
     loaded = "chargé : cliquez sur l’icône de la minicarte ou tapez /fp pour ouvrir le guide.",
     dbgGuide = "Guide : %s (%s)", dbgAuto = "automatique", dbgHand = "choisi à la main",
     dbgTal = "Talents : dépensés %s, libres %d", dbgSave = "Données enregistrées : chargements %d, coches %d",
@@ -297,7 +297,7 @@ local V = {}
 local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cfff1eee8Forever Pathfinder|r " .. msg) end
 
 local function charKey()
-  if C.key then return C.key end
+  if C.key and D[C.key] then return C.key end
   local _, r = UnitRace("player")
   local _, c = UnitClass("player")
   r = RACES[r] or (r and r:lower():find("skyborne") and (UnitFactionGroup("player") == "Horde" and "skyborne_h" or "skyborne_a"))
@@ -604,9 +604,12 @@ do
     if fixed then FINAL[name] = id end
     return id
   end
+  -- catena di una quest: dipende solo dall'id e dai dati di Questie, si calcola una volta (false = nessuna catena)
+  local CHAIN = {}
   function qChain(name)
     local id = qFinal(name)
     if not id then return end
+    if CHAIN[id] ~= nil then return CHAIN[id] or nil end
     local ok, res = pcall(function()
       local DBQ = mod("QuestieDB")
       local ids = chainIds(DBQ, id)
@@ -623,6 +626,7 @@ do
       end
       return out
     end)
+    if ok then CHAIN[id] = res or false end -- Questie non pronto (errore): si riprova la volta dopo
     return ok and res or nil
   end
 end
@@ -1673,7 +1677,7 @@ end
 
 -- Talent (1.10): livello scelto (di base il tuo) in grande con il suo talento e il perché; una barra con tutti i livelli della
 -- build, − e + ai lati (clic su un livello per guardarlo); gli alberi con i punti fino a quel livello; i prossimi talenti
-local function drawTalents(g, k, v)
+function V.drawTalents(g, k, v)
   local cls = k:match("-(%a+)$")
   local CD, trees = clsData()[cls] or {}, ForeverPathfinderTrees and ForeverPathfinderTrees[cls] or {}
   local me, fin = UnitLevel("player"), v._rtal or v._tal
@@ -1798,7 +1802,7 @@ local function rangeOf(title) -- "10–19 · …" → 10, 19; "20+ · …" → 2
   a = title:match("^(%d+)%+"); if a then return tonumber(a), 60 end
   a = title:match("^(%d+)"); if a then return tonumber(a), tonumber(a) end
 end
-local function drawClass(g, k, v)
+function V.drawClass(g, k, v)
   local cls, race = k:match("-(%a+)$"), k:match("^(.-)%-%a+$")
   local CD, me = clsData()[cls] or {}, UnitLevel("player")
   V.clsSec = V.clsSec or 1
@@ -2019,7 +2023,7 @@ local function profSteps(name, P, rt, sk, ranks, mx)
   end
   return here
 end
-local function drawProfs(g, k)
+function V.drawProfs(g, k)
   local PD = profData()
   if not PD then return end
   local mine, own, names, labels, sel = myProfs(), {}, {}, {}, nil
@@ -2091,7 +2095,7 @@ end
 
 -- una scheda del sito: ogni titolo "1…" apre una card, poi titoli "2…"/"3…" e paragrafi "0…".
 -- Talent: in cima "Apri in OneForAll"; Dungeon: sotto il titolo di ogni dungeon "Mappa" e "Boss e loot"
-local function drawPage(v, name)
+function V.drawPage(v, name)
   if name == "talent" and _G.OneForAll and OneForAll.TalentCode and OneForAll.OpenPanel then
     cardOpen(); y = y - 12
     button(T.ofa .. " ›", PAD, y, function() ofaLoad(v) end); y = y - 26
@@ -2131,7 +2135,7 @@ end
 
 local minimapIcon -- icona sulla minimappa (più sotto)
 local setLang -- lingua dell addon (più sotto, con le schede)
-local function drawOptions(g, k)
+function V.drawOptions(g, k)
   local o = C.opt
   local opt = optRow
   cardOpen(); y = y - 12
@@ -2232,12 +2236,12 @@ render = function(top)
     sub:ClearAllPoints(); sub:SetPoint("TOPLEFT", 42 + math.floor(title:GetStringWidth() or 0) + 10, -16)
     local here
     if tab == "livello" then here = drawPath(g, k, v)
-    elseif tab == "opzioni" then drawOptions(g, k)
+    elseif tab == "opzioni" then V.drawOptions(g, k)
     elseif tab == "dungeon" then drawDungeons(g)
-    elseif tab == "talent" and ForeverPathfinderTrees then drawTalents(g, k, v)
-    elseif tab == "classe" and ForeverPathfinderClass then drawClass(g, k, v)
-    elseif tab == "prof" and ForeverPathfinderProfs then here = drawProfs(g, k)
-    else drawPage(v, tab) end
+    elseif tab == "talent" and ForeverPathfinderTrees then V.drawTalents(g, k, v)
+    elseif tab == "classe" and ForeverPathfinderClass then V.drawClass(g, k, v)
+    elseif tab == "prof" and ForeverPathfinderProfs then here = V.drawProfs(g, k)
+    else V.drawPage(v, tab) end
     body:SetHeight(-y + 10)
     if scroll.UpdateScrollChildRect then scroll:UpdateScrollChildRect() end
     local range = math.max(0, -y - (H - TOP - 10))
@@ -2405,9 +2409,11 @@ local function vendorPins(mine)
   key = table.concat(key, ",")
   if PVP and PVK == key then return PVP end
   if not (QZ() and LibQuestieDB.Item and LibQuestieDB.Npc) then return {} end
+  local okZ, Zone = pcall(mod, "ZoneDB")
+  if not (okZ and Zone) then return {} end
   PVK, PVP = key, {}
   local fac = UnitFactionGroup("player") == "Horde" and "H" or "A"
-  local Zone, byNpc = mod("ZoneDB"), {}
+  local byNpc = {}
   for _, pr in ipairs(mine) do
     for _, s in ipairs(profData().list[pr[1]].route) do for _, m in ipairs(s[7]) do
       if m[5] == 1 and m[3] ~= 0 then
@@ -2442,8 +2448,15 @@ local function vendorPins(mine)
   return PVP
 end
 -- segnaposti delle profession sulla mappa del mondo: trainer (mappa del sito) e reagent vendor, se accesi nelle opzioni
+-- già calcolati (vedi PPK): drawMapPins li chiede a ogni evento con la mappa aperta, si rifanno solo se cambiano profession, opzioni o lingua
+local PPK, PPO
 function profPins()
   local out, mine = {}, myProfs()
+  local key = {}
+  for _, p in ipairs(mine) do key[#key + 1] = p[1] end
+  local names = table.concat(key, ",")
+  key = names .. (C.opt.ptr and ":t" or "") .. (C.opt.pvd and ":v" or "") .. ":" .. LANG
+  if PPO and PPK == key then return PPO end
   local side = UnitFactionGroup("player") == "Horde" and 2 or 1
   if C.opt.ptr then
     for _, pr in ipairs(mine) do
@@ -2466,6 +2479,7 @@ function profPins()
     end
     for _, p in ipairs(vendorPins(mine)) do if not seen[p.who] then out[#out + 1] = p end end
   end
+  if not C.opt.pvd or PVK == names then PPK, PPO = key, out end -- Questie non ancora pronto: niente cache
   return out
 end
 end
@@ -2967,6 +2981,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
     viewCh = nil
   elseif event == "QUEST_LOG_UPDATE" then
     scanLog()
+    -- arriva a raffiche (ogni mob di una quest): con la finestra aperta un solo ridisegno ogni 0,3 s
+    if f:IsShown() and C_Timer and C_Timer.After then
+      if not V.qlu then V.qlu = true; C_Timer.After(0.3, function() V.qlu = nil; if f:IsShown() then render() end; drawMapPins() end) end
+      return
+    end
   elseif event == "QUEST_TURNED_IN" then
     turnedIn(arg1)
   elseif event == "SPELLS_CHANGED" then
@@ -3032,7 +3051,12 @@ SlashCmdList.FOREVERPATHFINDER = function(msg)
     end
     if #hits == 0 then say(T.notFound:format(arg)); return end
     say(T.found:format(#hits, arg))
-    for i = 1, math.min(8, #hits) do DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100" .. T.lv .. " " .. hits[i][1] .. "|r " .. hits[i][3]:sub(1, 140)) end
+    -- al massimo 140 byte, tagliati prima di una lettera accentata (UTF-8), non a metà
+    for i = 1, math.min(8, #hits) do
+      local t, n = hits[i][3], 140
+      while (t:byte(n + 1) or 0) >= 128 and t:byte(n + 1) < 192 do n = n - 1 end
+      DEFAULT_CHAT_FRAME:AddMessage("  |cffffd100" .. T.lv .. " " .. hits[i][1] .. "|r " .. t:sub(1, n))
+    end
     tab = "livello"; f:Show(); viewCh = hits[1][2]; render(true); return
   elseif cmd == "debug" then
     -- tutto ciò che va controllato nel gioco vero, in poche righe da fotografare: versioni, token di razza e classe, talenti, salvataggi
@@ -3071,6 +3095,7 @@ SlashCmdList.FOREVERPATHFINDER = function(msg)
     bugLink(); return
   elseif cmd == "lang" or cmd == "lingua" or cmd == "language" then
     -- /fp lang it|en|es|fr; senza lingua torna a quella di prima (o passa tra inglese e italiano)
+    if arg ~= "" and not TT[arg] then say(T.langBad:format(arg)); return end
     setLang(TT[arg] and arg or DB.prevLang or (LANG == "en" and "it" or "en")); return
   elseif cmd == "help" or cmd == "?" then
     say(T.help); return

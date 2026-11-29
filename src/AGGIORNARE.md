@@ -1,6 +1,6 @@
 # Forever Pathfinder: guida per chi ci lavora
 
-Aggiornato il 29 nov 2026 · **sito v37** · **addon 1.10.26** (caccia ai bug del 29 nov: nomi delle quest dei dungeon come in QuestieDB, quest di classe del Rogue The Horn of Xelthos e The Eye of Bhossca, `/fp find` con le maiuscole accentate, pulsanti da 44 px nella scheda Profession; prima, nella 1.10.25: ogni personaggio vede solo le quest che può fare: chi può fare una quest viene da QuestieDB e restringe milestone e quest dei dungeon, `test.js` lo controlla su tutte le combinazioni, vedi §5 «Chi può fare una quest»; prima, nella 1.10.24: zone rimappate da Forever: 16 NPC di Stormwind, 19 tra NPC e mob di Mulgore e 2 delle Eastern Plaguelands che Wowhead aveva convertito due volte, più 3 NPC su cui ora due fonti concordano; nella 1.10.23: 23 NPC di Redridge spostati dove li ha il gioco: Wowhead li aveva alle coordinate del Classic, vedi §8 «Confronto con Twinmap»; prima, nella 1.10.22: gradi dei trainer delle profession dai dati del gioco via Twinmap: il titolo è un grado sopra, Artisan Enchanting solo da Annora a Uldaman; prima, nella 1.10.21: porte secondarie dei dungeon con il loro nome come Twinmap, Maraudon viola e arancione e Dire Maul East sul retro nuove; trainer dentro i dungeon, Annora a Uldaman e Henry Stern a Razorfen Downs, sulla mappa del dungeon e nei consigli di Enchanting e Cooking; beta su CurseForge al push).
+Aggiornato il 29 nov 2026 · **sito v38** · **addon 1.10.27** (audit del 29 nov in `docs/audit-2026-11-29.md`: link di condivisione e salvataggi validati in `fix()`, SRI sulle librerie di cdnjs, accessibilità e pulsanti da 44 px, slider e calcolatore più leggeri, addon con meno ridisegni e controllo dei `local`; prima, caccia ai bug del 29 nov: nomi delle quest dei dungeon come in QuestieDB, quest di classe del Rogue The Horn of Xelthos e The Eye of Bhossca, `/fp find` con le maiuscole accentate, pulsanti da 44 px nella scheda Profession; prima, nella 1.10.25: ogni personaggio vede solo le quest che può fare: chi può fare una quest viene da QuestieDB e restringe milestone e quest dei dungeon, `test.js` lo controlla su tutte le combinazioni, vedi §5 «Chi può fare una quest»; prima, nella 1.10.24: zone rimappate da Forever: 16 NPC di Stormwind, 19 tra NPC e mob di Mulgore e 2 delle Eastern Plaguelands che Wowhead aveva convertito due volte, più 3 NPC su cui ora due fonti concordano; nella 1.10.23: 23 NPC di Redridge spostati dove li ha il gioco: Wowhead li aveva alle coordinate del Classic, vedi §8 «Confronto con Twinmap»; prima, nella 1.10.22: gradi dei trainer delle profession dai dati del gioco via Twinmap: il titolo è un grado sopra, Artisan Enchanting solo da Annora a Uldaman; prima, nella 1.10.21: porte secondarie dei dungeon con il loro nome come Twinmap, Maraudon viola e arancione e Dire Maul East sul retro nuove; trainer dentro i dungeon, Annora a Uldaman e Henry Stern a Razorfen Downs, sulla mappa del dungeon e nei consigli di Enchanting e Cooking; beta su CurseForge al push).
 
 Guida al leveling 1–60 per **WoW: Forever** (Classic+ di Blizzard, uscito il 5 nov 2026): 10 razze, 9 classi, in italiano, inglese, spagnolo e francese.
 Due prodotti con gli stessi dati:
@@ -148,10 +148,11 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 - **Schede**: Percorso (`renderLevel` + `renderPath`: livello, zone consigliate, tappe con checklist), Talent, Mappa (Leaflet con tessere Wowhead, `MAPI.fly`), Classe, Profession (`renderProf`), Dungeon, Alt, Altro, Info.
 - **Altre funzioni**:
   - ricerca 🔍 (`sIndex`);
-  - condivisione `#s=<base64>`;
+  - condivisione `#s=<base64>`: link, file di salvataggio e localStorage passano tutti da `fix()` (razza e classe solo chiavi proprie, profession solo quelle esistenti): un dato nuovo del personaggio va validato lì;
   - «Segnala un errore» apre `report.html` (link corto `foreverpathfinder.github.io/report`) (scritta a mano, IT/EN) col contesto già scritto; la pagina manda le segnalazioni, senza login, a un Google Form dell’utente (`FORM` ed `entry.*` in fondo alla pagina: se cambi i campi del modulo, aggiornali). Anche l’addon (`/fp bug`) e `addon.html` puntano lì. Le risposte vengono controllate ogni giorno con il task pianificato `segnalazioni-forever-pathfinder`;
   - ☕ PayPal;
   - contatore hits.sh.
+- **Librerie da cdnjs** (Leaflet 1.9.4, qrcode-generator 1.4.4) con `integrity` (SRI): se cambi versione, prendi i nuovi hash da `https://api.cdnjs.com/libraries/<nome>/<versione>?fields=sri`.
 - **Cookie**: il calcolatore di wowforever.be si carica solo dopo «Accetta e carica», perché salva cookie di Google Analytics. Il sito da solo non salva cookie.
 - **Accessibilità**: sotto 520 px tutto ciò che si tocca è almeno 44 px; meno animazioni se il sistema lo chiede.
 
@@ -194,7 +195,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
   - Spagnolo e francese hanno i nomi del client: `ForeverPathfinderEN[lingua]` (tradotto → inglese, scritto da `addon.js`) e `enName()` fanno ripiegare sul nome inglese Questie (`qIDs`, quest sotto gli NPC), le piante dei dungeon e OneForAll; `ForeverPathfinderDungeonPos` ha `es`/`fr` per riconoscere i titoli. `UP()` mette in maiuscolo anche le lettere accentate.
   - Con il gioco in spagnolo o francese e l'addon in inglese o italiano i nomi inglesi non trovano le quest in Questie (che usa i nomi del client): da sistemare con gli ID delle quest calcolati al build.
 - **Comandi**: `/fp`, `options`, `lang`, `dungeon`, `find <parola>`, `set <razza-classe>`, `auto`, `list`, `debug`, `help`. Se ne aggiungi uno, mettilo anche nelle quattro tabelle (IT, EN, ES, FR) di `addon.html`.
-- **Limite di Lua**: al massimo 200 variabili locali per file. Lo stato delle schede sta nella tabella `V` e i blocchi grandi sono chiusi in `do … end`.
+- **Limite di Lua**: al massimo 200 variabili locali per file. Lo stato delle schede sta nella tabella `V` (anche le funzioni `V.draw*` delle schede) e i blocchi grandi sono chiusi in `do … end`. `addon-test.js` fallisce se in Core.lua restano meno di 3 `local` liberi (29 nov: 10).
 
 ## 8. Fonti e come aggiornarle
 
@@ -257,6 +258,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
   - Node non vede `/tmp`: usa lo scratchpad.
 - **Nomi di file**: su Windows un `:` nel nome crea un file vuoto (stream alternativo). `addon-preview.js` lo sostituisce con `_`.
 - **Zip**: usa `C:\Windows\System32\tar.exe -a -c -f`. Lo fa già `addon.js`; il `tar` di Git non fa zip.
+- **addon.js legge l'HTML delle schede** (`lines()`): salta i `<button>` e legge i `<div>`, tranne le voci dell'ordine dei talent point (`button.o`), le card delle build (`.bcard`) e il contatore (`.visits`). Se cambi la struttura di una scheda, confronta Data.lua prima e dopo (testi uguali, cambiano solo i numeri): il 29 nov un `<div>` diventato `<button>` toglieva l'ordine dei talent dall'addon.
 - **JS di pagina**: non chiamare variabili globali `top`, `name`, `status`.
 - **CSS**: le regole con `#id` vincono su quelle con classe.
 - **GitHub**: ogni tanto risponde 500 al push; riprova.

@@ -116,6 +116,8 @@
 ["'<div class=\"box\"><b class=\"t\">Dungeon nel range</b>'","'<div class=\"box\"><b class=\"t\">Dungeons in range</b>'"],
 ["Il calcolatore di wowforever.be usa i cookie di Google Analytics. Lo carico solo se accetti.","The wowforever.be calculator uses Google Analytics cookies. It loads only if you accept."],
 ["Accetta e carica","Accept and load"],
+[" (quelli già salvati da wowforever.be si cancellano dalle impostazioni del browser)"," (cookies already saved by wowforever.be are deleted from your browser settings)"],
+["Contatore di hits.sh: niente cookie, riceve solo indirizzo IP e browser. ","hits.sh visit counter: no cookies, it only receives your IP address and browser. "],
 ["Ritira il consenso ai cookie","Withdraw cookie consent"],
 ["'Carico il talent tree…'","'Loading the talent tree…'"],
 ["'wowforever.be non risponde: tocca “Apri ↗”'","'wowforever.be is not responding: tap “Open ↗”'"],
