@@ -895,10 +895,9 @@
   {
    "l": 16,
    "r": [
-    "skyborne_a",
-    "skyborne_h"
+    "skyborne_a"
    ],
-   "t": "<b>A Lesson to Learn</b> (Aquatic Form): dopo Lessons Anew chiedi al Druid Trainer che te l'ha data (Alfina Nightgaze a Dalaran o Hana Lighthoof a Thunder Bluff); la catena passa da Dendrite Starblaze a Moonglade → Aquatic Form. 🟡",
+   "t": "<b>A Lesson to Learn</b> (Aquatic Form): dopo Lessons Anew chiedi al Druid Trainer che te l'ha data (Alfina Nightgaze a Dalaran); la catena passa da Dendrite Starblaze a Moonglade → Aquatic Form. 🟡",
    "npc": [
     "Dendrite Starblaze"
    ]

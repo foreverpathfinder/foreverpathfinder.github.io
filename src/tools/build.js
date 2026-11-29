@@ -26,11 +26,36 @@ for (const M of Object.values(WM)) {
   if (Object.keys(ENT).length) console.log('ingressi senza dungeon nella mappa:', Object.keys(ENT).join(', ')); }
 
 /* ---- NPC → posizione (quest giver, trainer, innkeeper, flight master) e milestone normalizzate ---- */
+// NPC che Wowhead lascia neutrali (lato 0) ma che QuestieDB dice amici di una sola fazione: quella fazione. Prima «Shaman Trainer più
+// vicino» poteva mandare un Dwarf a Thunder Bluff (Palah Thunderhoof) e «Druid Trainer» un Night Elf (Hana Lighthoof)
+{ const NF = J(path.join(DATA, 'questinfo.json')).npc || {};
+  for (const M of Object.values(WM)) for (const p of [...M.quests, ...M.inn, ...M.fp, ...Object.values(M.trainers).flat(), ...Object.values(M.prof).flat()]) if (!p[1] && (NF[p[0]] === 'A' || NF[p[0]] === 'H')) p[1] = NF[p[0]] === 'A' ? 1 : 2; }
 const NPCS = []; for (const M of Object.values(WM)) NPCS.push(...M.quests, ...M.inn, ...M.fp, ...Object.values(M.trainers).flat(), ...Object.values(M.prof).flat());
 const RN = k => { k = String(k).toLowerCase().replace(/[^a-z_]/g, ''); return k === 'skyborne_alliance' || k === 'skyborne_high_order' ? 'skyborne_a' : k === 'skyborne_horde' || k === 'skyborne_windshaper' || k === 'skyborne_windshapers' ? 'skyborne_h' : k; };
 const RFAC = { human: 1, dwarf: 1, gnome: 1, nightelf: 1, skyborne_a: 1, orc: 2, undead: 2, troll: 2, tauren: 2, skyborne_h: 2 };
 function npcPos(name, side) { const n = String(name).toLowerCase().trim(), m = NPCS.filter(x => x[0].toLowerCase() === n); return m.find(x => !side || x[1] === side || !x[1]) || m[0]; }
+// chi può fare una quest (questinfo.json, da QuestieDB): fazione, razze e classi a bit. qAllow(nomi, livello) = limiti comuni alle quest
+// nominate { f?, r?:[razze], c?:[classi] } (quest omonime: contano quelle entro 10 livelli dalla voce, se ci sono); nomi di dungeon,
+// zone e luoghi non contano (The Temple of Atal'Hakkar è anche una quest dell'Orda)
+const QI = J(path.join(DATA, 'questinfo.json')).quests;
+const RID = { human: 1, orc: 2, dwarf: 3, nightelf: 4, undead: 5, tauren: 6, gnome: 7, troll: 8, skyborne_a: 33, skyborne_h: 34 }, CID = { warrior: 1, paladin: 2, hunter: 3, rogue: 4, priest: 5, shaman: 7, mage: 8, warlock: 9, druid: 11 };
+const bit = (m, n) => !m || Math.floor(m / 2 ** (n - 1)) % 2 === 1;
+const NOTQ = new Set([...Object.values(WM).flatMap(M => [...M.dg, ...M.places, ...M.zones].map(x => x[0])), ...['alliance', 'horde'].flatMap(f => (J(path.join(DATA, 'factions', f + '.json')).dungeons || []).map(d => d[0].replace(/[★✔🟡]/g, '').trim()))].map(n => n.replace(/^The /, '')));
+const bolds = t => [...String(t).matchAll(/<b>(.*?)<\/b>/g)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/[:\s★✔🟡]+$/, '').trim());
+function qAllow(names, l, all) {
+  const E = names.filter(n => QI[n] && (all || !NOTQ.has(n.replace(/^The /, '')))).map(n => { const e = QI[n], near = e.filter(x => Math.abs(x[3] - l) <= 10); return near.length ? near : e; }).flat();
+  if (!E.length) return {};
+  const o = {}, keys = (ids, i) => E.some(x => !x[i]) ? null : Object.keys(ids).filter(k => E.some(x => bit(x[i], ids[k])));
+  const f = new Set(E.map(x => x[0])); if (f.size === 1 && !f.has(0)) o.f = f.has(1) ? 'A' : 'H';
+  const r = keys(RID, 1), c = keys(CID, 2);
+  // razze: solo se non sono tutte quelle della fazione (allora basta f)
+  if (r && Object.keys(RID).some(k => !r.includes(k) && (!o.f || RFAC[k] === (o.f === 'A' ? 1 : 2)))) o.r = r.filter(k => !o.f || RFAC[k] === (o.f === 'A' ? 1 : 2));
+  if (c && c.length < Object.keys(CID).length) o.c = c;
+  return o;
+}
+const qiAuto = []; // milestone limitate da QuestieDB (in check-report.txt)
 // milestones: { "10": ["testo" | {t,r,f,c,npc}] } oppure [ {l,t,r,f,c,npc} ] → { 10: [{t, r?, f?, n?:[[npc,x,y]]}] }
+// r, f, c scritti a mano si stringono con quelli delle quest nominate (qAllow): una milestone di sole quest del Mage la vede solo il Mage
 function normMs(ms, side0, ctx) {
   const out = {}, add = (l, x) => {
     const o = typeof x === 'string' ? { t: x } : { t: x.t };
@@ -38,8 +63,13 @@ function normMs(ms, side0, ctx) {
     if (x.f) o.f = x.f;
     if (x.b) o.b = x.b; // solo con queste build (milestone di classe che parlano dei talenti della A)
     if (x.c) o.c = x.c; // solo per queste classi
-    const side = x.f ? (x.f === 'A' ? 1 : 2) : o.r ? RFAC[o.r[0]] : side0;
-    if (x.npc && x.npc.length) o.n = x.npc.map(n => { const p = npcPos(n, side); if (!p) { W(ctx + ': NPC "' + n + '" (liv. ' + l + ') non trovato sulla mappa'); return null; } return [n, p[2], p[3]]; }).filter(Boolean);
+    const q = qAllow(bolds(o.t), l), tag = ctx + ' liv. ' + l + ': ' + o.t.replace(/<[^>]+>/g, '').slice(0, 70);
+    for (const k of ['r', 'c']) if (q[k]) { const v = o[k] ? o[k].filter(z => q[k].includes(z)) : q[k];
+      if (!v.length) W(tag + ' → ' + k + ' scritto a mano (' + o[k] + ') diverso da QuestieDB (' + q[k] + ')'); else if (!o[k] || v.length < o[k].length) { o[k] = v; qiAuto.push(tag + ' → ' + k + ' = ' + v); } }
+    if (q.f && o.f && q.f !== o.f) W(tag + ' → fazione scritta a mano ' + o.f + ', QuestieDB ' + q.f); else if (q.f && !o.f) { o.f = q.f; qiAuto.push(tag + ' → f = ' + q.f); }
+    if (o.r && o.f) { o.r = o.r.filter(k => RFAC[k] === (o.f === 'A' ? 1 : 2)); if (!o.r.length) W(tag + ' → nessuna razza della fazione ' + o.f); }
+    const side = o.f ? (o.f === 'A' ? 1 : 2) : o.r && o.r.every(k => RFAC[k] === RFAC[o.r[0]]) ? RFAC[o.r[0]] : side0;
+    if (x.npc && x.npc.length) o.n = x.npc.map(n => { const p = npcPos(n, side); if (!p) { W(ctx + ': NPC "' + n + '" (liv. ' + l + ') non trovato sulla mappa'); return null; } return p[1] ? [n, p[2], p[3], p[1]] : [n, p[2], p[3]]; }).filter(Boolean); // 4° campo: fazione dell'NPC (il sito non mostra il 📍 a quella nemica)
     if (!o.t) return; (out[l] = out[l] || []).push(o);
   };
   if (Array.isArray(ms)) ms.forEach(m => add(+m.l, m)); else Object.entries(ms || {}).forEach(([l, a]) => a.forEach(x => add(+l, x)));
@@ -187,11 +217,14 @@ const profs = opt('profs.json'), alts = opt('alts.json'), dungeons = opt('dungeo
 if (dungeons) delete dungeons._;
 // punto in mappa per ogni quest dei dungeon: chi la dà (NPC della mappa) o, se non c'è, la zona citata; "dentro il dungeon" usa l'ingresso
 if (dungeons) { const ZN = Object.values(WM).flatMap(M => M.zones);
-  for (const x of Object.values(dungeons.dungeons)) { x.qp = {};
-    for (const q of Object.values(x.q || {}).flat()) { const w = q[q.length - 1], who = w.split(",")[0].trim(), n = NPCS.find(p => norm(p[0]) === norm(who));
-      if (n) { x.qp[q[0]] = [n[2], n[3], n[0]]; continue; }
-      if (/dentro|nel dungeon|ingresso|caveau|cimitero|drop dai|drop di (The Baron|Relic Guardian)|Image of Archmage Modera/i.test(w)) { x.qp[q[0]] = 0; continue; }
-      const z = ZN.filter(z => w.includes(z[0])).sort((a, b) => b[0].length - a[0].length)[0]; if (z) x.qp[q[0]] = [z[2], z[3], z[0]]; } } }
+  for (const x of Object.values(dungeons.dungeons)) { x.qp = {}; x.qa = {};
+    // chi può farle (QuestieDB): la scheda Dungeon di sito e addon mostra solo quelle della tua fazione, razza e classe
+    for (const q of Object.values(x.q || {}).flat()) { const a = qAllow([q[0]], NaN, true); if (a.f || a.r || a.c) x.qa[q[0]] = [a.f || '', a.r || 0, a.c || 0]; }
+    // per lista ("A|nome", "H|nome", "N|nome", "C|nome"): Alleanza e Orda hanno quest con lo stesso nome e quest giver diversi
+    for (const [fk, ql] of Object.entries(x.q || {})) for (const q of ql) { const w = q[q.length - 1], who = w.split(",")[0].trim(), n = NPCS.find(p => norm(p[0]) === norm(who)), K = fk + '|' + q[0];
+      if (n) { x.qp[K] = [n[2], n[3], n[0]]; continue; }
+      if (/dentro|nel dungeon|ingresso|caveau|cimitero|drop dai|drop di (The Baron|Relic Guardian)|Image of Archmage Modera/i.test(w)) { x.qp[K] = 0; continue; }
+      const z = ZN.filter(z => w.includes(z[0])).sort((a, b) => b[0].length - a[0].length)[0]; if (z) x.qp[K] = [z[2], z[3], z[0]]; } } }
 if (alts) alts.sources = (alts.sources || []).map(srcRow);
 if (profs) profs.sources = (profs.sources || []).map(srcRow);
 
@@ -227,7 +260,8 @@ if (fs.existsSync(QF)) {
   });
   Object.entries(classes).forEach(([k, c]) => Object.entries(c.milestones).forEach(([l, a]) => a.forEach(m => check(m.t, +l, k))));
   Object.entries(routes).forEach(([k, r]) => { Object.entries(r.milestones).forEach(([l, a]) => a.forEach(m => check(m.t, +l, k))); r.steps.forEach(st => check(st[6], lv0r(st[1]), k)); });
-  fs.writeFileSync(path.join(SRC, 'check-report.txt'), report.join('\n'));
+  fs.writeFileSync(path.join(SRC, 'check-report.txt'), report.concat(qiAuto.length ? ['', '# Milestone limitate dalle quest che nominano (QuestieDB, questinfo.json)', ...qiAuto] : []).join('\n'));
+  console.log('Milestone limitate da QuestieDB:', qiAuto.length);
   console.log('Quest verificate sull\'indice di Forever:', ok, '· da controllare:', report.length, '(src/check-report.txt)');
 }
 

@@ -11,9 +11,16 @@ const CASES=[
  {LOCALE:'esES',RACE:'Tauren',CLASS:'SHAMAN',FACTION:'Horde',EXPECT_KEY:'tauren-shaman'},
  {LOCALE:'esMX',RACE:'Gnome',CLASS:'MAGE',FACTION:'Alliance',EXPECT_KEY:'gnome-mage'},
  {LOCALE:'frFR',RACE:'Dwarf',CLASS:'PALADIN',FACTION:'Alliance',EXPECT_KEY:'dwarf-paladin'}];
+// quest dei dungeon limitate a una fazione, razza o classe (questinfo.json da QuestieDB): la prova 4e controlla che l'addon non le mostri ad altri
+const fs=require('fs'),QI=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/questinfo.json'),'utf8')).quests,DGS=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/dungeons.json'),'utf8')).dungeons;
+const RID={human:1,orc:2,dwarf:3,nightelf:4,undead:5,tauren:6,gnome:7,troll:8,skyborne_a:33,skyborne_h:34},CID={warrior:1,paladin:2,hunter:3,rogue:4,priest:5,shaman:7,mage:8,warlock:9,druid:11},bit=(m,n)=>!m||Math.floor(m/2**(n-1))%2===1;
+const RS=[];for(const n of new Set(Object.values(DGS).flatMap(x=>Object.values(x.q||{}).flat().map(q=>q[0])))){const e=QI[n];if(!e)continue;
+ const f=new Set(e.map(x=>x[0])),ks=(ids,i)=>e.some(x=>!x[i])?'':Object.keys(ids).filter(k=>e.some(x=>bit(x[i],ids[k]))).join(','),fa=f.size===1&&!f.has(0)?(f.has(1)?'A':'H'):'',r=ks(RID,1),c=ks(CID,2);
+ if(fa||r||c)RS.push('['+JSON.stringify(n)+']={'+JSON.stringify(fa)+','+JSON.stringify(r)+','+JSON.stringify(c)+'}')}
+const RESTRICT_SRC='return {'+RS.join(',')+'}';
 let bad=0;
 for(const c of CASES){const L=lauxlib.luaL_newstate();lualib.luaL_openlibs(L);
- for(const [k,v] of Object.entries({DIR,LEVEL:1,FREE:0,SPENT:0,...c})){if(typeof v==='number')lua.lua_pushinteger(L,v);else lua.lua_pushstring(L,to_luastring(v));lua.lua_setglobal(L,to_luastring(k))}
+ for(const [k,v] of Object.entries({DIR,LEVEL:1,FREE:0,SPENT:0,RESTRICT_SRC,...c})){if(typeof v==='number')lua.lua_pushinteger(L,v);else lua.lua_pushstring(L,to_luastring(v));lua.lua_setglobal(L,to_luastring(k))}
  const st=lauxlib.luaL_loadfile(L,to_luastring(path.join(__dirname,'addon-test.lua')))||lua.lua_pcall(L,0,0,0);
  if(st){bad++;console.log('ERRORE',c.EXPECT_KEY,c.LOCALE,'\n'+lua.lua_tojsstring(L,-1))}}
 console.log(bad?bad+' prove fallite':'addon: tutte le prove ok');process.exitCode=bad?1:0;
