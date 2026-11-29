@@ -1,6 +1,6 @@
-### 1.10.26
+### 1.10.27
 
-- Rogue: The Horn of Xelthos (Shadowfang Keep) and The Eye of Bhossca (Scarlet Monastery, new) are real Forever quests, picked up and handed in at the Dead Drop near Pyrewood Village (Silverpine Forest 47.1 71.1); The Eye of Bhossca needs the Reliquary Key from the Stone Coffer in the Graveyard.
-- Dungeon tab: The Power to Destroy..., Oh Brother. . ., What Comes Around... and The Essence of Aku'Mai now have the same name as in the game, so the addon finds them in Questie (map pin, quest log state) and the Spanish and French client names show up.
-- /fp find also matches accented capitals (É, À, Ç…) against the lowercase text of the guide.
-- Spanish and French texts: no more extra bold names that could move a dungeon tip under the wrong boss.
+- Smoother with the window or the world map open: quest progress redraws the window at most every 0.3 s, quest chains are worked out once, and the trainer and reagent vendor pins are no longer recalculated on every event.
+- A character set with /fp set that no longer exists after an update falls back to automatic detection instead of blocking the guide.
+- /fp lang with an unknown language now says so instead of switching to another one; /fp find no longer cuts an accented letter in half; /fp help lists the languages and /fp help itself.
+- Reagent vendor pins wait for Questie's zone data instead of failing.

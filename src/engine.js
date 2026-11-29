@@ -30,14 +30,17 @@ var P=(function(){var p=null;try{p=JSON.parse(store('wfcP'))}catch(e){}
  // link da un altro dispositivo: #s=<base64 di {r,c,L,o,d,n}> → aggiorna il personaggio con la stessa razza e classe, altrimenti ne crea uno
  var m=location.hash.match(/^#s=([\w\-]+)/);if(m){try{var j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))),i=-1;
   p.list.forEach(function(x,k){if(x.s.r===j.r&&x.s.c===j.c)i=k});if(i<0){i=p.list.push({n:j.n||'',s:{}})-1}
-  var t=p.list[i].s;t.r=j.r;t.c=j.c;t.L=j.L;t.o=j.o;p.cur=i;SHARED=j.d||[]}catch(e){}}
+  var t=p.list[i].s;t.r=j.r;t.c=j.c;t.L=j.L;t.o=j.o;p.cur=i;SHARED=Array.isArray(j.d)?j.d:[]}catch(e){}}
  return p})();
-function fix(s){if(!D.races[s.r])s.r='gnome';if(!ok(s.r,s.c))s.c=D.races[s.r].classes.filter(function(c){return D.classes[c]})[0]||'mage';
- s.L=Math.max(1,Math.min(MAXL,+s.L||1));s.o=s.o||{};if(s.o.dg===undefined)s.o.dg=1;if(s.o.zn===undefined)s.o.zn=1;s.o.prof=s.o.prof||[];s.o.ps=s.o.ps||{};s.o.b=s.o.b||{};s.done=s.done||{};return s}
+// link, file e localStorage arrivano da fuori: chiavi solo proprie (niente «constructor»), oggetti veri, profession che esistono
+function own(o,k){return typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k)}
+function obj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+function fix(s){if(!own(D.races,s.r))s.r='gnome';if(!ok(s.r,s.c))s.c=D.races[s.r].classes.filter(function(c){return D.classes[c]})[0]||'mage';
+ s.L=Math.max(1,Math.min(MAXL,+s.L||1));s.o=obj(s.o);if(s.o.dg===undefined)s.o.dg=1;if(s.o.zn===undefined)s.o.zn=1;s.o.prof=(Array.isArray(s.o.prof)?s.o.prof:[]).filter(function(p,i,a){return PROFS.some(function(x){return x[0]===p})&&a.indexOf(p)===i}).slice(0,2);s.o.ps=obj(s.o.ps);s.o.b=obj(s.o.b);s.done=obj(s.done);return s}
 var S=fix(P.list[P.cur].s);
 // P.in = è già entrato nella guida: riaprendo il link normale torna dritto al suo personaggio (👥 Personaggi riapre la pagina iniziale)
 if(P.in)HOME=false;
-function ok(r,c){return D.races[r]&&D.races[r].classes.indexOf(c)>-1&&!!D.classes[c]}
+function ok(r,c){return own(D.races,r)&&D.races[r].classes.indexOf(c)>-1&&own(D.classes,c)}
 function save(){store('wfcP',JSON.stringify(P))}
 function setHash(){history.replaceState(null,'',HOME?location.pathname+location.search:'#'+S.r+'-'+S.c)}
 var RA,CL,TAL,RT,FA,PT,CK;
@@ -98,7 +101,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.go');if(!
 /* ---- attività per livello: usate da percorso e planner ---- */
 function stepRange(i){var a=lv0(RT.steps[i][1]),n=RT.steps[i+1];return [i?a:1,n?Math.max(a,lv0(n[1])-1):MAXL]}
 function stepAt(l){var k=0;RT.steps.forEach(function(s,i){if(lv0(s[1])<=l)k=i});return k}
-function profTasks(l){var P=S.o.prof;if(!P.length)return [];var a=P.join(' e ');
+function profTasks(l){var P=S.o.prof;if(!P.length)return [];var a=esc(P.join(' e '));
  if(l===5)return ['Impara <b>'+a+'</b> dal Trainer (Apprentice, skill 1–75)'+(P.some(function(p){return /Mining|Herbalism|Skinning/.test(p)})?': raccogli lungo la rotta mentre fai quest.':'.')];
  if(l===10)return ['<b>'+a+'</b>: Journeyman (skill 50 → max 150) dal Trainer.'];
  if(l===20)return ['<b>'+a+'</b>: Expert (skill 125 → max 225) dal Trainer.'];
@@ -115,21 +118,21 @@ function tasksFor(l,first){var t=[],sp=CL.spells.filter(function(x){return x[0]=
  return t}
 // id della voce = capitolo + livello + posizione: uguale in tutte le lingue (i vecchi id, dal testo italiano, vengono convertiti)
 var SEQ={};
-function taskRow(t,l,key){var k=key+l,id=hash(k+':'+(SEQ[k]=(SEQ[k]||0)+1)),old=hash(key+t[0]),D0=S.done[CK];if(D0[old]&&old!==id){D0[id]=1;delete D0[old];save()}var on=!!D0[id];return '<label class="task'+(on?' ok':'')+'"><input type="checkbox" data-id="'+id+'"'+(on?' checked':'')+'><span class="lv">Liv. '+l+'</span><span class="tx">'+t[0]+(t[1]?'<br>'+t[1]:'')+'</span></label>'}
+function taskRow(t,l,key){var k=key+l,id=hash(k+':'+(SEQ[k]=(SEQ[k]||0)+1)),old=hash(key+t[0]),D0=S.done[CK];if(D0[old]&&old!==id){D0[id]=1;delete D0[old];save()}var on=!!D0[id];return '<div class="task'+(on?' ok':'')+'"><input type="checkbox" id="t'+id+'" data-id="'+id+'"'+(on?' checked':'')+'><label class="lv" for="t'+id+'">Liv. '+l+'</label><span class="tx"><label for="t'+id+'">'+t[0]+'</label>'+(t[1]?'<br>'+t[1]:'')+'</span></div>'}
 document.addEventListener('change',function(e){var c=e.target;if(!c.dataset||!c.dataset.id)return;if(c.checked)S.done[CK][c.dataset.id]=1;else delete S.done[CK][c.dataset.id];save();c.parentNode.classList.toggle('ok',c.checked);progress()});
 
 /* ---- scelta del personaggio e opzioni ---- */
 function drawPick(){
  $('pkF').innerHTML=['A','H'].filter(function(f){return Object.keys(D.races).some(function(k){return D.races[k].faction===f})}).map(function(f){return '<button data-f="'+f+'" class="'+f+(RA.faction===f?' on':'')+'">'+FN[f]+'</button>'}).join('');
- $('pkR').innerHTML=Object.keys(D.races).filter(function(k){return D.races[k].faction===RA.faction}).map(function(k){var r=D.races[k];return '<button data-r="'+k+'"'+(k===S.r?' class="on"':'')+'><img loading="lazy" src="'+IC(r.icon)+'" alt="">'+r.name+'</button>'}).join('');
+ $('pkR').innerHTML=Object.keys(D.races).filter(function(k){return D.races[k].faction===RA.faction}).map(function(k){var r=D.races[k];return '<button data-r="'+k+'"'+(k===S.r?' class="on" aria-pressed="true"':' aria-pressed="false"')+'><img loading="lazy" src="'+IC(r.icon)+'" alt="">'+r.name+'</button>'}).join('');
  $('pkInfo').innerHTML=pickInfo();drawPresets();
- $('pkC').innerHTML=RA.classes.map(function(k){var c=D.classes[k];return '<button data-c="'+k+'"'+(k===S.c?' class="on"':'')+(c?'':' disabled')+'><img loading="lazy" src="'+IC('classicon_'+k)+'" alt="">'+(c?c.name:k)+'</button>'}).join('');
+ $('pkC').innerHTML=RA.classes.map(function(k){var c=D.classes[k];return '<button data-c="'+k+'"'+(k===S.c?' class="on" aria-pressed="true"':' aria-pressed="false"')+(c?'':' disabled')+'><img loading="lazy" src="'+IC('classicon_'+k)+'" alt="">'+(c?c.name:k)+'</button>'}).join('');
  var R=D.routes[RA.start],T=transferFor(R),to=R.trunk==='kalimdor'?'eastern-kingdoms':'kalimdor',pick=D.profs&&D.profs.classPicks&&D.profs.classPicks[S.c]||'';
  var row=function(n,lab,btns,note){return '<div><div class="lab">'+n+' · '+lab+'</div><div class="opts">'+btns+'</div>'+(note?'<p class="note" style="margin:.3em 0 0">'+note+'</p>':'')+'</div>'};
- var b=function(k,v,on,label,dis){return '<button data-o="'+k+'" data-v="'+v+'"'+(on?' class="on"':'')+(dis?' disabled':'')+'>'+label+'</button>'};
+ var b=function(k,v,on,label,dis){return '<button data-o="'+k+'" data-v="'+v+'"'+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+(dis?' disabled':'')+'>'+label+'</button>'};
  $('pkB').innerHTML=(D.classes[S.c].builds||[]).length>1?'<div class="lab">4 · Build</div><div class="bsel">'+bCards()+'</div>':'';
  $('pkO').innerHTML=row(5,'Percorso',b('x',0,!S.o.x,'Resta in '+CN[R.trunk])+b('x',1,!!S.o.x,T?'Passa in '+CN[to]:'Passa in '+CN[to]+' (in arrivo)',!T),T?(S.o.x?T.title+' · '+T.when:'Puoi spostarti in '+CN[to]+' dopo la zona iniziale: il percorso aggiunge quest, Flight Path e viaggi per arrivarci.'):'')+
-  row(6,'Professions (max 2)',PROFS.map(function(p){var on=S.o.prof.indexOf(p[0])>-1;return '<button data-p="'+p[0]+'"'+(on?' class="on"':'')+'><img loading="lazy" src="'+IC(p[1])+'" alt="">'+p[0]+(pick.indexOf(p[0])>-1?' ★':'')+'</button>'}).join(''),pick?'★ consigliate per il '+CL.name+': '+pick:'')+
+  row(6,'Professions (max 2)',PROFS.map(function(p){var on=S.o.prof.indexOf(p[0])>-1;return '<button data-p="'+p[0]+'"'+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+'><img loading="lazy" src="'+IC(p[1])+'" alt="">'+p[0]+(pick.indexOf(p[0])>-1?' ★':'')+'</button>'}).join(''),pick?'★ consigliate per il '+CL.name+': '+pick:'')+
   row(7,'Dungeon',b('dg',1,S.o.dg,'Sì, con le quest')+b('dg',0,!S.o.dg,'No, solo quest all’aperto'))+
   row(8,'Perk Legacy “Talented”',b('tal',0,!S.o.tal,'Non ce l’ho')+b('tal',1,!!S.o.tal,'Ce l’ho: talent 5 livelli prima'))+
   row(9,'Zone consigliate',b('zn',1,!!S.o.zn,'Sì, nella scheda Percorso')+b('zn',0,!S.o.zn,'No, nascondile'))+
@@ -193,7 +196,8 @@ function renderLevel(){dgNow();
 }
 $('lvm').onclick=function(){S.L--;renderLevel()};
 $('lvp').onclick=function(){S.L++;renderLevel()};
-$('lvr').oninput=function(){S.L=+this.value;renderLevel()};
+// lo slider manda molti input al secondo: un solo ridisegno per fotogramma (sul telefono renderLevel costa ~100 ms)
+$('lvr').oninput=function(){S.L=+this.value;if(!LVQ)LVQ=requestAnimationFrame(function(){LVQ=0;renderLevel()})};var LVQ=0;
 
 /* ---- talent: ordine + calcolatore di wowforever.be ---- */
 function drawOrder(){
@@ -202,8 +206,8 @@ function drawOrder(){
  CL.build.forEach(function(b,i){if(!R||f+i<R.at)push(b,f+i)});
  // respec: i punti fino al livello del respec si rimettono tutti insieme, poi uno per livello
  if(R){var m=g.push({rs:1,from:R.at});R.build.forEach(function(b,i){var lv=Math.max(R.at,f+i),x=lv===R.at&&g.slice(m).filter(function(y){return y.k===b})[0];if(x)x.n++;else push(b,lv)})}
- g.forEach(function(x){if(x.rs){cnt={};o+='<div class="o rs'+(S.L>x.from?' past':S.L===x.from?' cur':'')+'" data-lv="'+x.from+'"><div><b>Respec · liv. '+x.from+'</b>'+R.text.charAt(0).toUpperCase()+R.text.slice(1)+'</div></div>';return}cnt[x.k]=(cnt[x.k]||0)+x.n;var a=x.from,e=x.to,t=TAL.n[x.k];
-  o+='<div class="o'+(S.L>e?' past':'')+(S.L>=a&&S.L<=e?' cur':'')+'" data-lv="'+a+'">'+img(t[1],'s')+'<div><b>'+t[0]+'</b>'+cnt[x.k]+'/'+t[2]+' · liv. '+(a===e?a:a+'–'+e)+'</div></div>'});
+ g.forEach(function(x){if(x.rs){cnt={};o+='<button type="button" class="o rs'+(S.L>x.from?' past':S.L===x.from?' cur':'')+'" data-lv="'+x.from+'"><span><b>Respec · liv. '+x.from+'</b>'+R.text.charAt(0).toUpperCase()+R.text.slice(1)+'</span></button>';return}cnt[x.k]=(cnt[x.k]||0)+x.n;var a=x.from,e=x.to,t=TAL.n[x.k];
+  o+='<button type="button" class="o'+(S.L>e?' past':'')+(S.L>=a&&S.L<=e?' cur':'')+'" data-lv="'+a+'"'+(S.L>=a&&S.L<=e?' aria-current="step"':'')+'>'+img(t[1],'s')+'<span><b>'+t[0]+'</b>'+cnt[x.k]+'/'+t[2]+' · liv. '+(a===e?a:a+'–'+e)+'</span></button>'});
  $('order').innerHTML=o;
 }
 $('order').addEventListener('click',function(e){var b=e.target.closest('.o');if(b){S.L=+b.dataset.lv;renderLevel()}});
@@ -236,7 +240,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){WF.vis
 $('wfm').onclick=function(){S.L=Math.max(10-off(),S.L-1);renderLevel()};
 $('wfp').onclick=function(){S.L=Math.max(10-off(),S.L)+1;renderLevel()};
 $('wfModes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;WF.mode=b.dataset.m;
- [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});wfFit()});
+ [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});wfFit()});
 addEventListener('resize',wfFit);
 
 /* ---- sezioni che dipendono da razza, classe e opzioni ---- */
@@ -291,7 +295,7 @@ function renderClass(){
  var vi=document.querySelector('.visits img');vi.onerror=function(){vi.outerHTML='Contatore visite bloccato da un adblock: <a href="'+vi.dataset.src+'" target="_blank" rel="noopener">aprilo qui</a>'};if(!navigator.webdriver)vi.src=vi.dataset.src;
  $('foot').textContent='Guida personale · Forever Pathfinder · '+C.version+' ('+C.updated+'). Non affiliata a Blizzard. Icone © Blizzard via Wowhead.';
  $('lvr').max=MAXL;$('tlsum').textContent='Tutto il percorso 1–'+MAXL+' in una riga temporale';
- WF.shown=null;wfFit();
+ wfFit(); // l'iframe si ricarica solo se cambia l'indirizzo (classe, build, livello): wfLoad confronta WF.want con WF.shown
 }
 
 /* ---- professioni e alt ---- */
@@ -309,7 +313,7 @@ function renderProf(){var P=CL.professions,X=D.profs;
  var sel=S.o.prof,ps=X.professions,list=sel.length?sel.concat(PSEC):ps.map(function(p){return p.name}),cur=PCUR=pby(S.o.pv)?S.o.pv:list[0];
  if(list.indexOf(cur)<0)list=list.concat([cur]);
  var p=pby(cur),sk=Math.max(1,Math.min(300,+S.o.ps[cur]||1)),st=RT.steps[stepAt(S.L)],found=false,rt=p.route||[],tot={},keys=[],
-  pill=function(n){return '<button type="button" data-pv="'+n+'"'+(n===cur?' class="on"':'')+'>'+img(pby(n).icon)+n+(sel.indexOf(n)>-1?' ★':'')+'</button>'},
+  pill=function(n){return '<button type="button" data-pv="'+n+'"'+(n===cur?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+img(pby(n).icon)+n+(sel.indexOf(n)>-1?' ★':'')+'</button>'},
   tb=function(adv){return npcBtn(ptrain(cur,st[2],st[3],adv),cur+' Trainer')},
   rk=function(r){var how=(p.rankHow||{})[r[1]],cap=sk===r[0],t=how?null:ptrain(cur,st[2],st[3],RANKN[r[1]]);
    // al cap del grado: la riga si accende e dice da chi andare (il trainer più vicino che insegna questo grado)
@@ -417,6 +421,8 @@ var MAP=null,MAPI={},MG={};
 var ll=function(x,y){return [-y/128,x/128]},PL=function(a){return a.map(function(p){return ll(p[0],p[1])})};
 var BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',WORLD=[ll(8192,0),ll(44544,29700)];
 var NODE={cu:['ore','Copper Vein','#e08a3c'],sn:['ore','Tin Vein','#c3ccd2'],ag:['ore','Silver Vein','#e6eef5'],fe:['ore','Iron Deposit','#9aa3ad'],pb:['herb','Peacebloom','#fff6d8'],sl:['herb','Silverleaf','#a6e3a1'],er:['herb','Earthroot','#c8925a'],mr:['herb','Mageroyal','#c9a3ff'],bt:['herb','Briarthorn','#ff7d7d'],bw:['herb','Bruiseweed','#6fcf6f'],sk:['herb','Stranglekelp','#3fa58a'],ws:['herb','Wild Steelbloom','#b7c4cf'],kb:['herb','Kingsblood','#d0473f']};
+// marker raggiungibili da tastiera: il nome viene dal popup, così lo screen reader non legge «!» o niente
+if(LF)LF.Marker.addInitHook(function(){this.on('add',function(){var el=this.getElement(),p=this.getPopup(),c=p&&p.getContent();if(el&&!el.title&&!el.getAttribute('aria-label')&&typeof c==='string')el.setAttribute('aria-label',txt(c.replace(/<br>/g,' · ')).trim())})});
 function pin(n,sz,cls){return LF.divIcon({className:'gpin '+(cls||''),html:'<img loading="lazy" src="'+IC(n)+'" alt="">',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],popupAnchor:[0,-sz/2]})}
 function initMap(){
  var box=$('lmap');if(!LF){box.innerHTML='<p class="note" style="padding:16px">La mappa ha bisogno di internet (Leaflet e le immagini della mappa).</p>';return}
@@ -451,7 +457,7 @@ function drawMap(){
   route:function(g){var pts=steps.map(function(s){return [s[2],s[3]]});
    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],travel=steps[i][8]!==steps[i-1][8]||Math.hypot(a[0]-b[0],a[1]-b[1])>3500;
     LF.polyline(PL([a,b]),{color:'#000',weight:travel?5:8,opacity:.35,interactive:false}).addTo(g);LF.polyline(PL([a,b]),{color:'#f2c14e',weight:travel?2.5:4.5,dashArray:travel?'4 10':null,lineCap:'round',opacity:.95,interactive:false}).addTo(g)}
-   MG.stepM=steps.map(function(s,i){var m=LF.marker(ll(s[2],s[3]),{zIndexOffset:1000,icon:LF.divIcon({className:'spin',html:'<img loading="lazy" src="'+IC(s[5])+'" alt=""><b>'+(i+1)+'</b>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(g);m.on('click',function(){go(i,true)});return m})},
+   MG.stepM=steps.map(function(s,i){var m=LF.marker(ll(s[2],s[3]),{zIndexOffset:1000,title:(i+1)+'. '+txt(s[0]),icon:LF.divIcon({className:'spin',html:'<img loading="lazy" src="'+IC(s[5])+'" alt=""><b>'+(i+1)+'</b>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(g);m.on('click',function(){go(i,true)});return m})},
   fp:function(g){D.map.fp.filter(function(f){return mine(f[1])}).forEach(function(f){var on=RT.fpNames.indexOf(f[0])>-1;LF.marker(ll(f[2],f[3]),{icon:pin('ability_mount_gryphon_01',on?28:20,on?'':'dim'),zIndexOffset:on?500:0}).bindPopup('<b>✈ '+(f[4]||f[0])+'</b><br>Flight Master: '+f[0]+(on?'<br><span style="color:#7dff9a">Sulla tua rotta</span>':'')).addTo(g)})},
   q:function(g){RT.quests.forEach(function(q){LF.marker(ll(q[2],q[3]),{zIndexOffset:1200,icon:LF.divIcon({className:'',html:'<span class="qm">!</span>',iconSize:[20,26],iconAnchor:[10,13]})}).bindPopup('<b>'+q[0]+'</b><br>'+q[1]).addTo(g)})},
   dg:function(g){D.map.dg.forEach(function(d){var lv=parseInt(d[1])||99,nr=lv<=MAXL+2;LF.marker(ll(d[2],d[3]),{icon:pin('achievement_dungeon_classicdungeonmaster',nr?28:20,nr?'':'dim')}).bindPopup('<b>⚔ '+d[0]+'</b>'+(d[6]?' · '+d[6]:'')+(d[4]?' ★ nuovo':'')+(d[5]?' (raid)':'')+'<br>Livelli '+(d[1]||'—')).addTo(g)})},
@@ -467,13 +473,13 @@ function drawMap(){
  var vis=function(l){return hidden[l[0]]===undefined?!!l[3]:!hidden[l[0]]};
  $('lchips').innerHTML=LAY.map(function(l){var dot=l[0]==='fly'?'<i style="background:#cfe8ff"></i>':l[0]==='q'?'<span class="qm" style="width:14px;font-size:16px;line-height:18px">!</span>':'<img loading="lazy" src="'+IC(l[2])+'" alt="">';
   if(l[0]==='ore')dot+='<i style="background:#e08a3c"></i><i style="background:#c3ccd2"></i>';if(l[0]==='herb')dot+='<i style="background:#fff6d8"></i><i style="background:#a6e3a1"></i><i style="background:#c9a3ff"></i>';
-  return '<button data-k="'+l[0]+'" class="'+(vis(l)?'on':'')+'">'+dot+l[1]+'</button>'}).join('');
+  return '<button data-k="'+l[0]+'" class="'+(vis(l)?'on':'')+'" aria-pressed="'+!!vis(l)+'">'+dot+l[1]+'</button>'}).join('');
  LAY.forEach(function(l){show(l[0],vis(l))});
- $('lchips').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,on=!b.classList.contains('on');b.classList.toggle('on',on);hidden[k]=!on;store('wfcLay',JSON.stringify(hidden));show(k,on)};
+ $('lchips').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k,on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);hidden[k]=!on;store('wfcLay',JSON.stringify(hidden));show(k,on)};
  $('msteps').innerHTML=steps.map(function(s,i){return '<button class="mstep" data-i="'+i+'"><img loading="lazy" src="'+IC(s[5])+'" alt=""><span>'+(i+1)+'. '+s[0]+'<small>liv. '+s[1]+'</small></span></button>'}).join('');
  var cur=-1;
  function go(i,fly){var s=steps[i];cur=i;
-  [].forEach.call(document.querySelectorAll('.mstep'),function(b){b.classList.toggle('on',+b.dataset.i===i);if(+b.dataset.i===i&&fly)b.scrollIntoView({inline:'center',block:'nearest',behavior:SM})});
+  [].forEach.call(document.querySelectorAll('.mstep'),function(b){b.classList.toggle('on',+b.dataset.i===i);b.setAttribute('aria-current',+b.dataset.i===i?'step':'false');if(+b.dataset.i===i&&fly)b.scrollIntoView({inline:'center',block:'nearest',behavior:SM})});
   (MG.stepM||[]).forEach(function(m,j){var el=m.getElement();if(el)el.classList.toggle('on',j===i)});
   if(fly)MAPI.fly(s[2],s[3],s[4]);else map.setView(ll(s[2],s[3]),s[4],{animate:false});
   var r=stepRange(i),dg=S.o.dg?FA.dungeons.filter(function(d){return d[1]<=r[1]+2&&d[2]>=r[0]}):[];
@@ -519,8 +525,8 @@ function dgmBtn(k){var L=D.dgmaps||[],i=-1;for(var j=0;j<L.length;j++)if(L[j].k=
 var CRIT=[['speed','Velocità'],['ease','Facilità'],['versatility','Versatilità'],['survival','Sopravvivenza'],['aoe','AoE / pull multipli'],['gear','Indipendenza dall’equip']];
 function bars(B){var R=B.ratings||{};return '<div class="bars">'+CRIT.map(function(c){var v=R[c[0]]&&R[c[0]][0];return '<div class="bar'+(v?'':' na')+'"><span>'+c[1]+'</span><span class="tr"><i style="width:'+(v?v*20:0)+'%;background:hsl('+(v?(v-1)*30:0)+',72%,46%)"></i></span><b>'+(v||'–')+'</b></div>'}).join('')+'</div>'+
  '<details class="bwhy"><summary>Perché questi voti</summary><ul>'+CRIT.filter(function(c){return R[c[0]]&&R[c[0]][0]}).map(function(c){var r=R[c[0]];return '<li><b>'+c[1]+' '+r[0]+'/5:</b> '+r[1]+(r[2]?' <span class="note">('+r[2]+')</span>':'')+'</li>'}).join('')+'</ul></details>'}
-function bCards(){var bs=D.classes[S.c].builds||[],cur=CL.B&&CL.B.id;return bs.map(function(B){return '<button type="button" class="bcard'+(B.id===cur?' on':'')+'" data-bid="'+B.id+'"><span class="bh">'+img(B.icon||CL.specIcon)+'<span><b>'+B.name+'</b>'+(B.id===bs[0].id?' <span class="pill p-ok">più votata</span>':'')+'<br><span class="note">'+(B.when||'')+'</span></span></span>'+
- ((B.pros&&B.pros.length?'<ul>'+li(B.pros.map(function(p){return '✔ '+p}))+li((B.cons||[]).map(function(p){return '✖ '+p}))+'</ul>':''))+bars(B)+'</button>'}).join('')}
+function bCards(){var bs=D.classes[S.c].builds||[],cur=CL.B&&CL.B.id;return bs.map(function(B){return '<div class="bcard'+(B.id===cur?' on':'')+'" data-bid="'+B.id+'"><button type="button" class="bh" aria-pressed="'+(B.id===cur)+'">'+img(B.icon||CL.specIcon)+'<span><b>'+B.name+'</b>'+(B.id===bs[0].id?' <span class="pill p-ok">più votata</span>':'')+'<br><span class="note">'+(B.when||'')+'</span></span></button>'+
+ ((B.pros&&B.pros.length?'<ul>'+li(B.pros.map(function(p){return '✔ '+p}))+li((B.cons||[]).map(function(p){return '✖ '+p}))+'</ul>':''))+bars(B)+'</div>'}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest('#bSel .bcard');if(!b||e.target.closest('details'))return;S.o.b[S.c]=b.dataset.bid;renderAll()});
 
 /* ---- schede ---- */
@@ -538,8 +544,8 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('button');i
 var SIX=null,NORM=function(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
 function sIndex(){var g=[],seen={},tabName=function(id){var b=document.querySelector('nav [data-tab="'+id.replace('t-','')+'"]');return b?b.textContent:''};
  // unità della guida: voci della checklist, titoli delle sezioni apribili, righe di tabelle e liste, schede senza altre sezioni dentro
- [].forEach.call(document.querySelectorAll('main .tab label.task, main .tab details>summary, main .tab tr, main .tab li, main .tab .card'),function(e){
-  if(e.matches('.card')&&e.querySelector('label.task,details,tr,li,.card'))return;if(e.matches('li')&&e.closest('label.task'))return;if(e.matches('tr')&&e.querySelector('th'))return;
+ [].forEach.call(document.querySelectorAll('main .tab .task, main .tab details>summary, main .tab tr, main .tab li, main .tab .card'),function(e){
+  if(e.matches('.card')&&e.querySelector('.task,details,tr,li,.card'))return;if(e.matches('li')&&e.closest('.task'))return;if(e.matches('tr')&&e.querySelector('th'))return;
   if(document.body.classList.contains('sure')&&e.closest('.unsure'))return;
   var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('button,.go,svg,.pct'),function(x){x.remove()});[].forEach.call(c.querySelectorAll('br,div,p,li,td,small,h3,h4,b.t,.lv,.pill,summary span'),function(x){x.before(' ');x.after(' ')});var tx=c.textContent.replace(/\s+/g,' ').trim(),tab=e.closest('.tab');
   if(tx.length<3||!tab||seen[tab.id+tx])return;seen[tab.id+tx]=1;g.push({t:tx,n:NORM(tx),tab:tab.id,where:tabName(tab.id),el:e})});
@@ -559,7 +565,7 @@ function sRun(){var q=NORM($('sQ').value.trim()),w=q.split(/\s+/).filter(Boolean
  if(q.length<2){r.innerHTML='<p class="hint">'+SL.hint+'</p>';return}
  var hit=function(x){return w.every(function(y){return x.n.indexOf(y)>-1})},G=SIX.g.filter(hit),Mm=SIX.m.filter(hit),h='';
  // nella guida prima le voci della checklist e i titoli, sulla mappa prima i nomi che iniziano con la parola cercata
- G.sort(function(a,b){var s=function(x){return x.el.matches('label.task,summary')?0:1};return s(a)-s(b)});Mm.sort(function(a,b){return (b.n.indexOf(w[0])===0)-(a.n.indexOf(w[0])===0)});
+ G.sort(function(a,b){var s=function(x){return x.el.matches('.task,summary')?0:1};return s(a)-s(b)});Mm.sort(function(a,b){return (b.n.indexOf(w[0])===0)-(a.n.indexOf(w[0])===0)});
  if(G.length)h+='<h4>'+SL.inGuide+' · '+G.length+'</h4>'+G.slice(0,30).map(function(x){return '<button type="button" class="sr" data-gi="'+SIX.g.indexOf(x)+'"><small>'+esc(x.where)+'</small><span>'+sSnip(x.t,w)+'</span></button>'}).join('')+(G.length>30?'<p class="more">'+SL.more.replace('N',G.length-30)+'</p>':'');
  if(Mm.length)h+='<h4>'+SL.onMap+' · '+Mm.length+'</h4>'+Mm.slice(0,30).map(function(x){return '<button type="button" class="sr" data-mi="'+SIX.m.indexOf(x)+'"><small>📍 '+esc(x.kind)+'</small><span>'+sSnip(x.t,w)+'</span></button>'}).join('')+(Mm.length>30?'<p class="more">'+SL.more.replace('N',Mm.length-30)+'</p>':'');
  r.innerHTML=h||'<p class="hint">'+SL.none.replace('Q',esc($('sQ').value.trim()))+'</p>'}
