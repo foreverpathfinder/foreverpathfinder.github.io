@@ -30,7 +30,7 @@ local TT = {
     bug = "Segnala un errore", bugTxt = "Il link è già selezionato: copialo con Ctrl+C e aprilo nel browser. La pagina non chiede di registrarti.",
     dungeon = "Dungeon: %s · /fp dungeon per le quest", go = "vai", opt = "facoltativo", skip = "da saltare",
     dgAll = "‹ Tutti i dungeon", dgPick = "Clic su un dungeon: quest, boss, come arrivarci. |cff7fd4b0•|r = nuovo in Forever.", dgYou = "adatto al tuo livello", dgLv = "Livelli %d–%d",
-    dgIdeal = "ideale %s", dgWhere = "Dove si trova", dgKey = "Chiave d'ingresso", dgQ = "Quest da prendere prima di entrare", dgQC = "Quest di classe",
+    dgIdeal = "ideale %s", dgWhere = "Dove si trova", dgKey = "Chiave d'ingresso", dgQC = "Quest di classe",
     dgNoQ = "Nessuna quest nei dati per la tua fazione.", dgFrom = "Da: %s", dgChainTip = "Mostra sulla mappa il prossimo passo della catena",
     dgBoss = "Boss", dgTips = "Consigli", dgInfo = "Come conviene farli", dgNote = "Nota", qDoneTag = "fatta", dgNew = "nuovo in Forever", oTrainers = "Tutti i trainer della tua classe sulla mappa del mondo",
     zRec = "ZONE CONSIGLIATE AL LIVELLO %d", zRow = "livelli %s · %s quest adatte", oZones = "Zone consigliate per il tuo livello nella scheda Percorso",
@@ -95,7 +95,7 @@ local TT = {
     bug = "Report an error", bugTxt = "The link is already selected: copy it with Ctrl+C and open it in your browser. The page doesn't ask you to sign up.",
     dungeon = "Dungeon: %s · /fp dungeon for the quests", go = "go", opt = "optional", skip = "skip",
     dgAll = "‹ All dungeons", dgPick = "Click a dungeon: quests, bosses, how to get there. |cff7fd4b0•|r = new in Forever.", dgYou = "right for your level", dgLv = "Levels %d–%d",
-    dgIdeal = "best at %s", dgWhere = "Where it is", dgKey = "Entry key", dgQ = "Quests to pick up before going in", dgQC = "Class quests",
+    dgIdeal = "best at %s", dgWhere = "Where it is", dgKey = "Entry key", dgQC = "Class quests",
     dgNoQ = "No quests in the data for your faction.", dgFrom = "From: %s", dgChainTip = "Shows the next step of the chain on the map",
     dgBoss = "Bosses", dgTips = "Tips", dgInfo = "How to run them", dgNote = "Note", qDoneTag = "done", dgNew = "new in Forever", oTrainers = "All your class trainers on the world map",
     zRec = "RECOMMENDED ZONES AT LEVEL %d", zRow = "levels %s · %s suitable quests", oZones = "Recommended zones for your level in the Route tab",
@@ -159,7 +159,7 @@ local TT = {
     bug = "Informar de un error", bugTxt = "El enlace ya está seleccionado: cópialo con Ctrl+C y ábrelo en tu navegador. La página no pide registrarse.",
     dungeon = "Mazmorra: %s · /fp dungeon para las misiones", go = "ve", opt = "opcional", skip = "sáltala",
     dgAll = "‹ Todas las mazmorras", dgPick = "Haz clic en una mazmorra: misiones, jefes, cómo llegar. |cff7fd4b0•|r = novedad de Forever.", dgYou = "adecuada para tu nivel", dgLv = "Niveles %d–%d",
-    dgIdeal = "ideal al %s", dgWhere = "Dónde está", dgKey = "Llave de entrada", dgQ = "Misiones que coger antes de entrar", dgQC = "Misiones de clase",
+    dgIdeal = "ideal al %s", dgWhere = "Dónde está", dgKey = "Llave de entrada", dgQC = "Misiones de clase",
     dgNoQ = "No hay misiones en los datos para tu facción.", dgFrom = "De: %s", dgChainTip = "Muestra en el mapa el siguiente paso de la cadena",
     dgBoss = "Jefes", dgTips = "Consejos", dgInfo = "Cómo hacerlas", dgNote = "Nota", qDoneTag = "hecha", dgNew = "novedad de Forever", oTrainers = "Todos los entrenadores de tu clase en el mapa del mundo",
     zRec = "ZONAS RECOMENDADAS AL NIVEL %d", zRow = "niveles %s · %s misiones adecuadas", oZones = "Zonas recomendadas para tu nivel en la pestaña Ruta",
@@ -223,7 +223,7 @@ local TT = {
     bug = "Signaler une erreur", bugTxt = "Le lien est déjà sélectionné : copiez-le avec Ctrl+C et ouvrez-le dans votre navigateur. La page ne demande pas d’inscription.",
     dungeon = "Donjon : %s · /fp dungeon pour les quêtes", go = "allez-y", opt = "optionnel", skip = "à éviter",
     dgAll = "‹ Tous les donjons", dgPick = "Cliquez sur un donjon : quêtes, boss, comment y aller. |cff7fd4b0•|r = nouveauté de Forever.", dgYou = "adapté à votre niveau", dgLv = "Niveaux %d–%d",
-    dgIdeal = "idéal au %s", dgWhere = "Où il se trouve", dgKey = "Clé d’entrée", dgQ = "Quêtes à prendre avant d’entrer", dgQC = "Quêtes de classe",
+    dgIdeal = "idéal au %s", dgWhere = "Où il se trouve", dgKey = "Clé d’entrée", dgQC = "Quêtes de classe",
     dgNoQ = "Aucune quête dans les données pour votre faction.", dgFrom = "De : %s", dgChainTip = "Montre sur la carte l’étape suivante de la chaîne",
     dgBoss = "Boss", dgTips = "Conseils", dgInfo = "Comment les faire", dgNote = "Note", qDoneTag = "faite", dgNew = "nouveauté de Forever", oTrainers = "Tous les Trainers de votre classe sur la carte du monde",
     zRec = "ZONES CONSEILLÉES AU NIVEAU %d", zRow = "niveaux %s · %s quêtes adaptées", oZones = "Zones conseillées pour votre niveau dans l’onglet Parcours",
@@ -3028,7 +3028,7 @@ SlashCmdList.FOREVERPATHFINDER = function(msg)
     if not g then say(T.unknown); return end
     local hits, seen = {}, {}
     for _, t in ipairs(v._tasks) do
-      if arg ~= "" and not seen[t[4]] and t[3]:lower():find(arg, 1, true) then seen[t[4]] = true; hits[#hits + 1] = t end
+      if arg ~= "" and not seen[t[4]] and UP(t[3]):find(UP(arg), 1, true) then seen[t[4]] = true; hits[#hits + 1] = t end
     end
     if #hits == 0 then say(T.notFound:format(arg)); return end
     say(T.found:format(#hits, arg))
