@@ -1,5 +1,4 @@
-### 1.10.28
+### 1.10.29
 
-- Groundwork for the 30–60 update: the game rules the guide relies on (max level, first talent level) now come from the guide data instead of being written into the addon.
-- Dungeon tips are matched to their boss when the guide is built, the same in every language: in Spanish and French the Sneed tip in The Deadmines now sits under its boss as in English.
-- /fp dungeon lists class quests with the same rules as the Dungeon tab.
+- New Alliance route from 33 to 60: 24 stages that follow Mobalytics' level brackets and the order of Azeroth Pilot Reloaded and Polestar, with the quests both routes take and that have XP recorded in Forever (QuestieDB, November 29), and new milestones with map pins for their quest givers.
+- New zones on the Alliance route: Thousand Needles, Desolace, Swamp of Sorrows, Alterac Mountains, Arathi Highlands, Badlands, Dustwallow Marsh, The Hinterlands, Searing Gorge, Blasted Lands, Azshara and Burning Steppes.
