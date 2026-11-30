@@ -25,6 +25,7 @@ let bad=0;
 {const CQ=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/classquests.json'),'utf8')),SIDE={human:1,dwarf:1,gnome:1,nightelf:1,skyborne_a:1,orc:2,undead:2,troll:2,tauren:2,skyborne_h:2};
  for(const [k,chains] of Object.entries(CQ.k)){const [r,c]=k.split('-');for(const id of chains.flat()){const e=id>=77000&&id<=91999?null:QI[CQ.q[id].n]; // questinfo scarta gli ID 77000–91999 (Season of Discovery): lì vale solo per nome e sbaglia
   
+  if((CQ.ra[id]||[]).includes(r))continue; // razza aggiunta dalla maggioranza delle fonti (docs/quest-classe-fonti.md), QuestieDB non ce l'ha
   if(e&&!e.some(x=>(!x[0]||x[0]===SIDE[r])&&bit(x[1],RID[r])&&bit(x[2],CID[c]))){bad++;console.log('ERRORE quest di classe',k,id,CQ.q[id].n,'non è per questo personaggio secondo questinfo.json')}}}}
 for(const c of CASES){const L=lauxlib.luaL_newstate();lualib.luaL_openlibs(L);
  for(const [k,v] of Object.entries({DIR,LEVEL:1,FREE:0,SPENT:0,RESTRICT_SRC,...c})){if(typeof v==='number')lua.lua_pushinteger(L,v);else lua.lua_pushstring(L,to_luastring(v));lua.lua_setglobal(L,to_luastring(k))}
