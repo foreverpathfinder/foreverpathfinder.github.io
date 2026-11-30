@@ -3,11 +3,11 @@
 // - terreno dai blocchi i<mappa>/blocks/<colonna>/<riga>.dxt (533,33 yard per lato) e, per l'addon, i loro FileID dal .wdt;
 // - stanze dai pezzi di interiors.json (yard, rotazione, piano) con le texture rooms/<file>.dxt.
 // Tutti i .dxt sono DXT1 compressi con zlib. Le coordinate sono yard nello stesso spazio per boss, pezzi e blocchi.
-// Scrive dgmap/<mappa>-<nome>.webp (un'immagine per dungeon o ala) e src/data/dgmaps.json (boss e ingresso in pixel).
+// Scrive build/dgmap/<mappa>-<nome>.webp (solo per le pagine generate, non pubblicate) (un'immagine per dungeon o ala) e src/data/dgmaps.json (boss e ingresso in pixel).
 // Uso: node src/tools/dgmaps.js   (serve Twinmap installato, con le tessere già create dall'app)
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { chromium } = require(process.env.LOCALAPPDATA + '/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core');
-const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, 'dgmap'), BY = 1600 / 3;
+const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, 'build', 'dgmap'), BY = 1600 / 3;
 const ASAR = path.join(process.env.LOCALAPPDATA, 'Programs/twinmap/resources/app.asar');
 const TILES = (() => { const b = path.join(process.env.LOCALAPPDATA, 'Twinmap/tiles'); // la cartella della build più recente
   return fs.readdirSync(b).map(d => path.join(b, d)).filter(d => fs.existsSync(path.join(d, 'interiors.json'))).sort((a, c) => fs.statSync(c).mtimeMs - fs.statSync(a).mtimeMs)[0]; })();

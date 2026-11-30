@@ -1,11 +1,9 @@
 # Forever Pathfinder: guida per chi ci lavora
 
-Aggiornato il 30 nov 2026 · **sito v41** · **addon 1.10.30** (spunte e segnaposti del 30 nov: le voci si spuntano anche senza QUEST_TURNED_IN, che su Forever a volte non arriva; milestone 58–59 con «In alternativa, Mount Hyjal» spuntate da uno dei due gruppi di quest; segnaposti sbiaditi per NPC; nomi spagnoli e francesi uguali a quelli del client; prima, nel sito v40: rotta dell’Alleanza 33–60 del 30 nov: 24 tappe sulle fasce di Mobalytics con l’ordine di Azeroth Pilot Reloaded e Polestar, quest presenti in tutte e due con XP registrata in Forever, vedi §8 «Rotte 30–60»; prima, struttura per il 30–60 del 30 nov, audit M12/M13/M14/B12: classi, talenti, rotte e nodi Ore/Herb in file a parte sotto `data/` caricati quando servono, pagina da 1,4 MB a 0,5 MB; livello massimo, primo talento e gradi delle profession in `common.json`; consiglio → boss dei dungeon e talenti «non in build» dai dati invece che dal testo tradotto; `test.js` e `icons.js` provano anche i livelli 40, 50 e 60; prima, audit del 29 nov in `docs/audit-2026-11-29.md`: link di condivisione e salvataggi validati in `fix()`, SRI sulle librerie di cdnjs, accessibilità e pulsanti da 44 px, slider e calcolatore più leggeri, addon con meno ridisegni e controllo dei `local`; prima, caccia ai bug del 29 nov: nomi delle quest dei dungeon come in QuestieDB, quest di classe del Rogue The Horn of Xelthos e The Eye of Bhossca, `/fp find` con le maiuscole accentate, pulsanti da 44 px nella scheda Profession; prima, nella 1.10.25: ogni personaggio vede solo le quest che può fare: chi può fare una quest viene da QuestieDB e restringe milestone e quest dei dungeon, `test.js` lo controlla su tutte le combinazioni, vedi §5 «Chi può fare una quest»; prima, nella 1.10.24: zone rimappate da Forever: 16 NPC di Stormwind, 19 tra NPC e mob di Mulgore e 2 delle Eastern Plaguelands che Wowhead aveva convertito due volte, più 3 NPC su cui ora due fonti concordano; nella 1.10.23: 23 NPC di Redridge spostati dove li ha il gioco: Wowhead li aveva alle coordinate del Classic, vedi §8 «Confronto con Twinmap»; prima, nella 1.10.22: gradi dei trainer delle profession dai dati del gioco via Twinmap: il titolo è un grado sopra, Artisan Enchanting solo da Annora a Uldaman; prima, nella 1.10.21: porte secondarie dei dungeon con il loro nome come Twinmap, Maraudon viola e arancione e Dire Maul East sul retro nuove; trainer dentro i dungeon, Annora a Uldaman e Henry Stern a Razorfen Downs, sulla mappa del dungeon e nei consigli di Enchanting e Cooking; beta su CurseForge al push).
+Aggiornato il 30 nov 2026 · **addon 1.10.30** · **guida web chiusa il 30 nov** (decisione dell’utente: il sito non si usava; resta solo la pagina di download `index.html` e quella delle segnalazioni `report.html`; le pagine della guida si generano ancora, in `build/` fuori da git, solo perché `addon.js` ne ricava `Data.lua`; i vecchi indirizzi `WoW_Forever_Leveling_Companion*.html` e `addon.html` rimandano al download) (prima, spunte e segnaposti del 30 nov: le voci si spuntano anche senza QUEST_TURNED_IN, che su Forever a volte non arriva; milestone 58–59 con «In alternativa, Mount Hyjal» spuntate da uno dei due gruppi di quest; segnaposti sbiaditi per NPC; nomi spagnoli e francesi uguali a quelli del client; prima, nel sito v40: rotta dell’Alleanza 33–60 del 30 nov: 24 tappe sulle fasce di Mobalytics con l’ordine di Azeroth Pilot Reloaded e Polestar, quest presenti in tutte e due con XP registrata in Forever, vedi §8 «Rotte 30–60»; prima, struttura per il 30–60 del 30 nov, audit M12/M13/M14/B12: classi, talenti, rotte e nodi Ore/Herb in file a parte sotto `data/` caricati quando servono, pagina da 1,4 MB a 0,5 MB; livello massimo, primo talento e gradi delle profession in `common.json`; consiglio → boss dei dungeon e talenti «non in build» dai dati invece che dal testo tradotto; `test.js` e `icons.js` provano anche i livelli 40, 50 e 60; prima, audit del 29 nov in `docs/audit-2026-11-29.md`: link di condivisione e salvataggi validati in `fix()`, SRI sulle librerie di cdnjs, accessibilità e pulsanti da 44 px, slider e calcolatore più leggeri, addon con meno ridisegni e controllo dei `local`; prima, caccia ai bug del 29 nov: nomi delle quest dei dungeon come in QuestieDB, quest di classe del Rogue The Horn of Xelthos e The Eye of Bhossca, `/fp find` con le maiuscole accentate, pulsanti da 44 px nella scheda Profession; prima, nella 1.10.25: ogni personaggio vede solo le quest che può fare: chi può fare una quest viene da QuestieDB e restringe milestone e quest dei dungeon, `test.js` lo controlla su tutte le combinazioni, vedi §5 «Chi può fare una quest»; prima, nella 1.10.24: zone rimappate da Forever: 16 NPC di Stormwind, 19 tra NPC e mob di Mulgore e 2 delle Eastern Plaguelands che Wowhead aveva convertito due volte, più 3 NPC su cui ora due fonti concordano; nella 1.10.23: 23 NPC di Redridge spostati dove li ha il gioco: Wowhead li aveva alle coordinate del Classic, vedi §8 «Confronto con Twinmap»; prima, nella 1.10.22: gradi dei trainer delle profession dai dati del gioco via Twinmap: il titolo è un grado sopra, Artisan Enchanting solo da Annora a Uldaman; prima, nella 1.10.21: porte secondarie dei dungeon con il loro nome come Twinmap, Maraudon viola e arancione e Dire Maul East sul retro nuove; trainer dentro i dungeon, Annora a Uldaman e Henry Stern a Razorfen Downs, sulla mappa del dungeon e nei consigli di Enchanting e Cooking; beta su CurseForge al push).
 
 Guida al leveling 1–60 per **WoW: Forever** (Classic+ di Blizzard, uscito il 5 nov 2026): 10 razze, 9 classi, in italiano, inglese, spagnolo e francese.
-Due prodotti con gli stessi dati:
-- un **sito** statico per il telefono, da tenere accanto al PC;
-- un **addon** per il gioco, che porta la guida in una finestra e la collega a mappa, quest, talenti e trainer.
+Il prodotto è l’**addon** per il gioco, che porta la guida in una finestra e la collega a mappa, quest, talenti e trainer. Il sito pubblicato ha solo due pagine scritte a mano: download dell’addon (`index.html`) e segnalazioni (`report.html`). Non c’è più lavoro doppio: si aggiornano i dati e si rigenera l’addon.
 
 Il livello 1–30 è dettagliato quest per quest. Dal 30 al 60 l’Alleanza ha 24 tappe con le quest in ordine da due addon di rotte (✔, 30 nov); l’Orda ha le quest vere fino al 44 e poi tappe per zona (🟡), da rifare allo stesso modo.
 
@@ -15,48 +13,47 @@ Il livello 1–30 è dettagliato quest per quest. Dal 30 al 60 l’Alleanza ha 2
 
 1. Leggi questo file e basta. Il resto si apre solo nel punto che serve (`grep -n`).
 2. Nella cartella del progetto lancia `git status` e `git log --oneline -5`. A volte ci lavorano più sessioni: committa **solo i file che hai toccato**.
-3. Avvia il server locale `guida-wow` (serve la cartella Desktop sulla porta 8765). Se la 8765 è occupata, il server prende un'altra porta: passala alle prove con `PORT=<porta>`.
-   - Pagina: `http://localhost:<porta>/<percorso del progetto sotto Desktop>/WoW_Forever_Leveling_Companion.html#<razza>-<classe>`.
+3. Il server locale non serve più: `addon.js` serve da sé le pagine di `build/`. Per guardare la pagina di download o delle segnalazioni basta il server `guida-wow` (cartella Desktop, porta 8765).
 
 ## 2. Dove sta cosa
 
 | Cosa | Dove |
 |---|---|
 | Progetto | cartella `WoW Forever leveling companion/` sul Desktop (Windows 11, Git Bash e PowerShell) |
-| Sito pubblicato | https://foreverpathfinder.github.io/ (GitHub Pages da `main`), pagina dell'addon `/addon.html` |
+| Sito pubblicato | https://foreverpathfinder.github.io/ (GitHub Pages da `main`) = pagina di download dell’addon; segnalazioni `/report` |
 | Repo | `foreverpathfinder/foreverpathfinder.github.io`. Il vecchio repo `Stalioot/wow-forever-leveling-companion` fa solo da rimando: non toccarlo |
 | CurseForge | progetto 1787542, https://www.curseforge.com/wow/addons/forever-pathfinder (account dell'utente «Staliot») |
 | Gioco dell'utente | `C:\Program Files (x86)\World of Warcraft\_forever_\`. Addon in `Interface\AddOns\`: ci sono anche Questie, OneForAll e MapUtils, con sorgenti leggibili |
 | Pagina di prova | Pagina privata (link nelle note locali): l'addon in un WoW finto. Sorgenti in `src/prova/`, preparazione con `node src/tools/prova.js <cartella>`. È ferma all'aspetto di prima della 1.10 |
 
-Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_Forever_Leveling_Companion» per non rompere link e QR.
+Il nome è **Forever Pathfinder**. Le pagine generate tengono il vecchio nome «WoW_Forever_Leveling_Companion» (in `build/`); nella radice restano col vecchio nome solo quattro rimandi alla pagina di download, nella lingua della pagina, per non rompere link e QR.
 
 ## 3. Ciclo di lavoro
 
-1. **Modifica solo i sorgenti**: `src/data/*`, `src/i18n/*`, `src/engine.js`, `src/template.html`, `src/style.css`, `addon/ForeverPathfinder/Core.lua`, `addon.html`. Gli HTML della radice, la cartella `data/` della radice, `Data.lua` e lo zip sono **generati**: non toccarli a mano.
-2. **Rigenera il sito**: `node src/tools/build.js`. Leggi gli avvisi:
+Ciclo unico: **dati → addon**. Il sito non si prova e non si pubblica più.
+
+1. **Modifica solo i sorgenti**: `src/data/*`, `src/i18n/*`, `addon/ForeverPathfinder/Core.lua`, e per la pagina di download `index.html` (e `report.html`). `src/engine.js`, `src/template.html`, `src/style.css` sono il generatore dei testi dell'addon: tocca solo se cambia una scheda. `build/`, `Data.lua` e lo zip sono **generati**: non toccarli a mano.
+2. **Genera la guida**: `node src/tools/build.js` (scrive `build/`, fuori da git). Leggi gli avvisi:
    - «testi senza traduzione inglese/spagnola/francese» → `src/i18n/missing-<lingua>.json` (vanno aggiunti a `en.json`, `es.json`, `fr.json`, anche quando sono identici; vedi §5 «Testi e traduzioni»);
    - «<lingua>-ui: … non trovato» → una scritta di `template.html`/`engine.js` è cambiata: aggiorna la coppia in `en-ui.json`, `es-ui.json`, `fr-ui.json`;
    - talent, NPC o quest non validi → `src/check-report.txt`;
    - «ordine corto» per alcune build B/C: è normale.
-3. **Prova il sito** (serve il server):
-   - `PORT=<porta> node src/tools/test.js` (o `… test.js es,fr` per alcune lingue) → in ogni lingua `nbad 0`, `errors []`, `nita 0`, `nfiltro 0`. `nfiltro` conta, in ogni razza × classe × cambio continente × build, le quest del Percorso e della scheda Dungeon che quel personaggio non può fare (classe, razza, fazione da `questinfo.json`) e i 📍 su NPC nemici o dentro una città nemica; l’elenco va in `src/i18n/filtro-<lingua>.txt` (da non committare). `nita` conta l'italiano rimasto nelle pagine non italiane; `neng` (spagnolo e francese) le frasi inglesi fuori da grassetto e link: devono restare solo nomi di gioco senza nome ufficiale (talenti, perk, sottozone) e citazioni. Le frasi trovate vanno in `src/i18n/rimasto-<lingua>.txt` (da non committare);
-   - `PORT=<porta> node src/tools/icons.js` → `rotte 0`.
-4. **Addon**, se cambiano dati o `Core.lua`:
-   - `PORT=<porta> node src/tools/addon.js` (circa 1 min, serve il server: le pagine scaricano classi e rotte da `data/`) → rigenera `Data.lua` e `ForeverPathfinder.zip`;
+3. **Prove**: solo quelle dell'addon (punto 4). Le prove del sito (`test.js`, `icons.js`) sono state tolte il 30 nov con la guida web: il filtro delle quest per personaggio lo controlla la prova 4e dell'addon.
+4. **Addon**:
+   - `node src/tools/addon.js` (circa 4 min; serve le pagine di `build/` da sé, niente server) → rigenera `Data.lua` e `ForeverPathfinder.zip`;
    - `node src/tools/addon-test.js` → «addon: tutte le prove ok» (7 client: enUS ×2, deDE, itIT, esES, esMX, frFR × 56 combinazioni; addon in it, en, es, fr). La prova 4e fa `/fp dungeon` dal 15 al 60 con ogni razza-classe e fallisce se compare una quest limitata (da `questinfo.json`) che non è per quel personaggio. Usa fengari in `%LOCALAPPDATA%/fp-lua`. Il Questie finto della prova è quello di un client inglese: i nomi spagnoli e francesi li trova solo ripiegando sull'inglese (`enName`).
 5. **Guarda il risultato**:
-   - sito: browser integrato a **390×844** e su desktop;
+   - pagina di download e segnalazioni, solo se le cambi: browser integrato a **390×844** e su desktop;
    - addon: `PV="Razza,CLASSE,livello" PVBG='#14181d' node src/tools/addon-preview.js itIT|enUS|esES|frFR <scheda> <cartella>`. Schede: `livello`, `talent`, `dungeon`, `prof`, `classe`, `alt`, `altro`, `info`, `opzioni`. Varianti: `"dungeon.<nome>"` clicca un pulsante (per i dungeon nuovi l’etichetta ha il pallino: `"dungeon.The Drowned City |cff7fd4b0•|r"`), `"talent~400"` scorre di 400 px;
    - **manda gli screenshot all'utente**.
 6. **Versione**, quando cambia qualcosa di visibile:
-   - sito: `version` e `updated` in `src/data/common.json` (a mano: quel file ha un formato suo). Per una data nuova serve la riga in `en.json`, `es.json` e `fr.json` (es. «15 novembre 2026» → «November 15, 2026», «15 de noviembre de 2026», «15 novembre 2026»);
-   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `addon.html` (it, en, es, fr), poi riscrivi `addon/changelog.md` (in inglese, solo la versione nuova).
+   - `version` e `updated` in `src/data/common.json` erano la versione del sito (`v41`): dal 30 nov non servono più, si cambia solo la versione dell'addon. Se cambi `updated` (a mano: quel file ha un formato suo) Per una data nuova serve la riga in `en.json`, `es.json` e `fr.json` (es. «15 novembre 2026» → «November 15, 2026», «15 de noviembre de 2026», «15 novembre 2026»);
+   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `index.html` (it, en, es, fr), poi riscrivi `addon/changelog.md` (in inglese, solo la versione nuova).
 7. **Commit** dei soli file toccati:
    - comando: `git -c user.email=80699208+Stalioot@users.noreply.github.com commit`;
    - messaggio in italiano, senza righe di attribuzione (niente `Co-Authored-By`, nessuna citazione di strumenti).
 8. **Pubblica solo se l'utente lo dice** («pusha», «pusha in beta»):
-   - `git push`. Pages si aggiorna in 1–2 minuti;
+   - `git push`. Pages (pagina di download e zip) si aggiorna in 1–2 minuti;
    - se il `.toc` ha cambiato versione, il workflow `.github/workflows/curseforge.yml` carica da solo lo zip committato su CurseForge come **beta**. Controlla con `gh run list --limit 3`: il tag `cf/v<versione>` vuol dire «già caricata»;
    - poi copia l'addon nel gioco: `cp -r addon/ForeverPathfinder/. "<gioco>/Interface/AddOns/ForeverPathfinder/"`. L'app CurseForge dell'utente a volte rimette la versione pubblicata: in quel caso ricopiala.
 
@@ -65,12 +62,12 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 | File | Cosa contiene |
 |---|---|
 | `src/data/common.json` | versione, data, regole del gioco lette da sito e addon (`maxLevel` 60, `talentStart` 10 = primo talento, `profRanks` = `[livello, grado, skill da, skill max]` delle profession), `lateNote` (avviso sul 30–60), bonus XP, regole, camping, crate, fonti comuni. Per un livello o un grado nuovo si cambia solo qui (sito: `MAXL`, `T0`, `profTasks`; addon: `ForeverPathfinderConst` in `Data.lua` → `V.K`) |
-| `data/` (radice, generata) | parti della guida caricate a richiesta dal sito (`part()` in `engine.js`): `data/<it\|en\|es\|fr>/<classe>.json` (`{c: classe, t: talenti}`), `data/<lingua>/r-<rotta>.json`, `data/nodes.json` (nodi Ore/Herb, solo quando si accendono). La pagina tiene un indice leggero (nome, spec e build delle classi; nome e continente delle rotte) e in `D.parts` l'impronta di ogni file, usata come `?versione` per la cache. Va committata: GitHub Pages la serve |
+| `build/data/` (generata, fuori da git) | parti della guida caricate a richiesta dalle pagine generate (`part()` in `engine.js`): `data/<it\|en\|es\|fr>/<classe>.json` (`{c: classe, t: talenti}`), `data/<lingua>/r-<rotta>.json`, `data/nodes.json` (nodi Ore/Herb, solo quando si accendono). La pagina tiene un indice leggero (nome, spec e build delle classi; nome e continente delle rotte) e in `D.parts` l'impronta di ogni file, usata come `?versione` per la cache |
 | `src/data/classes/<classe>.json` | `build` (51 talent, uno per livello dal 10), `builds` A/B/C, `why` (perché di ogni talent), `summary`, `buildSource`, `compare`, `spells` e `talentSpells` (`[livello, nome, icona, testo]`), `rotation` e `rotNotes`, `milestones`, `camp`, `professions`, `stats`, `races`, `forever` (novità), `sources`, `doubts` |
 | `src/data/talents/<classe>.json` | alberi del client da foreverchanges.pro: `node src/tools/fc.js <classe>`. Il campo `wfSame` dice se wowforever.be ha lo stesso albero: se sì, il sito incorpora il suo calcolatore |
 | `src/data/factions/alliance.json`, `horde.json` | razze, rotte 1–30 (`segments` e `steps`), `late` (tappe 30–60), `milestones` di fazione, `dungeons` `[nome, min, max, dove, nota]`, `crates` |
 | `src/data/dungeons.json` | scheda Dungeon (schema sotto); `general` e `glossary` = «Come conviene farli» |
-| `src/data/dgmaps.json`, `dgmap/*.webp` | mappe dei dungeon (scheda Mappa): immagine, boss e ingresso in pixel, più `x` (altri ingressi visti da dentro, `[etichetta, x, y]`) e `t` (trainer delle profession dentro il dungeon, `[nome, x, y, icona, nota]`); li crea `dgmaps.js` (costante `INSIDE`, in yard come i boss) |
+| `src/data/dgmaps.json`, `build/dgmap/*.webp` | mappe dei dungeon della guida web (le immagini non sono più nel repo; l'addon usa `dgplan.json`): immagine, boss e ingresso in pixel, più `x` (altri ingressi visti da dentro, `[etichetta, x, y]`) e `t` (trainer delle profession dentro il dungeon, `[nome, x, y, icona, nota]`); li crea `dgmaps.js` (costante `INSIDE`, in yard come i boss) |
 | `src/data/dgplan.json` | piante dei dungeon per l'addon (sezione «Pianta»/«Layout» della scheda Dungeon): terreno e stanze come FileID di texture del gioco, in yard (nello zip solo numeri). Lo crea `dgmaps.js`: i FileID del terreno li legge dal `.wdt` nell'archivio di Forever con il codice di Twinmap e le chiavi che il server ha messo in `_forever_/Cache/ADB` (servono per i dungeon nuovi). `addon.js` lo mette in `ForeverPathfinderPlan`. Nei dungeon all'aperto il terreno passa da una maschera fatta da noi (`addon/ForeverPathfinder/Masks/*.tga`, la sagoma attorno a boss e ingresso); in quelli al chiuso niente terreno. Visore con zoom e trascinamento; boss col ritratto dal `displayID` di OneForAll (`SetPortraitTextureFromCreatureDisplayID`), o la sua icona di riserva |
 | `src/data/zones.json` | zone consigliate per razza e livello: `node src/tools/zones.js <cartella QuestieDB>` |
 | `src/data/profs.json` | percorsi 1–300 delle professioni (fonte: wowforever.be «Leveling 1-300») |
@@ -82,7 +79,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 | `src/i18n/names-es.json`, `names-fr.json` | nomi del client spagnolo (esES) e francese di quest, NPC, oggetti, object e zone usati nella guida: `{"nome inglese": "nome del client"}`. Li crea `node src/tools/names.js <cartella QuestieDB>` (vedi §8) |
 | `src/engine.js`, `template.html`, `style.css` | motore del sito (nessun dato di gioco), struttura, stile (colori come variabili in `:root`) |
 | `addon/ForeverPathfinder/` | `.toc` (Interface 16001), `Core.lua` (scritto a mano), `Data.lua` (generato, ~10 MB: non leggerlo intero), `icon.tga`, `Fonts/` (Barlow e Barlow Condensed, licenza OFL). Niente librerie proprie: LibDBIcon arriva da Questie |
-| `addon.html`, `report.html` | pagina dell'addon e pagina delle segnalazioni, scritte a mano, IT, EN, ES e FR nella stessa pagina (`data-l`) con il menu delle bandierine |
+| `index.html`, `report.html` | pagina di download dell'addon (fino al 30 nov era `addon.html`, che ora rimanda qui) e pagina delle segnalazioni, scritte a mano, IT, EN, ES e FR nella stessa pagina (`data-l`) con il menu delle bandierine |
 | `addon/pubblicazione/` | immagini e testi per CurseForge (`README.md`: riassunto, galleria, descrizione in Markdown, come riordinare la galleria) |
 | `PRODUCT.md` | contesto di prodotto per la skill impeccable (design) |
 
@@ -141,18 +138,21 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 - **Trainer dentro i dungeon** (28 nov): Annora (Enchanting, tutti i gradi fino ad Artisan, Uldaman, dall’ingresso sul retro) e Henry Stern (ricetta Goldthorn Tea, Razorfen Downs), da Twinmap (`dungeon-trainers.ts`, posizioni da CMaNGOS classic-db). Annora è anche in `worldmap.json` (trainer Artisan, al punto dell’ingresso sul retro) e in `trainerMax`; tutti e due sono pin della mappa del dungeon (sito e pianta dell’addon, `pvPin(false, …)` = pin senza numero) e consigli in `profs.json`.
 - **Classifica degli alt** (`alts.rank`): `tiers {classe: [voto Mobalytics, voto Timesaver]}` con S=4…D=0, `order` (spareggio), `profs`.
 
-## 6. Sito (`engine.js`)
+## 6. Generatore della guida (`engine.js`)
+
+Le pagine non si pubblicano più: `addon.js` le apre in Chrome (Playwright) e ne legge le schede. Quello che segue descrive il motore com'era nel sito; mappa Leaflet, condivisione, PayPal e contatore restano nel codice ma non servono all'addon.
+
 
 - **Stato**: in localStorage `wfcP`.
   - `S` = personaggio attuale: `r` razza, `c` classe, `L` livello, `tab`, `done` (spunte), `o` = opzioni;
   - opzioni: `x` cambio continente, `prof`, `dg`, `zn`, `tal`, `b` (build per classe).
-  - `bind()` calcola `RA`, `CL`, `TAL`, `FA`, `RT`, `PT`; `renderAll(then)` ridisegna tutto. Se al personaggio manca un file di `data/` (classe, rotta, rotta d'arrivo del cambio di continente: `needs()`), prima lo scarica e poi disegna; `then` gira dopo il disegno. Gli strumenti che girano su tutte le combinazioni (`test.js`, `icons.js`, `addon.js`) chiamano prima `await loadAll()`, poi restano sincroni come prima.
+  - `bind()` calcola `RA`, `CL`, `TAL`, `FA`, `RT`, `PT`; `renderAll(then)` ridisegna tutto. Se al personaggio manca un file di `data/` (classe, rotta, rotta d'arrivo del cambio di continente: `needs()`), prima lo scarica e poi disegna; `then` gira dopo il disegno. `addon.js`, che gira su tutte le combinazioni, chiama prima `await loadAll()`, poi resta sincrono.
 - **Pagina iniziale** `#home`: personaggi, scelta di razza e classe, opzioni, salvataggio su file, riquadro dell'addon.
 - **Schede**: Percorso (`renderLevel` + `renderPath`: livello, zone consigliate, tappe con checklist), Talent, Mappa (Leaflet con tessere Wowhead, `MAPI.fly`), Classe, Profession (`renderProf`), Dungeon, Alt, Altro, Info.
 - **Altre funzioni**:
   - ricerca 🔍 (`sIndex`);
   - condivisione `#s=<base64>`: link, file di salvataggio e localStorage passano tutti da `fix()` (razza e classe solo chiavi proprie, profession solo quelle esistenti): un dato nuovo del personaggio va validato lì;
-  - «Segnala un errore» apre `report.html` (link corto `foreverpathfinder.github.io/report`) (scritta a mano, IT/EN) col contesto già scritto; la pagina manda le segnalazioni, senza login, a un Google Form dell’utente (`FORM` ed `entry.*` in fondo alla pagina: se cambi i campi del modulo, aggiornali). Anche l’addon (`/fp bug`) e `addon.html` puntano lì. Le risposte vengono controllate ogni giorno con il task pianificato `segnalazioni-forever-pathfinder`;
+  - «Segnala un errore» (nella guida web chiusa) apriva `report.html` (link corto `foreverpathfinder.github.io/report`) (scritta a mano, IT/EN) col contesto già scritto; la pagina manda le segnalazioni, senza login, a un Google Form dell’utente (`FORM` ed `entry.*` in fondo alla pagina: se cambi i campi del modulo, aggiornali). L’addon (`/fp bug` e la riga in fondo alle Opzioni) e `index.html` puntano lì. Le risposte vengono controllate ogni giorno con il task pianificato `segnalazioni-forever-pathfinder`;
   - ☕ PayPal;
   - contatore hits.sh.
 - **Librerie da cdnjs** (Leaflet 1.9.4, qrcode-generator 1.4.4) con `integrity` (SRI): se cambi versione, prendi i nuovi hash da `https://api.cdnjs.com/libraries/<nome>/<versione>?fields=sri`.
@@ -181,7 +181,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
   - `Dungeons`, `DungeonPos`: dungeon e ingressi;
   - `ZoneMaps`, `Trees`, `Class`, `Zones`, `Profs`, `ProfTrainers`, `Trainers`.
 
-  `addon.js` li ricava aprendo le pagine generate del sito per ogni razza, classe e variante di opzioni (524 varianti).
+  `addon.js` li ricava aprendo le pagine generate in `build/` per ogni razza, classe e variante di opzioni (524 varianti).
 - **API**: Forever ha le API dei client moderni:
   - `C_QuestLog.*` per il registro delle quest;
   - `C_Spell.GetSpellInfo` e `IsPlayerSpell` per le spell;
@@ -200,7 +200,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 - **Lingua**: di base quella del gioco se è spagnolo (esES, esMX) o francese (frFR), altrimenti inglese (il gioco non ha l'italiano); l'utente la cambia nelle Opzioni (`LANGS`) o con `/fp lang it|en|es|fr` (`/fp lang` da solo torna alla precedente, `DB.prevLang`). Niente pulsante della lingua in testata. Testi in `TT.it/en/es/fr`.
   - Spagnolo e francese hanno i nomi del client: `ForeverPathfinderEN[lingua]` (tradotto → inglese, scritto da `addon.js`) e `enName()` fanno ripiegare sul nome inglese Questie (`qIDs`, quest sotto gli NPC), le piante dei dungeon e OneForAll; `ForeverPathfinderDungeonPos` ha `es`/`fr` per riconoscere i titoli. `UP()` mette in maiuscolo anche le lettere accentate.
   - Con il gioco in spagnolo o francese e l'addon in inglese o italiano i nomi inglesi non trovano le quest in Questie (che usa i nomi del client): da sistemare con gli ID delle quest calcolati al build.
-- **Comandi**: `/fp`, `options`, `lang`, `dungeon`, `find <parola>`, `set <razza-classe>`, `auto`, `list`, `debug`, `help`. Se ne aggiungi uno, mettilo anche nelle quattro tabelle (IT, EN, ES, FR) di `addon.html`.
+- **Comandi**: `/fp`, `options`, `lang`, `dungeon`, `find <parola>`, `set <razza-classe>`, `auto`, `list`, `debug`, `help`. Se ne aggiungi uno, mettilo anche nelle quattro tabelle (IT, EN, ES, FR) di `index.html`.
 - **Regole del gioco**: `V.K` = `ForeverPathfinderConst` di `Data.lua` (da `common.json`: `maxLevel`, `talentStart`), con valori di riserva se manca. Pulsanti mappa comuni in `V.questMap` e `V.pinBtn`; le quest di un dungeon per una classe in `V.dgQuests` (scheda Dungeon e `/fp dungeon`).
 - **Limite di Lua**: al massimo 200 variabili locali per file. Lo stato delle schede sta nella tabella `V` (anche le funzioni `V.draw*` delle schede) e i blocchi grandi sono chiusi in `do … end`. `addon-test.js` fallisce se in Core.lua restano meno di 3 `local` liberi (29 nov: 10).
 
@@ -241,7 +241,7 @@ Il nome è **Forever Pathfinder**. I file HTML tengono il vecchio nome «WoW_For
 - Rispondi in italiano, con i termini di gioco in inglese. Ogni testo visibile deve esistere in tutte e quattro le lingue (italiano, inglese, spagnolo, francese).
 - Le domande all'utente sono **sempre cliccabili** (AskUserQuestion), una decisione alla volta.
 - **Push e pubblicazioni solo quando l'utente lo dice.** Su CurseForge sempre in **beta**, mai release. Prima di azioni verso l'esterno (repo nuovi, account, pubblicazioni) chiedi.
-- Ogni modifica visibile: controlla a 390 px e su desktop (o con l'anteprima dell'addon) e **manda lo screenshot**.
+- Ogni modifica visibile: controlla con l'anteprima dell'addon (le pagine di download e segnalazioni a 390 px e su desktop) e **manda lo screenshot**.
 - L'utente giudica l'addon **usandolo nel gioco**: dopo una versione nuova copiala nella cartella del gioco e aspetta il suo «funziona».
 - Mai file di Blizzard nello zip: le icone si usano per nome (`Interface\Icons\<nome>`).
 - Contesto basso:

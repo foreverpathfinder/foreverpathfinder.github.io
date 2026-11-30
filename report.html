@@ -58,7 +58,7 @@ button.btn{cursor:pointer;margin-top:16px;min-height:44px}button.btn:disabled{op
 </style></head><body>
 
 <header class="hero">
- <a class="back" href="./"><span data-l="it">‹ Guida</span><span data-l="en">‹ Guide</span><span data-l="es">‹ Guía</span><span data-l="fr">‹ Guide</span></a>
+ <a class="back" href="./"><span data-l="it">‹ Addon</span><span data-l="en">‹ Addon</span><span data-l="es">‹ Addon</span><span data-l="fr">‹ Addon</span></a>
  <details class="lang" id="lang"><summary aria-label="Lingua · Language · Idioma · Langue"></summary><div><a href="#" data-lang="it" lang="it"><svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><path fill="#009246" d="M0 0h20v30H0z"/><path fill="#fff" d="M20 0h20v30H20z"/><path fill="#CE2B37" d="M40 0h20v30H40z"/></svg>Italiano</a><a href="#" data-lang="en" lang="en"><svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path stroke="#C8102E" stroke-width="2" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg>English</a><a href="#" data-lang="es" lang="es"><svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><path fill="#AA151B" d="M0 0h60v30H0z"/><path fill="#F1BF00" d="M0 7.5h60v15H0z"/></svg>Español</a><a href="#" data-lang="fr" lang="fr"><svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><path fill="#002395" d="M0 0h20v30H0z"/><path fill="#fff" d="M20 0h20v30H20z"/><path fill="#ED2939" d="M40 0h20v30H40z"/></svg>Français</a></div></details>
  <small>Forever Pathfinder</small>
  <h1><span data-l="it">Segnala un errore</span><span data-l="en">Report an error</span><span data-l="es">Informar de un error</span><span data-l="fr">Signaler une erreur</span></h1>
@@ -72,7 +72,7 @@ button.btn{cursor:pointer;margin-top:16px;min-height:44px}button.btn:disabled{op
  <label for="msg"><span data-l="it">Cosa non va?</span><span data-l="en">What is wrong?</span><span data-l="es">¿Qué falla?</span><span data-l="fr">Qu’est-ce qui ne va pas ?</span></label>
  <textarea id="msg" required></textarea>
  <label for="where"><span data-l="it">Dove</span><span data-l="en">Where</span><span data-l="es">Dónde</span><span data-l="fr">Où</span></label>
- <select id="where"><option value="Sito">Sito · Website · Sitio · Site</option><option value="Addon">Addon</option><option value="Altro">Altro · Other · Otro · Autre</option></select>
+ <select id="where"><option value="Addon">Addon</option><option value="Altro">Altro · Other · Otro · Autre</option></select>
  <label for="ctx"><span data-l="it">Personaggio, livello, scheda</span><span data-l="en">Character, level, tab</span><span data-l="es">Personaje, nivel, pestaña</span><span data-l="fr">Personnage, niveau, onglet</span> <small><span data-l="it">(facoltativo)</span><span data-l="en">(optional)</span><span data-l="es">(opcional)</span><span data-l="fr">(facultatif)</span></small></label>
  <input type="text" id="ctx" maxlength="200">
  <label for="user"><span data-l="it">Il tuo nome</span><span data-l="en">Your name</span><span data-l="es">Tu nombre</span><span data-l="fr">Votre nom</span> <small><span data-l="it">(facoltativo: nome in gioco, Discord… se vuoi una risposta)</span><span data-l="en">(optional: in-game name, Discord… if you want a reply)</span><span data-l="es">(opcional: nombre en el juego, Discord… si quieres una respuesta)</span><span data-l="fr">(facultatif : nom en jeu, Discord… si vous voulez une réponse)</span></small></label>
@@ -81,7 +81,7 @@ button.btn{cursor:pointer;margin-top:16px;min-height:44px}button.btn:disabled{op
  <button class="btn" id="send" type="submit"><span data-l="it">Invia</span><span data-l="en">Send</span><span data-l="es">Enviar</span><span data-l="fr">Envoyer</span></button>
  <p class="note" id="need" style="display:none"><span data-l="it">Scrivi prima cosa non va.</span><span data-l="en">Write what is wrong first.</span><span data-l="es">Escribe primero qué falla.</span><span data-l="fr">Écrivez d’abord ce qui ne va pas.</span></p>
 </form>
-<div class="card" id="ok" role="status"><p data-l="it"><b>Grazie!</b> La segnalazione è arrivata. <a href="#" id="again">Segnalane un'altra</a> o <a href="./">torna alla guida</a>.</p><p data-l="en"><b>Thank you!</b> Your report has arrived. <a href="#" id="again2">Send another one</a> or <a href="./">go back to the guide</a>.</p><p data-l="es"><b>¡Gracias!</b> El aviso ha llegado. <a href="#" id="again3">Envía otro</a> o <a href="./">vuelve a la guía</a>.</p><p data-l="fr"><b>Merci !</b> Votre signalement est arrivé. <a href="#" id="again4">Envoyez-en un autre</a> ou <a href="./">retournez au guide</a>.</p></div>
+<div class="card" id="ok" role="status"><p data-l="it"><b>Grazie!</b> La segnalazione è arrivata. <a href="#" id="again">Segnalane un'altra</a> o <a href="./">torna alla pagina dell’addon</a>.</p><p data-l="en"><b>Thank you!</b> Your report has arrived. <a href="#" id="again2">Send another one</a> or <a href="./">go back to the addon page</a>.</p><p data-l="es"><b>¡Gracias!</b> El aviso ha llegado. <a href="#" id="again3">Envía otro</a> o <a href="./">vuelve a la página del addon</a>.</p><p data-l="fr"><b>Merci !</b> Votre signalement est arrivé. <a href="#" id="again4">Envoyez-en un autre</a> ou <a href="./">retournez à la page de l’addon</a>.</p></div>
 <div class="card" id="err" role="alert"><p data-l="it">Invio non riuscito: controlla la connessione e riprova.</p><p data-l="en">Sending failed: check your connection and try again.</p><p data-l="es">No se ha podido enviar: comprueba la conexión y vuelve a intentarlo.</p><p data-l="fr">L’envoi a échoué : vérifiez votre connexion et réessayez.</p></div>
 <p class="note" data-l="it">Hai un account GitHub? Puoi anche <a href="https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues" target="_blank" rel="noopener">aprire una issue</a>.</p>
 <p class="note" data-l="en">Do you have a GitHub account? You can also <a href="https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues" target="_blank" rel="noopener">open an issue</a>.</p>
@@ -98,7 +98,7 @@ function setLang(l){document.documentElement.lang=l;[].forEach.call(M.querySelec
 var lg='it';try{lg=localStorage.getItem('wfcLang');var lb=(navigator.language||'').slice(0,2).toLowerCase();if(LS.indexOf(lg)<0)lg=LS.indexOf(lb)>-1?lb:'en'}catch(e){}
 setLang(lg);
 [].forEach.call(M.querySelectorAll('a'),function(a){a.onclick=function(e){e.preventDefault();setLang(a.dataset.lang);M.open=false;try{localStorage.setItem('wfcLang',a.dataset.lang)}catch(x){}}});
-// dal sito e dall'addon arrivano ?c=contesto (personaggio, livello, versione) e ?d=Addon
+// dalla pagina dell'addon e dall'addon arrivano ?c=contesto (personaggio, livello, versione) e ?d=Addon
 // (?a=versione-guida è il link corto dell'addon)
 var q=new URLSearchParams(location.search),a=q.get('a');$('ctx').value=a?'Addon v'+a:q.get('c')||'';if(a||q.get('d'))$('where').value=a?'Addon':q.get('d');
 $('f').onsubmit=function(ev){ev.preventDefault();
