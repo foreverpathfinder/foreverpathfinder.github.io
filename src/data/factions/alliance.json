@@ -1750,6 +1750,34 @@
    "date": "dopo il 13 nov 2026",
    "signal": "sito già usato per il calcolatore e le profession",
    "used": "Come arrivare a Riverglades, livelli, Flight Path, Bloodmaster's Ring"
+  },
+  {
+   "name": "Azeroth Pilot Reloaded (rotte Forever)",
+   "url": "https://github.com/Azeroth-Pilot-Reloaded/azeroth-pilot-reloaded",
+   "date": "17 nov 2026",
+   "signal": "addon con 3,9 milioni di download su CurseForge",
+   "used": "Ordine delle zone e delle quest dal 33 al 60"
+  },
+  {
+   "name": "Polestar Guides",
+   "url": "https://polestar.guide/",
+   "date": "26–29 nov 2026",
+   "signal": "addon open source con 1 milione di download su CurseForge, rotte calcolate con una simulazione",
+   "used": "Seconda fonte per l’ordine delle zone e delle quest dal 31 al 60"
+  },
+  {
+   "name": "Mobalytics - Zone Map: Level Ranges",
+   "url": "https://mobalytics.gg/wow-forever/guides/zone-map-level-ranges",
+   "date": "23 nov 2026",
+   "signal": "guida Verified",
+   "used": "Zone dell’Alleanza per fascia di livello dal 30 al 60"
+  },
+  {
+   "name": "Icy Veins e Warcraft Tavern - zone per livello",
+   "url": "https://www.icy-veins.com/wow-forever/news/not-sure-where-to-level-in-wow-forever-heres-every-zone-from-1-to-60/",
+   "date": "16 nov 2026",
+   "signal": "stessi livelli delle zone di Mobalytics",
+   "used": "Conferma dei livelli delle zone"
   }
  ],
  "doubts": [
@@ -1880,73 +1908,171 @@
   "segments": [
    {
     "from": 33,
-    "to": 36,
+    "to": 34,
+    "zone": "Thousand Needles",
+    "hub": "The Shimmering Flats",
+    "note": "13 quest di APR e Polestar, liv. 30–37."
+   },
+   {
+    "from": 34,
+    "to": 35,
     "zone": "Stranglethorn Vale",
-    "hub": "Rebel Camp / Nesingwary's Expedition",
-    "note": "Nord della giungla: quest di livello 30–36 (Questie)."
+    "hub": "Nesingwary's Expedition",
+    "note": "21 quest di APR e Polestar, liv. 30–37."
+   },
+   {
+    "from": 35,
+    "to": 36,
+    "zone": "Desolace",
+    "hub": "Nijel's Point",
+    "note": "12 quest di APR e Polestar, liv. 31–39."
    },
    {
     "from": 36,
-    "to": 38,
+    "to": 37,
     "zone": "Stranglethorn Vale",
     "hub": "Booty Bay",
-    "note": "Booty Bay e Rebel Camp: quest di livello 36–38 (Questie)."
+    "note": "10 quest di APR e Polestar, liv. 35–40."
+   },
+   {
+    "from": 37,
+    "to": 38,
+    "zone": "Swamp of Sorrows",
+    "hub": "Swamp of Sorrows",
+    "note": "10 quest di APR e Polestar, liv. 34–40."
    },
    {
     "from": 38,
+    "to": 39,
+    "zone": "Alterac Mountains / Arathi Highlands",
+    "hub": "Refuge Pointe",
+    "note": "15 quest di APR e Polestar, liv. 35–40."
+   },
+   {
+    "from": 39,
+    "to": 40,
+    "zone": "Badlands",
+    "hub": "Badlands",
+    "note": "11 quest di APR e Polestar, liv. 35–43."
+   },
+   {
+    "from": 40,
     "to": 41,
-    "zone": "Riverglades ★",
-    "hub": "Farholde Keep",
-    "note": "Zona nuova di Forever (36–44, meglio dal 40 secondo wowforever.be): quest di Farholde Keep di livello 37–40."
+    "zone": "Dustwallow Marsh / Desolace",
+    "hub": "Theramore Isle",
+    "note": "10 quest di APR e Polestar, liv. 35–42."
    },
    {
     "from": 41,
-    "to": 44,
-    "zone": "Riverglades ★",
-    "hub": "Sunnyglade / Powderfuse Port",
-    "note": "Sunnyglade, Powderfuse Port e Twilight's Shroud (quest 40–46); Krol'dok Stronghold 40–45."
+    "to": 42,
+    "zone": "Stranglethorn Vale / Swamp of Sorrows",
+    "hub": "Booty Bay",
+    "note": "15 quest di APR e Polestar, liv. 39–45."
    },
    {
-    "from": 44,
-    "to": 47,
+    "from": 42,
+    "to": 45,
+    "zone": "Riverglades ★",
+    "hub": "Farholde Keep",
+    "note": "71 quest di APR e Polestar, liv. 36–47."
+   },
+   {
+    "from": 45,
+    "to": 46,
     "zone": "Tanaris",
     "hub": "Gadgetzan",
-    "note": "Quest di Gadgetzan e Steamwheedle Port di livello 43–47 (Questie); Zul'Farrak 44–54."
+    "note": "9 quest di APR e Polestar, liv. 41–48."
    },
    {
-    "from": 47,
-    "to": 50,
+    "from": 46,
+    "to": 48,
     "zone": "Feralas",
     "hub": "Feathermoon Stronghold",
-    "note": "Quest di Feathermoon Stronghold di livello 43–50 (Questie). Alternativa: The Hinterlands da Aerie Peak (41–49)."
+    "note": "23 quest di APR e Polestar, liv. 43–51."
+   },
+   {
+    "from": 48,
+    "to": 49,
+    "zone": "The Hinterlands",
+    "hub": "Aerie Peak",
+    "note": "11 quest di APR e Polestar, liv. 45–50."
+   },
+   {
+    "from": 49,
+    "to": 50,
+    "zone": "Tanaris",
+    "hub": "Gadgetzan",
+    "note": "13 quest di APR e Polestar, liv. 48–53."
    },
    {
     "from": 50,
+    "to": 51,
+    "zone": "Searing Gorge",
+    "hub": "Thorium Point",
+    "note": "19 quest di APR e Polestar, liv. 45–52."
+   },
+   {
+    "from": 51,
+    "to": 51,
+    "zone": "Blasted Lands",
+    "hub": "Nethergarde Keep",
+    "note": "6 quest di APR e Polestar, liv. 50–52."
+   },
+   {
+    "from": 51,
+    "to": 52,
+    "zone": "Western Plaguelands",
+    "hub": "Chillwind Camp",
+    "note": "6 quest di APR e Polestar, liv. 50–53."
+   },
+   {
+    "from": 52,
     "to": 53,
-    "zone": "Un'Goro Crater",
-    "hub": "Marshal's Refuge",
-    "note": "Quest di Marshal's Refuge di livello 50–56 (Questie); The Shaper's Terrace usa i cristalli di Un'Goro."
+    "zone": "Felwood / Feralas",
+    "hub": "Talonbranch Glade",
+    "note": "19 quest di APR e Polestar, liv. 48–55."
    },
    {
     "from": 53,
-    "to": 55,
-    "zone": "Felwood",
-    "hub": "Emerald Sanctuary",
-    "note": "Quest di Emerald Sanctuary di livello 51–58 (Questie)."
+    "to": 53,
+    "zone": "Azshara",
+    "hub": "Talrendis Point",
+    "note": "3 quest di APR e Polestar, liv. 52–53."
    },
    {
-    "from": 55,
-    "to": 57,
-    "zone": "Winterspring",
+    "from": 53,
+    "to": 54,
+    "zone": "Un'Goro Crater",
+    "hub": "Marshal's Refuge",
+    "note": "16 quest di APR e Polestar, liv. 51–55."
+   },
+   {
+    "from": 54,
+    "to": 56,
+    "zone": "Winterspring / Felwood",
     "hub": "Everlook",
-    "note": "Quest di Everlook, Frostfire Hot Springs e Starfall Village di livello 52–60 (Questie)."
+    "note": "24 quest di APR e Polestar, liv. 52–59."
+   },
+   {
+    "from": 56,
+    "to": 57,
+    "zone": "Burning Steppes",
+    "hub": "Morgan's Vigil",
+    "note": "4 quest di APR e Polestar, liv. 52–54."
    },
    {
     "from": 57,
-    "to": 60,
+    "to": 59,
     "zone": "Western / Eastern Plaguelands",
-    "hub": "Chillwind Camp / Light's Hope Chapel",
-    "note": "Quest di Chillwind Camp e Light's Hope Chapel di livello 52–58 (Questie). Alternativa: Burning Steppes da Morgan's Vigil (50–59)."
+    "hub": "Light's Hope Chapel",
+    "note": "31 quest di APR e Polestar, liv. 54–60."
+   },
+   {
+    "from": 59,
+    "to": 60,
+    "zone": "Silithus / Winterspring",
+    "hub": "Cenarion Hold",
+    "note": "15 quest di APR e Polestar, liv. 55–60."
    },
    {
     "from": 60,
@@ -1958,81 +2084,196 @@
   ],
   "steps": [
    {
-    "title": "Stranglethorn Vale",
-    "levels": "33–36",
-    "town": "Rebel Camp",
-    "zoneIcon": "achievement_zone_stranglethorn_01",
-    "text": "Da Duskwood scendi a sud nella giungla. A Rebel Camp: The Second Rebellion e Bad Medicine da Sergeant Yohwa, Jungle Secrets da Private Thorsen e poi Bookie Herod da Lieutenant Doren. Più a sud, a Nesingwary's Expedition, Welcome to the Jungle da Barnil Stonepot apre Tiger Mastery (Ajeck Rouack), Panther Mastery (Sir S. J. Erlgadin) e Raptor Mastery (Hemet Nesingwary). Da Kalimdor: boat Ratchet → Booty Bay. 🟡"
+    "title": "Thousand Needles",
+    "levels": "33–34",
+    "town": "The Shimmering Flats",
+    "zoneIcon": "achievement_zone_thousandneedles_01",
+    "text": "Da Southshore torna a Menethil Harbor e prendi la nave per Theramore Isle; da lì scendi per Thousand Needles fino a Mirage Raceway (The Shimmering Flats). Quest in ordine (APR e Polestar): <b>The Missing Diplomat</b>, <b>Highperch Venom</b>, <b>Suspicious Hoofprints</b>, <b>The Black Shield</b>, <b>Lonebrow's Journal</b>, <b>Rocket Car Parts</b>, <b>Salt Flat Venom</b>, <b>Hardened Shells</b>, <b>Load Lightening</b>, <b>Goblin Sponsorship</b>, <b>Wharfmaster Dizzywig</b>, <b>Hemet Nesingwary</b>, <b>Passage to Booty Bay</b>. ✔",
+    "fp": ""
    },
    {
-    "title": "Booty Bay",
-    "levels": "36–38",
+    "title": "Stranglethorn Vale",
+    "levels": "34–35",
+    "town": "Nesingwary's Expedition",
+    "zoneIcon": "achievement_zone_stranglethorn_01",
+    "text": "Da Ratchet la nave porta a Booty Bay; sali a nord fino a Nesingwary's Expedition e al Rebel Camp. Quest in ordine (APR e Polestar): <b>Goblin Sponsorship</b>, <b>The Caravan Road</b>, <b>Singing Blue Shards</b>, <b>Supplies to Private Thorsen</b>, <b>Investigate the Camp</b>, <b>The Haunted Isle</b>, <b>The Stone of the Tides</b>, <b>Supply and Demand</b>, <b>Jungle Secrets</b>, <b>The Second Rebellion</b>, <b>Bad Medicine</b>, <b>Bookie Herod</b> e altre 9. ✔",
+    "fp": ""
+   },
+   {
+    "title": "Desolace",
+    "levels": "35–36",
+    "town": "Nijel's Point",
+    "zoneIcon": "achievement_zone_desolace",
+    "text": "Torna a Ratchet con la nave e raggiungi Nijel's Point: è l'hub dell'Alleanza a Desolace. Quest in ordine (APR e Polestar): <b>Reagents for Reclaimers Inc.</b>, <b>The Karnitol Shipwreck</b>, <b>Centaur Bounty</b>, <b>Vahlarriel's Search</b>, <b>Sceptre of Light</b>, <b>Claim Rackmore's Treasure!</b>, <b>Kodo Roundup</b>, <b>Vahlarriel's Vengeance</b>, <b>Bone Collector</b>, <b>Search for Tyranis</b>, <b>Return to Vahlarriel</b>, <b>Book of the Ancients</b>. ✔",
+    "fp": "Nijel's Point"
+   },
+   {
+    "title": "Stranglethorn Vale",
+    "levels": "36–37",
     "town": "Booty Bay",
     "zoneIcon": "achievement_zone_stranglethorn_01",
-    "text": "Flight Path a Booty Bay (Gyll) e Hearthstone da Innkeeper Skindle. Supply and Demand e Some Assembly Required da Drizzlik, Bloodscalp Ears e Hostile Takeover da Kebok, Singing Blue Shards da Crank Fizzlebub; The Haunted Isle da Krazek, poi The Stone of the Tides e Water Elementals da Baron Revilgaz. Torna a Rebel Camp per Krazek's Cookery (Corporal Kaleb), Kurzen's Mystery (Brother Nimetz) e Special Forces (Sergeant Yohwa). 🟡",
+    "text": "Di nuovo a Booty Bay: le quest del porto e del Rebel Camp sono ora del tuo livello. Quest in ordine (APR e Polestar): <b>Special Forces</b>, <b>Kurzen's Mystery</b>, <b>The Cook in the Cage</b>, <b>The Spy Revealed!</b>, <b>Where's the Key?</b>, <b>Zimmix's Great Escape</b>, <b>Troll Witchery</b>, <b>Patrol Schedules</b>, <b>Report to Doren</b>, <b>Magical Analysis</b>. ✔",
+    "fp": "Booty Bay"
+   },
+   {
+    "title": "Swamp of Sorrows",
+    "levels": "37–38",
+    "town": "Swamp of Sorrows",
+    "zoneIcon": "achievement_zone_swampsorrows_01",
+    "text": "Da Duskwood prendi la strada a est per Deadwind Pass ed entra in Swamp of Sorrows: l'Alleanza non ha un campo, le quest partono da Stormwind City e da chi incontri nella palude. Quest in ordine (APR e Polestar): <b>Morgan Stern</b>, <b>Encroaching Wildlife</b>, <b>Noboru the Cudgel</b>, <b>This Light of Mine</b>, <b>Draenethyst Crystals</b>, <b>Blood of My Blood</b>, <b>Taking the Bait Back</b>, <b>The Lost Caravan</b>, <b>Galen's Escape</b>, <b>The Perenolde Tiara</b>. ✔",
+    "fp": ""
+   },
+   {
+    "title": "Alterac Mountains / Arathi Highlands",
+    "levels": "38–39",
+    "town": "Refuge Pointe",
+    "zoneIcon": "achievement_zone_alteracmountains_01",
+    "text": "Vola a Southshore per Alterac Mountains, poi passa a Refuge Pointe per Arathi Highlands e Faldir's Cove. Quest in ordine (APR e Polestar): <b>Assassin's Contract</b>, <b>Worth Its Weight in Gold</b>, <b>The Princess Trapped</b>, <b>Stones of Binding</b>, <b>Hints of a New Plague?</b>, <b>Crushridge Bounty</b>, <b>Noble Deaths</b>, <b>Preserving Knowledge</b>, <b>Ansirem's Key</b>, <b>Wand over Fist</b>, <b>Land Ho!</b>, <b>Deep Sea Salvage</b> e altre 3. ✔",
+    "fp": "Refuge Pointe"
+   },
+   {
+    "title": "Badlands",
+    "levels": "39–40",
+    "town": "Badlands",
+    "zoneIcon": "achievement_zone_badlands_01",
+    "text": "Da Ironforge attraversa Loch Modan ed entra in Badlands dal passo a sud di Thelsamar; le quest sono a Hammertoe's Digsite e alla The Dustbowl. Quest in ordine (APR e Polestar): <b>A Dwarf and His Tools</b>, <b>Mirages</b>, <b>A Sign of Hope</b>, <b>Scrounging</b>, <b>Indurium</b>, <b>Pearl Diving</b>, <b>Barbecued Buzzard Wings</b>, <b>Tremors of the Earth</b>, <b>Murdaloc</b>, <b>News for Fizzle</b>, <b>Study of the Elements: Rock</b>. ✔",
+    "fp": ""
+   },
+   {
+    "title": "Dustwallow Marsh / Desolace",
+    "levels": "40–41",
+    "town": "Theramore Isle",
+    "zoneIcon": "achievement_zone_dustwallowmarsh",
+    "text": "Nave da Menethil Harbor a Theramore Isle per Dustwallow Marsh, poi torna a Nijel's Point per le ultime quest di Desolace. Quest in ordine (APR e Polestar): <b>The Deserters</b>, <b>Mudrock Soup and Bugs</b>, <b>Sword in the Slime</b>, <b>Jarl Needs Eyes</b>, <b>Jarl Needs a Blade</b>, <b>Stinky's Escape</b>, <b>... and Bugs</b>, <b>Down the Scarlet Path</b>, <b>Reagents for Reclaimers Inc.</b>, <b>Ghost-o-plasm Round Up</b>. ✔",
+    "fp": "Theramore Isle"
+   },
+   {
+    "title": "Stranglethorn Vale / Swamp of Sorrows",
+    "levels": "41–42",
+    "town": "Booty Bay",
+    "zoneIcon": "achievement_zone_stranglethorn_01",
+    "text": "Terzo giro a Booty Bay e Nesingwary's Expedition, poi le quest rimaste in Swamp of Sorrows. Quest in ordine (APR e Polestar): <b>Vital Supplies</b>, <b>Skullsplitter Tusks</b>, <b>\"Pretty Boy\" Duncan</b>, <b>Scaring Shaky</b>, <b>The Bloodsail Buccaneers</b>, <b>The Curse of the Tides</b>, <b>Up to Snuff</b>, <b>Keep An Eye Out</b>, <b>Raptor Mastery</b>, <b>Return to MacKinley</b>, <b>Big Game Hunter</b>, <b>Driftwood</b> e altre 3. ✔",
     "fp": "Booty Bay"
    },
    {
     "title": "Riverglades ★",
-    "levels": "38–41",
+    "levels": "42–45",
     "town": "Farholde Keep",
     "zoneIcon": "inv_misc_map_01",
-    "text": "★ Da Lakeshire (Redridge Mountains) prendi la strada a nord verso Burning Steppes e, all’incrocio, il sentiero a destra per le Bristle Hills; segui la strada a sud fino a Farholde Keep (Brotherhood of the Horse). Se passi da Refuge Pointe, The Riverglades Report di Captain Nials ti manda qui. Flight Path da Gretchen Mayberry. A Farholde: Stuff 'Em and Stick 'Em e The Sharpest of Blades (Ember Bladewhisper), Love Thy Neighbor (Cassandra Wheeler), My Kingdom for a Horse e Out in the Field (Demar Brant), Curious Trinkets (Ashe Amberhall), Bats in the Belfry, Keeping the Light On e In Memoriam (Sister Rowland), Apple of My Eye e Fit for a Princess (Tessa Dawnbright), Foreman's Plight e High Stakes (Bertrand Ironbrow). Intorno: Wheeler's Grange (Benjy Wheeler), Turner's Logging Camp (Halligan Turner), Terral's Watch (Watcher Cornelius) e Southern Watch (Cedric Dalton). 🟡",
+    "text": "★ Da Lakeshire prendi la strada a nord verso Burning Steppes e il sentiero a destra per le colline: segui la strada a sud fino a Farholde Keep. Le due rotte la fanno in due passaggi (APR al 39 e al 44, Polestar dal 41 al 45). Quest in ordine (APR e Polestar): <b>Bats in the Belfry</b>, <b>Keeping the Light On</b>, <b>In Memoriam</b>, <b>Love Thy Neighbor</b>, <b>Curious Trinkets</b>, <b>Scraps of Knowledge</b>, <b>My Kingdom for a Horse</b>, <b>Saving Sunnyglade</b>, <b>Stuff 'Em and Stick 'Em</b>, <b>WANTED: Ghostmaw</b>, <b>WANTED: Blademaster Kaijo</b>, <b>Foreman's Plight</b> e altre 59. ✔",
     "fp": "Farholde Keep"
    },
    {
-    "title": "Riverglades ★",
-    "levels": "41–44",
-    "town": "Sunnyglade",
-    "zoneIcon": "inv_misc_map_01",
-    "text": "★ Saving Sunnyglade di Demar Brant ti porta a Sunnyglade: Abominable Magics, Indiscriminate Purge e Cut Off the Heads (Apprentice Claire). A Farholde poi Wound Dressings e Doctor's Orderly (Brother Lowley), Something's in the Water e Upstream Contamination (Sister Rowland) e What We Lost (Farmer Elbrim). A est Powderfuse Port, porto goblin neutrale con la nave per Tanaris: Saltwater Savages e Unfriendly Competition (Wharfmaster Whizzbuzz), It Takes Guts (Argo Brinewhistle), Smuggler's Special (Friz Frazzlespark). A ovest Twilight's Shroud: A Miner Problem e No Soldier Left Behind (Sergeant Riftan). Krol'dok Stronghold (40–45) chiude la storia della zona. 🟡"
-   },
-   {
     "title": "Tanaris",
-    "levels": "44–47",
+    "levels": "45–46",
     "town": "Gadgetzan",
     "zoneIcon": "achievement_zone_tanaris_01",
-    "text": "Nave da Riverglades a Steamwheedle Port, oppure nave Menethil Harbor → Theramore e volo per Gadgetzan. A Gadgetzan Hearthstone e Flight Path. In città: Wastewander Justice e poi More Wastewander Justice da Chief Engineer Bilgewhizzle, Water Pouch Bounty da Spigot Operator Luglunket, Gadgetzan Water Survey da Senior Surveyor Fizzledowser (poi Noxious Lair Investigation), The Dunemaul Compound da Andi Lynn, Handle With Care da Curgle Cranklehop. A Steamwheedle Port, a nord-est: Screecher Spirits da Yeh'kinya, Southsea Shakedown da Security Chief Bilgewhizzle, Pirate Hats Ahoy! dalla Haughty Modiste e Stoley's Shipment da Stoley. Nel deserto Find OOX-17/TN! e il WANTED: Caliph Scorpidsting. Zul'Farrak (44–54) è a nord-ovest. 🟡",
+    "text": "Vola a Gadgetzan: primo giro di Tanaris con le quest della città e di Steamwheedle Port. Quest in ordine (APR e Polestar): <b>Wastewander Justice</b>, <b>Water Pouch Bounty</b>, <b>Handle With Care</b>, <b>Keeping Pace</b>, <b>Rizzle's Schematics</b>, <b>Pirate Hats Ahoy!</b>, <b>Southsea Shakedown</b>, <b>Stoley's Shipment</b>, <b>Gahz'ridian</b>. ✔",
     "fp": "Gadgetzan"
    },
    {
     "title": "Feralas",
-    "levels": "47–50",
+    "levels": "46–48",
     "town": "Feathermoon Stronghold",
     "zoneIcon": "achievement_zone_feralas",
-    "text": "Volo per Thalanaar e barca per Feathermoon Stronghold, sull'isola: Hearthstone e Flight Path. In ordine: The Ruins of Solarsal da Shandris Feathermoon, poi Against the Hatecrest, Against Lord Shalzaru e Delivering the Relic da Latronicus Moonspear; The Missing Courier da Latronicus, poi Boat Wreckage, The Knife Revealed (Ginro Hearthkindle), Psychometric Reading (Quintis Jonespyre), The Woodpaw Gnolls, The Writhing Deep, Freed from the Hive e A Hero's Welcome, che apre Rise of the Silithid. Sull'isola anche In Search of Knowledge (Troyas Moonbreeze), The Mark of Quality (Pratt McGrubben) e The High Wilderness (Angelas Moonbreeze). Sulla terraferma: Freedom for All Creatures da Kindal Moonweaver (Grimtotem Compound), The Giant Guardian da Rockbiter (The Twin Colossals), Zapped Giants e Fuel for the Zapping da Zorbin Fandazzle sulla costa e Find OOX-22/FE!. 🟡",
-    "fp": "Feathermoon"
+    "text": "Vola a Feathermoon Stronghold, sull'isola al largo di Feralas: la nave per la costa parte dal molo. Quest in ordine (APR e Polestar): <b>The Mark of Quality</b>, <b>The Missing Courier</b>, <b>The Ruins of Solarsal</b>, <b>In Search of Knowledge</b>, <b>The High Wilderness</b>, <b>Return to Feathermoon Stronghold</b>, <b>Against the Hatecrest</b>, <b>Against Lord Shalzaru</b>, <b>Boat Wreckage</b>, <b>The Knife Revealed</b>, <b>Psychometric Reading</b>, <b>The Woodpaw Gnolls</b> e altre 11. ✔",
+    "fp": "Feathermoon Stronghold"
+   },
+   {
+    "title": "The Hinterlands",
+    "levels": "48–49",
+    "town": "Aerie Peak",
+    "zoneIcon": "achievement_zone_hinterlands_01",
+    "text": "Vola ad Aerie Peak, la roccaforte dei Wildhammer in The Hinterlands. Quest in ordine (APR e Polestar): <b>Find OOX-09/HL!</b>, <b>Rescue OOX-09/HL!</b>, <b>Thadius Grimshade</b>, <b>Stranglethorn Fever</b>, <b>The Bloodsail Buccaneers</b>, <b>The Monogrammed Sash</b>, <b>The Captain's Cutlass</b>, <b>Facing Negolash</b>, <b>Fiery Blaze Enchantments</b>, <b>Witherbark Cages</b>, <b>Troll Necklace Bounty</b>. ✔",
+    "fp": "Aerie Peak"
+   },
+   {
+    "title": "Tanaris",
+    "levels": "49–50",
+    "town": "Gadgetzan",
+    "zoneIcon": "achievement_zone_tanaris_01",
+    "text": "Di nuovo a Gadgetzan per le quest più alte di Tanaris; alcune portano a Un'Goro Crater. Quest in ordine (APR e Polestar): <b>The Thirsty Goblin</b>, <b>The Super Snapper FX</b>, <b>In Good Taste</b>, <b>The Scrimshank Redemption</b>, <b>Insect Part Analysis</b>, <b>The Fare of Lar'korwi</b>, <b>It's a Secret to Everybody</b>, <b>Muigin and Larion</b>, <b>Williden's Journal</b>, <b>Crystals of Power</b>, <b>The Scent of Lar'korwi</b>, <b>Rise of the Silithid</b>, <b>A Visit to Gregan</b>. ✔",
+    "fp": "Gadgetzan"
+   },
+   {
+    "title": "Searing Gorge",
+    "levels": "50–51",
+    "town": "Thorium Point",
+    "zoneIcon": "achievement_zone_searinggorge_01",
+    "text": "Vola a Thorium Point, l'avamposto della Thorium Brotherhood in Searing Gorge. Quest in ordine (APR e Polestar): <b>What the Flux?</b>, <b>Curse These Fat Fingers</b>, <b>Fiery Menace!</b>, <b>Incendosaurs? Whateverosaur is More Like It</b>, <b>STOLEN: Smithing Tuyere and Lookout's Spyglass</b>, <b>JOB OPPORTUNITY: Culling the Competition</b>, <b>WANTED: Overseer Maltorius</b>, <b>Divine Retribution</b>, <b>The Flawless Flame</b>, <b>Forging the Shaft</b>, <b>The Key to Freedom</b>, <b>The Flame's Casing</b> e altre 7. ✔",
+    "fp": "Thorium Point"
+   },
+   {
+    "title": "Blasted Lands",
+    "levels": "51",
+    "town": "Nethergarde Keep",
+    "zoneIcon": "achievement_zone_blastedlands_01",
+    "text": "Vola a Nethergarde Keep, la fortezza dell'Alleanza in Blasted Lands. Quest in ordine (APR e Polestar): <b>The Decisive Striker</b>, <b>Snickerfang Jowls</b>, <b>The Basilisk's Bite</b>, <b>Vulture's Vigor</b>, <b>A Boar's Vitality</b>, <b>Extinguish the Firegut</b>. ✔",
+    "fp": "Nethergarde Keep"
+   },
+   {
+    "title": "Western Plaguelands",
+    "levels": "51–52",
+    "town": "Chillwind Camp",
+    "zoneIcon": "achievement_zone_westernplaguelands_01",
+    "text": "Vola a Chillwind Camp, il campo dell'Alleanza in Western Plaguelands. Quest in ordine (APR e Polestar): <b>A Call to Arms: The Plaguelands!</b>, <b>Clear the Way</b>, <b>The Scourge Cauldrons</b>, <b>Target: Felstone Field</b>, <b>Return to Chillwind Camp</b>, <b>Better Late Than Never</b>. ✔",
+    "fp": "Chillwind Camp"
+   },
+   {
+    "title": "Felwood / Feralas",
+    "levels": "52–53",
+    "town": "Talonbranch Glade",
+    "zoneIcon": "achievement_zone_felwood",
+    "text": "In Felwood le quest partono da Talonbranch Glade e dall'Emerald Sanctuary; poi torna a Feathermoon Stronghold per le ultime di Feralas. Quest in ordine (APR e Polestar): <b>Moontouched Wildkin</b>, <b>Return to Troyas</b>, <b>March of the Silithid</b>, <b>Cleansing Felwood</b>, <b>Timbermaw Ally</b>, <b>Speak to Nafien</b>, <b>Forces of Jaedenar</b>, <b>Verifying the Corruption</b>, <b>The Corruption of the Jadefire</b>, <b>Collection of the Corrupt Water</b>, <b>Further Corruption</b>, <b>Flute of Xavaric</b> e altre 7. ✔",
+    "fp": "Talonbranch Glade"
+   },
+   {
+    "title": "Azshara",
+    "levels": "53",
+    "town": "Talrendis Point",
+    "zoneIcon": "achievement_zone_azshara_01",
+    "text": "Vola a Talrendis Point, il campo dell'Alleanza in Azshara. Quest in ordine (APR e Polestar): <b>Kim'jael Indeed!</b>, <b>Kim'jael's \"Missing\" Equipment</b>, <b>Return to Tymor</b>. ✔",
+    "fp": "Talrendis Point"
    },
    {
     "title": "Un'Goro Crater",
-    "levels": "50–53",
+    "levels": "53–54",
     "town": "Marshal's Refuge",
     "zoneIcon": "achievement_zone_ungorocrater_01",
-    "text": "Si scende dalla rampa a ovest di Tanaris. Passando da Gadgetzan consegna The Scrimshank Redemption e prendi Insect Part Analysis e Rise of the Silithid (Senior Surveyor Fizzledowser e Alchemist Pestlezugg) e The Thirsty Goblin (Marin Noggenfogger). A Marshal's Refuge, Flight Path: Expedition Salvation da Williden Marshal, Crystals of Power da J.D. Collie (poi The Northern, Eastern e Western Pylon e Making Sense of It), Alien Ecology da Hol'anyee Marshal, Roll the Bones da Spark Nilminer, Shizzle's Flyer da Shizzle, Chasing A-Me 01 da Karna Remtravel, Lost! da Spraggle Frock e Muigin and Larion da Muigin. A est The Fare of Lar'korwi e The Apes of Un'Goro da Torwa Pathfinder; Finding the Source da Krakle (Golakka Hot Springs). I Power Crystal servono anche per The Shaper's Terrace (58–60). 🟡",
+    "text": "Da Gadgetzan sali a nord-ovest fino a Un'Goro Crater: l'hub è Marshal's Refuge, sul lato nord del cratere. Quest in ordine (APR e Polestar): <b>Bungle in the Jungle</b>, <b>Expedition Salvation</b>, <b>Alien Ecology</b>, <b>The Northern Pylon</b>, <b>The Eastern Pylon</b>, <b>The Western Pylon</b>, <b>Roll the Bones</b>, <b>Beware of Pterrordax</b>, <b>Lost!</b>, <b>Shizzle's Flyer</b>, <b>The Mighty U'cha</b>, <b>Finding the Source</b> e altre 4. ✔",
     "fp": "Marshal's Refuge"
    },
    {
-    "title": "Felwood",
-    "levels": "53–55",
-    "town": "Emerald Sanctuary",
-    "zoneIcon": "achievement_zone_felwood",
-    "text": "Volo per Talonbranch Glade (Flight Path, nord di Felwood) oppure a piedi da Ashenvale. Il centro delle quest è Emerald Sanctuary, a sud: Forces of Jaedenar da Greta Mosshoof (poi Collection of the Corrupt Water e Seeking Spiritual Aid), The Corruption of the Jadefire da Eridan Bluewind (poi Further Corruption) e, dal Flute of Xavaric, Felbound Ancients e Purified!; Verifying the Corruption da Taronn Redfeather e Cleansing Felwood da Arathandris Silversky. A Strange Red Key, da un mostro di Jaedenar, apre Rescue From Jaedenar e Retribution of the Light (Jessir Moonbow). Timbermaw Ally da Grazle avvia la reputazione Timbermaw: poi Speak to Nafien a Timbermaw Hold, la strada per Winterspring (To Winterspring! da Ivy Leafrunner). 🟡"
-   },
-   {
-    "title": "Winterspring",
-    "levels": "55–57",
+    "title": "Winterspring / Felwood",
+    "levels": "54–56",
     "town": "Everlook",
     "zoneIcon": "achievement_zone_winterspring",
-    "text": "La prima volta passa dal tunnel di Timbermaw Hold, a nord-est di Felwood; a Everlook Hearthstone e Flight Path. In città: The Everlook Report e Duke Nicholas Zverenhoff da Gregor Greystone, Are We There, Yeti? da Umi Rumplesnicker, Chillwind Horns da Felnok Steelspring, Trouble in Winterspring! da Meggi Peppinrocker, Luck Be With You da Witch Doctor Mau'ari, Enraged Wildkin da Harlo Wigglesworth. A ovest, a Frostfire Hot Springs, Donova Snowden: Threat of the Winterfall, poi Winterfall Firewater, Falling to Corruption, Mystery Goo, Toxic Horrors e Winterfall Runners fino a High Chief Winterfall. A Starfall Village, a sud: The Ruins of Kel'Theril da Wynd Nightchaser e Troubled Spirits of Kel'Theril da Jaron Stoneshaper. 🟡",
+    "text": "Da Talonbranch Glade attraversa il tunnel di Timbermaw Hold fino a Everlook in Winterspring; alterna con le quest rimaste in Felwood. Quest in ordine (APR e Polestar): <b>Dousing the Flames of Protection</b>, <b>Purified!</b>, <b>A Strange Red Key</b>, <b>Rescue From Jaedenar</b>, <b>Runecloth</b>, <b>Meet at the Grave</b>, <b>Threat of the Winterfall</b>, <b>Winterfall Firewater</b>, <b>Falling to Corruption</b>, <b>Mystery Goo</b>, <b>Toxic Horrors</b>, <b>A Grave Situation</b> e altre 12. ✔",
     "fp": "Everlook"
    },
    {
+    "title": "Burning Steppes",
+    "levels": "56–57",
+    "town": "Morgan's Vigil",
+    "zoneIcon": "achievement_zone_burningsteppes_01",
+    "text": "Da Lakeshire sali a nord fino a Morgan's Vigil, il campo dell'Alleanza in Burning Steppes. Quest in ordine (APR e Polestar): <b>The Smoldering Ruins of Thaurissan</b>, <b>Broodling Essence</b>, <b>A Taste of Flame</b>, <b>Felnok Steelspring</b>. ✔",
+    "fp": "Morgan's Vigil"
+   },
+   {
     "title": "Western / Eastern Plaguelands",
-    "levels": "57–60",
-    "town": "Chillwind Camp",
-    "zoneIcon": "achievement_zone_westernplaguelands_01",
-    "text": "Volo per Chillwind Camp (Western Plaguelands, a nord di Alterac Mountains). Da Commander Ashlam Valorfist: Clear the Way, poi The Scourge Cauldrons e All Along the Watchtowers; da High Priestess MacDonnell le torri Target: Felstone Field, Dalson's Tears, Writhing Haunt e Gahrron's Withering (ogni volta Return to Chillwind Camp); A Plague Upon Thee da Nathaniel Dumah; Skeletal Fragments e Mold Rhymes With... da Alchemist Arbington dopo Scholomance. Nella zona: Better Late Than Never da Janice Felstone (Felstone Field), The Wildlife Suffers Too da Mulgris Deepriver (The Writhing Haunt), A Matter of Time da Chromie (Andorhal), Unfinished Business da Kirsta Deepshadow. Poi Eastern Plaguelands: Flight Path a Light's Hope Chapel, Tirion Fordring nella capanna sul Thondroril River (Demon Dogs, Blood Tinged Skies e Carrion Grubbage, poi Redemption) e la storia di Darrowshire (Marlene, Pamela e Carlin Redpath). 🟡",
-    "fp": "Chillwind Camp"
+    "levels": "57–59",
+    "town": "Light's Hope Chapel",
+    "zoneIcon": "inv_misc_map_01",
+    "text": "Da Chillwind Camp finisci Western Plaguelands e passa a Light's Hope Chapel in Eastern Plaguelands. Quest in ordine (APR e Polestar): <b>All Along the Watchtowers</b>, <b>Target: Dalson's Tears</b>, <b>A Plague Upon Thee</b>, <b>The Eastern Plagues</b>, <b>Little Pamela</b>, <b>The Wildlife Suffers Too</b>, <b>Return to Chillwind Camp</b>, <b>Scholomance</b>, <b>Target: Writhing Haunt</b>, <b>Demon Dogs</b>, <b>Blood Tinged Skies</b>, <b>Carrion Grubbage</b> e altre 19. ✔",
+    "fp": "Light's Hope Chapel"
+   },
+   {
+    "title": "Silithus / Winterspring",
+    "levels": "59–60",
+    "town": "Cenarion Hold",
+    "zoneIcon": "achievement_zone_silithus_01",
+    "text": "Vola a Cenarion Hold in Silithus; poi le ultime quest di Winterspring a Everlook. Quest in ordine (APR e Polestar): <b>The Spirits of Southwind</b>, <b>Deadly Desert Venom</b>, <b>Securing the Supply Lines</b>, <b>The Twilight Mystery</b>, <b>Secret Communication</b>, <b>Hive in the Tower</b>, <b>The Deserter</b>, <b>Dearest Natalia</b>, <b>Stepping Up Security</b>, <b>Noggle's Last Hope</b>, <b>Brann Bronzebeard's Lost Letter</b>, <b>The Twilight Lexicon</b> e altre 3. ✔",
+    "fp": "Cenarion Hold"
    },
    {
     "title": "Mount Hyjal ★",
@@ -2045,194 +2286,210 @@
   "milestones": [
    {
     "l": 33,
-    "t": "<b>Tiger Mastery</b> e <b>Panther Mastery</b> a Nesingwary's Expedition (Ajeck Rouack, Sir S. J. Erlgadin); <b>The Second Rebellion</b> da Sergeant Yohwa (Rebel Camp).",
+    "t": "The Shimmering Flats: <b>The Missing Diplomat</b> (Commander Samaul), <b>Highperch Venom</b> (Fiora Longears).",
     "npc": [
-     "Ajeck Rouack",
-     "Sir S. J. Erlgadin",
-     "Sergeant Yohwa"
+     "Commander Samaul",
+     "Fiora Longears"
     ]
    },
    {
     "l": 34,
-    "t": "<b>Bad Medicine</b> da Sergeant Yohwa (Rebel Camp) e <b>Raptor Mastery</b> da Hemet Nesingwary.",
+    "t": "Nesingwary's Expedition: <b>Goblin Sponsorship</b> (Wharfmaster Lozgil), <b>The Caravan Road</b> (Caravaneer Ruzzgot).",
     "npc": [
-     "Sergeant Yohwa",
-     "Hemet Nesingwary"
+     "Wharfmaster Lozgil",
+     "Caravaneer Ruzzgot"
     ]
    },
    {
     "l": 35,
-    "t": "<b>Bloodscalp Ears</b> da Kebok e <b>Singing Blue Shards</b> da Crank Fizzlebub (Booty Bay).",
+    "t": "Nijel's Point: <b>Reagents for Reclaimers Inc.</b>, <b>The Karnitol Shipwreck</b> (Kreldig Ungor).",
     "npc": [
-     "Kebok",
-     "Crank Fizzlebub"
+     "Kreldig Ungor"
     ]
    },
    {
     "l": 36,
-    "t": "<b>Hostile Takeover</b> da Kebok e <b>Some Assembly Required</b> da Drizzlik (Booty Bay).",
+    "t": "Booty Bay: <b>Special Forces</b> (Sergeant Yohwa), <b>Kurzen's Mystery</b> (Brother Nimetz).",
     "npc": [
-     "Kebok",
-     "Drizzlik"
+     "Sergeant Yohwa",
+     "Brother Nimetz"
     ]
    },
    {
     "l": 37,
-    "t": "<b>The Haunted Isle</b> da Krazek e <b>The Stone of the Tides</b> da Baron Revilgaz (Booty Bay); <b>Krazek's Cookery</b> da Corporal Kaleb (Rebel Camp).",
+    "t": "Swamp of Sorrows: <b>Morgan Stern</b> (Angus Stern), <b>Encroaching Wildlife</b> (Watcher Biggs).",
     "npc": [
-     "Krazek",
-     "Baron Revilgaz",
-     "Corporal Kaleb"
+     "Angus Stern",
+     "Watcher Biggs"
     ]
    },
    {
     "l": 38,
-    "t": "<b>Kurzen's Mystery</b> da Brother Nimetz e <b>Special Forces</b> da Sergeant Yohwa (Rebel Camp); poi verso Riverglades, con <b>The Riverglades Report</b> da Captain Nials (Refuge Pointe) o dalla strada di Redridge Mountains.",
+    "t": "Refuge Pointe: <b>Worth Its Weight in Gold</b> (Apprentice Kryten), <b>Hints of a New Plague?</b> (Kinelory).",
     "npc": [
-     "Brother Nimetz",
-     "Sergeant Yohwa",
-     "Captain Nials"
+     "Apprentice Kryten",
+     "Kinelory"
     ]
    },
    {
     "l": 39,
-    "t": "<b>Love Thy Neighbor</b> da Cassandra Wheeler e <b>My Kingdom for a Horse</b> da Demar Brant (Farholde Keep); <b>Hunting the Hunters</b> e <b>Song of the Strider</b> da Watcher Cornelius (Terral's Watch).",
+    "t": "Badlands: <b>A Dwarf and His Tools</b> (Prospector Ryedol), <b>Mirages</b> (Sigrun Ironhew).",
     "npc": [
-     "Cassandra Wheeler",
-     "Demar Brant",
-     "Watcher Cornelius"
+     "Prospector Ryedol",
+     "Sigrun Ironhew"
     ]
    },
    {
     "l": 40,
-    "t": "<b>Saving Sunnyglade</b> da Demar Brant (Farholde Keep) e <b>Snargl's Snout</b> da Cedric Dalton (Southern Watch).",
+    "t": "Theramore Isle: <b>The Deserters</b> (Captain Garran Vimes), <b>Mudrock Soup and Bugs</b> (Morgan Stern).",
     "npc": [
-     "Demar Brant",
-     "Cedric Dalton"
+     "Captain Garran Vimes",
+     "Morgan Stern"
+    ]
+   },
+   {
+    "l": 41,
+    "t": "Booty Bay: <b>Vital Supplies</b> (High Sorcerer Andromath), <b>Skullsplitter Tusks</b> (Kebok).",
+    "npc": [
+     "High Sorcerer Andromath",
+     "Kebok"
     ]
    },
    {
     "l": 42,
-    "t": "<b>Upstream Contamination</b> da Sister Rowland (Farholde Keep) e <b>It Takes Guts</b> da Argo Brinewhistle (Powderfuse Port).",
+    "t": "Farholde Keep: <b>Bats in the Belfry</b>, <b>Keeping the Light On</b> (Sister Rowland).",
     "npc": [
-     "Sister Rowland",
-     "Argo Brinewhistle"
+     "Sister Rowland"
     ]
    },
    {
     "l": 43,
-    "t": "<b>A Miner Problem</b> da Sergeant Riftan (Twilight's Shroud).",
+    "t": "Farholde Keep: <b>In Memoriam</b> (Sister Rowland), <b>Love Thy Neighbor</b> (Cassandra Wheeler).",
     "npc": [
-     "Sergeant Riftan"
+     "Sister Rowland",
+     "Cassandra Wheeler"
     ]
    },
    {
     "l": 44,
-    "t": "<b>Wastewander Justice</b> da Chief Engineer Bilgewhizzle e <b>Water Pouch Bounty</b> da Spigot Operator Luglunket (Gadgetzan).",
+    "t": "Farholde Keep: <b>Curious Trinkets</b>, <b>Scraps of Knowledge</b> (Ashe Amberhall).",
+    "npc": [
+     "Ashe Amberhall"
+    ]
+   },
+   {
+    "l": 45,
+    "t": "Gadgetzan: <b>Wastewander Justice</b> (Chief Engineer Bilgewhizzle), <b>Water Pouch Bounty</b> (Spigot Operator Luglunket).",
     "npc": [
      "Chief Engineer Bilgewhizzle",
      "Spigot Operator Luglunket"
     ]
    },
    {
-    "l": 45,
-    "t": "<b>Screecher Spirits</b> da Yeh'kinya e <b>Southsea Shakedown</b> da Security Chief Bilgewhizzle (Steamwheedle Port).",
-    "npc": [
-     "Yeh'kinya",
-     "Security Chief Bilgewhizzle"
-    ]
-   },
-   {
     "l": 46,
-    "t": "<b>Gadgetzan Water Survey</b> da Senior Surveyor Fizzledowser, poi <b>Noxious Lair Investigation</b> (Gadgetzan).",
+    "t": "Feathermoon Stronghold: <b>The Mark of Quality</b> (Pratt McGrubben), <b>The Missing Courier</b> (Latronicus Moonspear).",
     "npc": [
-     "Senior Surveyor Fizzledowser"
-    ]
-   },
-   {
-    "l": 47,
-    "t": "<b>The Ruins of Solarsal</b> da Shandris Feathermoon e <b>The Missing Courier</b> da Latronicus Moonspear (Feathermoon Stronghold).",
-    "npc": [
-     "Shandris Feathermoon",
+     "Pratt McGrubben",
      "Latronicus Moonspear"
     ]
    },
    {
-    "l": 48,
-    "t": "<b>In Search of Knowledge</b> da Troyas Moonbreeze e <b>The Mark of Quality</b> da Pratt McGrubben (Feathermoon Stronghold).",
+    "l": 47,
+    "t": "Feathermoon Stronghold: <b>The Ruins of Solarsal</b> (Shandris Feathermoon), <b>In Search of Knowledge</b> (Troyas Moonbreeze).",
     "npc": [
-     "Troyas Moonbreeze",
-     "Pratt McGrubben"
+     "Shandris Feathermoon",
+     "Troyas Moonbreeze"
+    ]
+   },
+   {
+    "l": 48,
+    "t": "Aerie Peak: <b>Rescue OOX-09/HL!</b> (Homing Robot OOX-09/HL), <b>Thadius Grimshade</b> (Gryphon Master Talonaxe).",
+    "npc": [
+     "Homing Robot OOX-09/HL",
+     "Gryphon Master Talonaxe"
     ]
    },
    {
     "l": 49,
-    "t": "<b>Freedom for All Creatures</b> da Kindal Moonweaver (Grimtotem Compound) e <b>The Giant Guardian</b> da Rockbiter (The Twin Colossals).",
+    "t": "Gadgetzan: <b>The Thirsty Goblin</b> (Marin Noggenfogger), <b>The Super Snapper FX</b> (Curgle Cranklehop).",
     "npc": [
-     "Kindal Moonweaver",
-     "Rockbiter"
+     "Marin Noggenfogger",
+     "Curgle Cranklehop"
     ]
    },
    {
     "l": 50,
-    "t": "<b>Expedition Salvation</b> da Williden Marshal e <b>Crystals of Power</b> da J.D. Collie (Marshal's Refuge).",
+    "t": "Thorium Point: <b>What the Flux?</b> (Master Smith Burninate), <b>Curse These Fat Fingers</b> (Hansel Heavyhands).",
     "npc": [
-     "Williden Marshal",
-     "J.D. Collie"
+     "Master Smith Burninate",
+     "Hansel Heavyhands"
     ]
    },
    {
     "l": 51,
-    "t": "<b>Roll the Bones</b> da Spark Nilminer, <b>Alien Ecology</b> da Hol'anyee Marshal e <b>Chasing A-Me 01</b> da Karna Remtravel (Marshal's Refuge).",
+    "t": "Nethergarde Keep: <b>The Decisive Striker</b>, <b>Snickerfang Jowls</b> (Bloodmage Drazial).",
     "npc": [
-     "Spark Nilminer",
-     "Hol'anyee Marshal",
-     "Karna Remtravel"
+     "Bloodmage Drazial"
+    ]
+   },
+   {
+    "l": 51,
+    "t": "Chillwind Camp: <b>A Call to Arms: The Plaguelands!</b> (Courier Hammerfall), <b>Clear the Way</b> (Commander Ashlam Valorfist).",
+    "npc": [
+     "Courier Hammerfall",
+     "Commander Ashlam Valorfist"
     ]
    },
    {
     "l": 52,
-    "t": "<b>The Fare of Lar'korwi</b> e <b>The Apes of Un'Goro</b> da Torwa Pathfinder (est di Un'Goro); <b>Finding the Source</b> da Krakle (Golakka Hot Springs).",
+    "t": "Talonbranch Glade: <b>Moontouched Wildkin</b> (Erelas Ambersky), <b>Return to Troyas</b> (Daryn Lightwind).",
     "npc": [
-     "Torwa Pathfinder",
-     "Krakle"
+     "Erelas Ambersky",
+     "Daryn Lightwind"
     ]
    },
    {
     "l": 53,
-    "t": "<b>Forces of Jaedenar</b> da Greta Mosshoof e <b>The Corruption of the Jadefire</b> da Eridan Bluewind (Emerald Sanctuary).",
+    "t": "Talrendis Point: <b>Kim'jael Indeed!</b>, <b>Kim'jael's \"Missing\" Equipment</b> (Kim'jael).",
+    "npc": [
+     "Kim'jael"
+    ]
+   },
+   {
+    "l": 53,
+    "t": "Marshal's Refuge: <b>Bungle in the Jungle</b> (Alchemist Pestlezugg), <b>Expedition Salvation</b> (Williden Marshal).",
+    "npc": [
+     "Alchemist Pestlezugg",
+     "Williden Marshal"
+    ]
+   },
+   {
+    "l": 54,
+    "t": "Everlook: <b>Dousing the Flames of Protection</b> (Greta Mosshoof), <b>Purified!</b> (Eridan Bluewind).",
     "npc": [
      "Greta Mosshoof",
      "Eridan Bluewind"
     ]
    },
    {
-    "l": 54,
-    "t": "<b>Timbermaw Ally</b> da Grazle e <b>Verifying the Corruption</b> da Taronn Redfeather (Emerald Sanctuary).",
-    "npc": [
-     "Grazle",
-     "Taronn Redfeather"
-    ]
-   },
-   {
     "l": 55,
-    "t": "<b>The Everlook Report</b> da Gregor Greystone e <b>Are We There, Yeti?</b> da Umi Rumplesnicker (Everlook).",
+    "t": "Everlook: <b>Rescue From Jaedenar</b> (Captured Arko'narin), <b>Runecloth</b> (Meilosh).",
     "npc": [
-     "Gregor Greystone",
-     "Umi Rumplesnicker"
+     "Captured Arko'narin",
+     "Meilosh"
     ]
    },
    {
     "l": 56,
-    "t": "<b>Threat of the Winterfall</b> da Donova Snowden (Frostfire Hot Springs) e <b>The Ruins of Kel'Theril</b> da Wynd Nightchaser (Starfall Village).",
+    "t": "Morgan's Vigil: <b>The Smoldering Ruins of Thaurissan</b> (Royal Historian Archesonus), <b>Broodling Essence</b> (Tinkee Steamboil).",
     "npc": [
-     "Donova Snowden",
-     "Wynd Nightchaser"
+     "Royal Historian Archesonus",
+     "Tinkee Steamboil"
     ]
    },
    {
     "l": 57,
-    "t": "<b>Clear the Way</b> e <b>All Along the Watchtowers</b> da Commander Ashlam Valorfist; <b>Target: Felstone Field</b> da High Priestess MacDonnell (Chillwind Camp).",
+    "t": "Light's Hope Chapel: <b>All Along the Watchtowers</b> (Commander Ashlam Valorfist), <b>Target: Dalson's Tears</b> (High Priestess MacDonnell).",
     "npc": [
      "Commander Ashlam Valorfist",
      "High Priestess MacDonnell"
@@ -2240,19 +2497,18 @@
    },
    {
     "l": 58,
-    "t": "<b>Better Late Than Never</b> da Janice Felstone (Felstone Field) e <b>The Wildlife Suffers Too</b> da Mulgris Deepriver (The Writhing Haunt). ★ In alternativa, Mount Hyjal: <b>Blight No More</b> da Sefira Everbright (Elderwild).",
+    "t": "Light's Hope Chapel: <b>A Plague Upon Thee</b> (Nathaniel Dumah), <b>The Eastern Plagues</b> (Flint Shadowmore).",
     "npc": [
-     "Janice Felstone",
-     "Mulgris Deepriver",
-     "Sefira Everbright"
+     "Nathaniel Dumah",
+     "Flint Shadowmore"
     ]
    },
    {
     "l": 59,
-    "t": "<b>Demon Dogs</b>, <b>Blood Tinged Skies</b> e <b>Carrion Grubbage</b> da Tirion Fordring (Eastern Plaguelands). ★ In alternativa, Mount Hyjal: <b>Avalanche of Corruption</b> e <b>Gathering Storm</b> da Johun \"Punchy\" Dillas (Cradle of Tranquility).",
+    "t": "Cenarion Hold: <b>The Spirits of Southwind</b> (Layo Starstrike), <b>Deadly Desert Venom</b> (Beetix Ficklespragg).",
     "npc": [
-     "Tirion Fordring",
-     "Johun \"Punchy\" Dillas"
+     "Layo Starstrike",
+     "Beetix Ficklespragg"
     ]
    }
   ]
