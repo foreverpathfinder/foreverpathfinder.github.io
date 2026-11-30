@@ -1,3 +1,8 @@
+### 1.10.35
+
+- Class quests: the last doubtful ones were checked against Wowhead comments, the Warcraft Wiki and Forever guides. New on the Quests page: A Taste of Darkness, the hidden Paladin quest in Duskwood, and Junkboxes Needed for Horde Rogues.
+- Brought to Heel, the Red Bag chain (Beach Bot, Poacher's Den, Rift Away) and the Dragonslayer quests are open to every class in Forever, so they stay off the class page.
+
 ### 1.10.34
 
 - Class quests are now checked against more sources: QuestieDB, Wowhead's Forever database, Polestar's Forever quest database, the Forever guides of RestedXP, WoW-Pro, Azeroth Pilot Reloaded and Polestar, and the Classic database. A quest is listed when at least two Forever sources give it to your class and most sources agree; no single source decides alone.

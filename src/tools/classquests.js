@@ -60,7 +60,7 @@ const C = { WARRIOR: 1, PALADIN: 2, HUNTER: 4, ROGUE: 8, PRIEST: 16, SHAMAN: 64,
 const ev = (x, T) => { if (x == null) return 0; if (typeof x === 'number') return x; let v = 0; for (const m of String(x).matchAll(/([+-]?)\s*(?:\w+IDs\.)?(\w+)/g)) { const n = /^\d+$/.test(m[2]) ? +m[2] : T[m[2]]; if (n === undefined) throw new Error('costante ' + m[2]); v += m[1] === '-' ? -n : n; } return v; };
 const bit = (m, b) => Math.floor(m / b) % 2 === 1;
 // stesse correzioni di FIX in questinfo.js (razze che QuestieDB non dà): tenerle uguali
-const FIXR = { 6126: R.SKYBORNE_HORDE, 27: R.SKYBORNE_ALLIANCE };
+const FIXR = { 6126: R.SKYBORNE_HORDE, 27: R.SKYBORNE_ALLIANCE, 98529: R.ALL_HORDE }; // 98529: Junkboxes Needed dell’Orda (Wowhead Forever); l’Alleanza ha la 8249
 const RB = { human: R.HUMAN, orc: R.ORC, dwarf: R.DWARF, nightelf: R.NIGHT_ELF, undead: R.UNDEAD, tauren: R.TAUREN, gnome: R.GNOME, troll: R.TROLL, skyborne_a: R.SKYBORNE_ALLIANCE, skyborne_h: R.SKYBORNE_HORDE };
 const FAC = { human: 'A', dwarf: 'A', gnome: 'A', nightelf: 'A', skyborne_a: 'A', orc: 'H', troll: 'H', tauren: 'H', undead: 'H', skyborne_h: 'H' };
 const CLS = { warrior: C.WARRIOR, paladin: C.PALADIN, hunter: C.HUNTER, rogue: C.ROGUE, priest: C.PRIEST, shaman: C.SHAMAN, mage: C.MAGE, warlock: C.WARLOCK, druid: C.DRUID };
@@ -71,9 +71,23 @@ const zoneName = z => z && z.replace(/^zona zoneIDs\./, '').replace(/^zona /, ''
 const npcOf = id => N[id] ? { n: N[id][0], z: /^zona \d+$/.test(N[id][1] || '') ? '' : (/^zona zoneIDs\./.test(N[id][1] || '') ? zoneName(N[id][1]) : N[id][1] || ''), f: N[id][2] || '' } : null;
 // --- voti di classe: per ogni fonte la maschera delle classi (0 o assente = non dice niente)
 // fonti di Forever: QuestieDB, Wowhead, Polestar (forever-db, o le sue guide dove il db non ha classi), RestedXP, WoW-Pro, APR; poi il Classic
-const SRC = { qdb: 'QuestieDB', wh: 'Wowhead', ps: 'Polestar', psg: 'guide Polestar', rxp: 'RestedXP', wowpro: 'WoW-Pro', apr: 'APR', cm: 'Classic' };
+// pagine web e commenti dei giocatori su Forever (controllati a mano il 1° dic 2026, per le quest rimaste da verificare): un voto di
+// Forever come le guide; c = 0: in Forever non è una quest di classe (fuori, col perché)
+const WEB = {
+  95771: { c: C.PALADIN, n: 'quest segreta solo per Paladin (commenti di Wowhead Forever, warcraft.wiki.gg/wiki/A_Taste_of_Darkness)' },
+  98529: { c: C.ROGUE, n: 'Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed)' },
+  92479: { c: C.HUNTER, n: 'si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato' },
+  81919: { c: 0, n: 'un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi' },
+  84135: { c: 0, n: 'catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr)' },
+  84211: { c: 0, n: 'catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr)' },
+  84213: { c: 0, n: 'catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr)' },
+  78132: { c: 0, n: 'Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior' },
+  78133: { c: 0, n: 'Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior' },
+  78134: { c: 0, n: 'Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior' },
+};
+const SRC = { qdb: 'QuestieDB', wh: 'Wowhead', ps: 'Polestar', psg: 'guide Polestar', rxp: 'RestedXP', wowpro: 'WoW-Pro', apr: 'APR', web: 'pagine web', cm: 'Classic' };
 const masks = id => ({ qdb: ev(Q[id].c, C), wh: WH[id] ? WH[id].c : 0, ps: (PS[id] && PS[id].classes) || 0, psg: (GV.c.polestar || {})[id] || 0,
-  rxp: (GV.c.rxp || {})[id] || 0, wowpro: (GV.c.wowpro || {})[id] || 0, apr: (GV.c.apr || {})[id] || 0, cm: CM[id] ? CM[id].c || 0 : 0 });
+  rxp: (GV.c.rxp || {})[id] || 0, wowpro: (GV.c.wowpro || {})[id] || 0, apr: (GV.c.apr || {})[id] || 0, web: WEB[id] ? WEB[id].c : 0, cm: CM[id] ? CM[id].c || 0 : 0 });
 const VOTE = {}; // VOTE[id] = maschere per fonte, per il documento
 const tally = (m, cb) => { const pro = [], con = []; for (const [k, v] of Object.entries(m)) if (v) (bit(v, cb) ? pro : con).push(k); return { pro, con, fpro: pro.filter(k => k !== 'cm').length, db: pro.some(k => DB.includes(k)) }; };
 const DB = ['qdb', 'wh', 'ps']; // le guide confermano soltanto: almeno uno di questi database deve dare la classe
@@ -90,6 +104,7 @@ for (const [cls, cb] of Object.entries(CLS)) {
     if (RAID.has(String(q.z)) || /Valthalak|Components of Importance|An Earnest Proposition/.test(q.n)) { OUT[tag] = 'raid o set dei dungeon 0.5 (fuori dal leveling)'; continue; }
     if (q.sk || /^Camping 101/.test(q.n)) { OUT[tag] = 'quest di profession'; continue; }
     if (qc && nbits(qc) >= 3) { OUT[tag] = 'per 3 classi o più (non è di classe)'; continue; }
+    if (WEB[id] && !WEB[id].c) { OUT[tag] = 'non è di classe in Forever: ' + WEB[id].n; continue; }
     VOTE[id] = m;
     if (t.db && t.fpro >= 2 && t.pro.length > t.con.length) inc[id] = t.pro;
     else OUT[tag] = 'classe data da ' + (t.pro.map(k => SRC[k]).join(', ') || 'nessuno') + (t.con.length ? '; contro: ' + t.con.map(k => SRC[k]).join(', ') : '') + ' (' + vtxt(m) + ')';
@@ -229,6 +244,7 @@ md += '- **Wowhead Forever** (database di Forever): elenchi «Class-specific» p
 md += '- **Polestar forever-db** ' + PSVER + ' (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.\n';
 md += '- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, ' + (GV.files.rxp || 0) + ' file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, ' + (GV.files.wowpro || 0) + '), Azeroth Pilot Reloaded (`Routes/Forever`, ' + (GV.files.apr || 0) + '), Polestar (`guides/forever`, ' + (GV.files.polestar || 0) + ', con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.\n';
 md += '- **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.\n';
+md += '- **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: ' + Object.entries(WEB).map(([id, w]) => (Q[id] ? Q[id].n : id) + ' (' + id + '): ' + w.n).join('; ') + '.\n';
 md += '- Non lette: Guidelime (con TUGs e Sage), Dugi Guides e Joana’s (codice chiuso, non installati nella cartella AddOns del gioco), Follow The Arrow (senza file Forever).\n\n';
 md += '## Regole\n\n- **Classe.** Ogni fonte vota con le classi che dà alla quest (QuestieDB, Wowhead, Polestar forever-db, guida di Polestar, RestedXP, WoW-Pro, APR, Classic); chi non dà classi non vota. La quest entra per una classe se almeno **2 fonti di Forever** la danno a quella classe, almeno una è un database (QuestieDB, Wowhead o Polestar forever-db) e i voti a favore (Classic compreso) superano quelli contro. Una guida vota solo se la quest è in passi per 1 o 2 classi e mai in passi per tutti: le guide cambiano strada per classe, e un passo «solo Warlock» non fa di una quest di Westfall una quest di classe.\n';
 md += '- **Razze.** Votano QuestieDB, Polestar forever-db e le guide di Polestar (righe `only` con la razza); il Classic no, perché Forever ha combinazioni razza-classe nuove. Vince la maggioranza, a pari voti QuestieDB (con le correzioni di `questinfo.js`). Senza razze in nessuna fonte, vale la fazione di chi dà la quest.\n';
