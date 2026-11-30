@@ -368,11 +368,13 @@ do
   C_Timer, C_QuestLog.IsQuestFlaggedCompleted = nil, nil
 end
 -- milestone 58–59 «★ In alternativa, Mount Hyjal: …» (alt = n): basta il secondo gruppo di quest, non servono tutte
+-- (dalla rotta dell'Alleanza 33–60 la milestone c'è solo per l'Orda: la prova la fa un Orc Hunter)
 do
+  fp("set orc-hunter"); f.scripts.OnEvent(f, "SPELLS_CHANGED") -- guide() prepara le voci della variante
   local atask
-  for _, t in ipairs(hv._tasks) do if L[t[4]] and L[t[4]].alt then atask = t; break end end
+  for _, ov in pairs(D["orc-hunter"].v) do for _, t in ipairs(ov._tasks or {}) do if not atask and L[t[4]] and L[t[4]].alt then atask = t end end end
   check(atask ~= nil, "una milestone con l'alternativa Mount Hyjal")
-  local l, key = L[atask[4]], "human-warrior:" .. atask[5]
+  local l, key = L[atask[4]], "orc-hunter:" .. atask[5]
   ForeverPathfinderChar.done[key] = nil
   QDONE[QID(ENNAMES and ENNAMES[l.q[1]] or l.q[1])] = true -- solo una del primo gruppo
   f.scripts.OnEvent(f, "SPELLS_CHANGED")
@@ -380,6 +382,7 @@ do
   for i = l.alt + 1, #l.q do QDONE[QID(ENNAMES and ENNAMES[l.q[i]] or l.q[i])] = true end
   f.scripts.OnEvent(f, "SPELLS_CHANGED")
   check(ForeverPathfinderChar.done[key] == true, "alternativa: le quest di Mount Hyjal bastano per la milestone")
+  fp("set human-warrior")
 end
 -- segnaposto di una voce: sulla zona del gioco (uiMapID da ForeverPathfinderZoneMaps), non dai bordi del continente di Wowhead
 LEVEL = 1; f.shown = false; fp("")
