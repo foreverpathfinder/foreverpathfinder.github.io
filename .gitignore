@@ -3,3 +3,4 @@ wow schedule.txt
 .impeccable/
 src/i18n/rimasto-*.txt
 src/i18n/filtro-*.txt
+build/

@@ -12,8 +12,8 @@ Materiale pronto da copiare. Prima della pubblicazione: prova nel gioco vero (`/
 | Dipendenze | **Questie** (CurseForge 334372) obbligatoria (CurseForge «Required Dependency»); **OneForAll - Forever** (1714201) e **MapUtils** (1463967) facoltative («Optional Dependency») |
 | Licenza | MIT (testo in `addon/LICENSE`) |
 | Logo | `logo-400.png` (400×400) |
-| Sito / sorgenti | https://foreverpathfinder.github.io/addon.html · https://github.com/foreverpathfinder/foreverpathfinder.github.io |
-| Segnalazioni | https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues |
+| Sito / sorgenti | https://foreverpathfinder.github.io/ (pagina di download) · https://github.com/foreverpathfinder/foreverpathfinder.github.io |
+| Segnalazioni | https://foreverpathfinder.github.io/report (senza account) · https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues |
 | File | `ForeverPathfinder.zip`, tipo di rilascio **Beta** finché non è provato da più persone |
 | Screenshot | dal gioco vero (5 nov, Gnome Mage liv. 10, addon 1.3.0): `gioco-percorso.webp`, `gioco-mappa.webp`, `gioco-talenti.webp`, `gioco-dungeon.webp`, `gioco-opzioni.webp`, `gioco-minimappa.webp` (ritagliati senza chat né nomi di giocatori) |
 
@@ -91,15 +91,14 @@ The window can be resized from its corners.
 
 - Made for **WoW: Forever**, every race (Skyborne included) and every class, from 1 to 60.
 - Builds follow the most voted leveling guides on Mobalytics. Quests, zones and dungeons are checked against live game data. Each tip says whether it is confirmed by several sources, comes from a single one, or is new in Forever.
-- The same guide is on the web at [foreverpathfinder.github.io](https://foreverpathfinder.github.io/), with the interactive map: handy on your phone next to the PC.
 - No Blizzard files are bundled: game icons are used by name.
-- Found a bug? [Open an issue](https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues) with a screenshot of `/fp debug`.
+- Found a bug? Type `/fp bug` in game, [report it here](https://foreverpathfinder.github.io/report) (no account needed) or [open an issue](https://github.com/foreverpathfinder/foreverpathfinder.github.io/issues) with a screenshot of `/fp debug`.
 
 ---
 
 ## Italiano
 
-Premi `/fp` e la guida ti dice la prossima cosa da fare, già per la tua razza, classe e livello; la voce si spunta da sola quando consegni la quest. Poi ci sono i segnaposti sulla mappa con Questie, il talento da prendere a ogni livello, quest, boss, mappa e ingresso di ogni dungeon, le profession con i materiali che hai e il trainer giusto a ogni cap. Testi in italiano e inglese: si sceglie nelle Opzioni o con `/fp lang`. Guida completa e istruzioni: [foreverpathfinder.github.io/addon.html](https://foreverpathfinder.github.io/addon.html).
+Premi `/fp` e la guida ti dice la prossima cosa da fare, già per la tua razza, classe e livello; la voce si spunta da sola quando consegni la quest. Poi ci sono i segnaposti sulla mappa con Questie, il talento da prendere a ogni livello, quest, boss, mappa e ingresso di ogni dungeon, le profession con i materiali che hai e il trainer giusto a ogni cap. Testi in italiano e inglese: si sceglie nelle Opzioni o con `/fp lang`. Installazione e comandi: [foreverpathfinder.github.io](https://foreverpathfinder.github.io/).
 
 *Free personal project, not affiliated with Blizzard Entertainment.*
 ```

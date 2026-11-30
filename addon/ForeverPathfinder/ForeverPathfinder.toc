@@ -1,10 +1,10 @@
 ## Interface: 16001
 ## Title: Forever Pathfinder
-## Notes: The leveling guide of foreverpathfinder.github.io inside WoW: Forever: route checklist, talents, class, professions, dungeons (Italiano / English)
-## Notes-itIT: La guida di leveling di foreverpathfinder.github.io dentro WoW: Forever: checklist del percorso, talenti, classe, profession, dungeon
+## Notes: Leveling guide 1-60 for WoW: Forever: route checklist, talents, class, professions, dungeons (Italiano / English)
+## Notes-itIT: Guida di leveling 1-60 per WoW: Forever: checklist del percorso, talenti, classe, profession, dungeon
 ## Author: Forever Pathfinder
-## Version: 1.10.31
-## X-Website: https://foreverpathfinder.github.io/addon.html
+## Version: 1.10.32
+## X-Website: https://foreverpathfinder.github.io/
 ## IconTexture: Interface\AddOns\ForeverPathfinder\icon
 ## AddonCompartmentFunc: ForeverPathfinder_OnCompartment
 ## RequiredDeps: Questie

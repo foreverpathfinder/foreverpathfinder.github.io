@@ -1,7 +1,9 @@
-// node src/tools/build.js → ../WoW_Forever_Leveling_Companion(_EN|_ES|_FR).html, più ../data/ (classi, rotte e nodi caricati a parte)
+// node src/tools/build.js → build/WoW_Forever_Leveling_Companion(_EN|_ES|_FR).html, più build/data/ (classi, rotte e nodi caricati a parte).
+// Le pagine non si pubblicano più (cartella build/ fuori da git): servono solo ad addon.js, che ne ricava Data.lua
 // Unisce src/data/* nel template, risolve i nomi (talent → chiavi del client, città/NPC → coordinate) e segnala gli errori.
 const fs = require('fs'), path = require('path');
-const SRC = path.join(__dirname, '..'), DATA = path.join(SRC, 'data'), OUT = path.join(SRC, '../WoW_Forever_Leveling_Companion.html');
+const SRC = path.join(__dirname, '..'), DATA = path.join(SRC, 'data'), OUT = path.join(SRC, '../build/WoW_Forever_Leveling_Companion.html');
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const dir = d => fs.readdirSync(path.join(DATA, d)).filter(f => f.endsWith('.json')).map(f => [f.slice(0, -5), J(path.join(DATA, d, f))]);
 const warn = [], W = m => warn.push(m);
@@ -285,7 +287,7 @@ const I18N = path.join(SRC, 'i18n'), EN = J(path.join(I18N, 'en.json')), ENUI = 
 // M12: classe con i suoi talenti, rotta e nodi Ore/Herb vanno in file a parte (data/<lingua>/…, data/nodes.json), caricati dal
 // motore solo quando servono (part() in engine.js). Nella pagina resta un indice leggero: nome, spec e build (id, spec) delle classi,
 // nome e continente delle rotte; D.parts ha l'impronta di ogni file, che fa da versione per la cache del browser.
-const PARTS = path.join(SRC, '../data'), hsh = s => require('crypto').createHash('md5').update(s).digest('hex').slice(0, 8);
+const PARTS = path.join(SRC, '../build/data'), hsh = s => require('crypto').createHash('md5').update(s).digest('hex').slice(0, 8);
 fs.rmSync(PARTS, { recursive: true, force: true });
 const put = (rel, o, parts, key) => { const s = JSON.stringify(o), f = path.join(PARTS, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); parts[key] = hsh(s); };
 function split(data, L) {
@@ -332,19 +334,5 @@ for (const [L, suf, nome] of LANGS) {
   if (miss.size) W(miss.size + ' testi senza traduzione ' + nome + ' → src/i18n/missing-' + L + '.json');
 }
 
-/* ---- riepilogo Markdown (stessi dati della pagina) ---- */
-const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const grp = b => { const g = []; b.slice(0, MAXL - T0 + 1).forEach((k, i) => { const l = g[g.length - 1]; if (l && l.k === k) { l.to = T0 + i; l.n++; } else g.push({ k, from: T0 + i, to: T0 + i, n: 1 }); }); return g; };
-let md = `# Forever Pathfinder – WoW: Forever leveling 1–${MAXL} (${common.version})\n\n> Aggiornato: **${common.updated}**. Riepilogo della pagina \`WoW_Forever_Leveling_Companion.html\` (aprila per mappa, calcolatore talent e planner per livello).\n> Lancio: ${common.launchText}. Legenda: ✔ confermato · 🟡 fonte singola · ★ novità di Forever.\n\n## Razze e classi\n| Razza | Fazione | Zona iniziale | Classi |\n|---|---|---|---|\n`;
-for (const r of Object.values(races)) md += `| ${r.name} | ${r.faction === 'A' ? 'Alleanza' : 'Orda'} | ${routes[r.start] ? routes[r.start].name : r.start} | ${r.classes.map(c => classes[c] ? classes[c].name : c + ' (in arrivo)').join(', ')} |\n`;
-md += `\n## Build per classe (talent point ${T0}–${MAXL})\n`;
-for (const [k, c] of Object.entries(classes)) {
-  const t = talents[k].n, cnt = {};
-  md += `\n### ${c.name} – ${c.spec}\n${strip(c.summary)}\n\n` + grp(c.build).map(x => { cnt[x.k] = (cnt[x.k] || 0) + x.n; return `- ${x.from === x.to ? x.from : x.from + '–' + x.to}: ${t[x.k][0]} ${cnt[x.k]}/${t[x.k][2]}`; }).join('\n') + '\n';
-}
-md += `\n## Rotte per zona iniziale\n`;
-for (const r of Object.values(routes)) md += `\n### ${r.name}\n| Livelli | Zona | Hub | Note |\n|---|---|---|---|\n` + r.segments.map(s => `| ${s[0]}–${s[1]} | ${s[2]} | ${s[3]} | ${strip(s[4])} |`).join('\n') + '\n';
-md += `\n## Fonti principali\n` + [...new Set(Object.values(classes).flatMap(c => c.sources.slice(0, 3)).concat(common.sources).map(s => `- [${strip(s[0])}](${s[1]}) · ${strip(s[2])}`))].join('\n') + `\n\n${strip(common.limits)}\n`;
-fs.writeFileSync(OUT.replace(/\.html$/, '.md'), md);
 console.log(path.basename(OUT), (html.length / 1024).toFixed(0) + ' KB · classi:', Object.keys(classes).join(', '), '· razze:', Object.keys(races).length, '· rotte:', Object.keys(routes).join(', '));
 if (warn.length) console.log('\nDa controllare (' + warn.length + '):\n- ' + warn.join('\n- '));

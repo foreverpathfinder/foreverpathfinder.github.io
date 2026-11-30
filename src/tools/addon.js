@@ -1,13 +1,14 @@
 // node src/tools/addon.js → esporta per l'addon in gioco (addon/ForeverPathfinder/Data.lua) tutta la guida di ogni razza/classe,
 // in italiano e inglese, leggendola dalla pagina già generata (stesso motore del sito) per ogni combinazione delle opzioni che
 // l'addon permette di scegliere: build, dungeon sì/no, cambio continente (niente profession). Testi e pagine delle schede vanno in
-// un elenco unico senza doppioni (Pool); ogni variante li richiama per numero. Poi crea ForeverPathfinder.zip da scaricare dal sito
+// un elenco unico senza doppioni (Pool); ogni variante li richiama per numero. Poi crea ForeverPathfinder.zip da scaricare dal sito.
+// Prima: node src/tools/build.js (scrive le pagine in build/, che addon.js serve da sé: niente server locale)
 const {chromium}=require(process.env.LOCALAPPDATA+'/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core');
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 // lingue: pagina del sito e chiave in Data.lua. Spagnolo e francese hanno i nomi di quest, NPC, zone e boss del client (names-<l>.json):
 // _en = nome tradotto → inglese, per controllare le quest su quests.txt e per le ricerche dell'addon (ForeverPathfinderEN)
 const LANGS=[['','it'],['_EN','en'],['_ES','es'],['_FR','fr']],LL=LANGS.map(x=>x[1]);
-const ROOT=path.join(__dirname,'../..'),OUT=path.join(ROOT,'addon/ForeverPathfinder');
+const ROOT=path.join(__dirname,'../..'),OUT=path.join(ROOT,'addon/ForeverPathfinder'),BUILD=path.join(ROOT,'build');
 // schede del sito portate nell'addon (Percorso, Profession e Mappa sono disegnate dall'addon stesso)
 const TABS=['talent','classe','dungeon','alt','altro','info'];
 // i font di WoW mostrano solo l'alfabeto latino di base: via emoji e simboli, le frecce diventano "->", "|" è un codice di WoW
@@ -15,8 +16,9 @@ const clean=s=>s.replace(/→/g,'->').replace(/\|/g,'/').replace(/[^\x20-\xFF–
 const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';
 (async()=>{const b=await chromium.launch({channel:'chrome'}),all={};
  for(const [f,l] of LANGS){const p=await b.newPage();await p.addInitScript(l=>localStorage.setItem('wfcLang',l),l);
-  // dal sito v39 classi e rotte sono file a parte (fetch): serve il server locale, come per test.js (preview "guida-wow", PORT)
-  await p.goto('http://localhost:'+(process.env.PORT||8765)+'/'+encodeURI(path.relative(require('os').homedir()+'/Desktop',ROOT).split(path.sep).join('/'))+'/WoW_Forever_Leveling_Companion'+f+'.html#gnome-mage',{waitUntil:'load'});
+  // classi e rotte sono file a parte (fetch): li serve Playwright da build/ su un indirizzo finto; il resto (cdnjs, Wowhead) passa in rete
+  await p.route('http://fp.local/**',r=>{const q=path.join(BUILD,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(q)?r.fulfill({path:q}):r.fulfill({status:404})});
+  await p.goto('http://fp.local/WoW_Forever_Leveling_Companion'+f+'.html#gnome-mage',{waitUntil:'load'});
   all[l]=await p.evaluate(async TABS=>{await loadAll();
    // una scheda del sito → righe: "1"/"2"/"3" titoli, "0" paragrafi; grassetto tra \x01 e \x02 (l'addon lo colora)
    // voci dell'ordine dei talent point (pulsanti sul sito): una riga ciascuna, senza icona; le card delle build (Scegli la build) no
