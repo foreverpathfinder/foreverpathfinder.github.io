@@ -1,18 +1,19 @@
 // node src/tools/classquests.js <cartella> → src/data/classquests.json e docs/quest-classe-fonti.md
-// Quest di classe per la pagina Classe › Quest dell'addon, incrociando tre fonti (QuestieDB da solo ha errori):
+// Quest di classe per la pagina Classe › Quest dell'addon. Ogni fonte può sbagliare (QuestieDB e il Classic compresi): una cosa vale
+// quando la dicono più fonti, e le fonti di Forever pesano più del Classic. Fonti, tutte dentro <cartella>:
 // - QuestieDB per Forever: qall.json e npc.json di qdb.js, xpDB-traces.lua, l10n (Quests-esES.lua, tr-Quests-esES.lua, Npcs-…, anche frFR);
 // - Wowhead Forever: cls.txt (elenchi «Class-specific» per classe: "1=id:0:livello,…", classi di Wowhead), wm.json (quest giver della mappa);
+// - Polestar forever-db (guides/polestar/forever-db/data: quest, quest_prereq, quest_start, npc);
+// - addon di guide per Forever: guides.json di guidevotes.js (RestedXP, WoW-Pro, APR, Polestar: classi dei passi, razze, consegna → presa);
 // - CMaNGOS classic-db (Classic 1.12): db.sql (Full_DB/ClassicDB_*.sql.gz scompattato).
-// Una quest entra se QuestieDB e Wowhead Forever la danno a quella classe, oppure se la classe la confermano QuestieDB e CMaNGOS e la
-// quest ha XP registrata in Forever (qualcuno l'ha consegnata), oppure se Wowhead la dà alla classe, QuestieDB la ha
-// senza classe ed è un passo di una catena già dentro. Fuori: raid (ZG, AQ, Naxxramas, Atiesh), set dei dungeon 0.5, profession,
+// Una quest entra per una classe se almeno 2 fonti di Forever la danno a quella classe e i voti a favore (Classic compreso) superano
+// quelli contro (fonti che la danno ad altre classi). Fuori: raid (ZG, AQ, Naxxramas, Atiesh), set dei dungeon 0.5, profession,
 // eventi, quest per 3 classi o più, <NYI>. Il resto finisce nell'elenco «da verificare» del documento.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), DIR = process.argv[2];
-if (!DIR) { console.log('uso: node src/tools/classquests.js <cartella con qall.json, npc.json, xpDB-traces.lua, l10n, cls.txt, wm.json, db.sql>'); process.exit(1); }
+if (!DIR) { console.log('uso: node src/tools/classquests.js <cartella con qall.json, npc.json, xpDB-traces.lua, l10n, cls.txt, wm.json, db.sql, guides.json, guides/polestar>'); process.exit(1); }
 const rd = f => fs.readFileSync(path.join(DIR, f), 'utf8'), J = f => JSON.parse(rd(f));
 const Q = J('qall.json'), N = J('npc.json');
-const XP = new Set([...rd('xpDB-traces.lua').matchAll(/db\[(\d+)\]/g)].map(m => +m[1]));
 // --- CMaNGOS: quest_template (titolo, livelli, classi, razze), chi dà le quest, nomi degli NPC
 const sql = rd('db.sql');
 function tuples(line) {
@@ -42,6 +43,15 @@ const CMPRE = {}; for (const [id, x] of Object.entries(CM)) { if (x.prev > 0) (C
 // --- Wowhead Forever
 const WHC = { 1: 1, 2: 2, 3: 4, 4: 8, 5: 16, 7: 64, 8: 128, 9: 256, 11: 1024 }, WH = {};
 for (const l of rd('cls.txt').trim().split('\n')) { const [c, s] = l.split('='); for (const e of s.split(',')) { const [id, , lv] = e.split(':'); (WH[id] = WH[id] || { c: 0, lv: +lv }).c |= WHC[c]; } }
+// --- Polestar forever-db e addon di guide
+const PSD = path.join(DIR, 'guides/polestar/forever-db/data'), jl = f => fs.readFileSync(path.join(PSD, f + '.jsonl'), 'utf8').trim().split(/\r?\n/).map(l => JSON.parse(l));
+const PS = {}; for (const x of jl('quest')) PS[x.id] = x;
+const PSPRE = {}; for (const x of jl('quest_prereq')) (PSPRE[x.quest] = PSPRE[x.quest] || new Set()).add(x.pre);
+const PSN = {}; for (const x of jl('npc')) PSN[x.id] = x.name;
+const PSS = {}; for (const x of jl('quest_start')) if (x.kind === 'npc' && PSN[x.id]) (PSS[x.quest] = PSS[x.quest] || []).push(PSN[x.id]);
+const GV = J('guides.json');
+const PAIR = {}; for (const ps of Object.values(GV.pairs)) for (const [a, b] of ps) (PAIR[b] = PAIR[b] || new Set()).add(a);
+const PSVER = JSON.parse(fs.readFileSync(path.join(PSD, '../index.json'), 'utf8')).version;
 const WM = {}; for (const p of J('wm.json')) for (const q of p.quests) (WM[q[0]] = WM[q[0]] || { n: q[1], lv: q[2], by: [] }).by.push(p.name);
 // --- costanti come in questinfo.js
 const S = 2 ** 32, R = { HUMAN: 1, ORC: 2, DWARF: 4, NIGHT_ELF: 8, UNDEAD: 16, SCOURGE: 16, TAUREN: 32, GNOME: 64, TROLL: 128, SKYBORNE_ALLIANCE: S, SKYBORNE_HORDE: 2 * S, NONE: 0 };
@@ -59,55 +69,62 @@ const nbits = m => Object.values(CLS).filter(b => bit(m, b)).length;
 const RAID = new Set(['19', '1977', '3428', '3456', '1377', '-344', '1537', '1637', 'zoneIDs.IRONFORGE']);
 const zoneName = z => z && z.replace(/^zona zoneIDs\./, '').replace(/^zona /, '').split('_').map(w => w[0] + w.slice(1).toLowerCase()).join(' ');
 const npcOf = id => N[id] ? { n: N[id][0], z: /^zona \d+$/.test(N[id][1] || '') ? '' : (/^zona zoneIDs\./.test(N[id][1] || '') ? zoneName(N[id][1]) : N[id][1] || ''), f: N[id][2] || '' } : null;
-// --- scelta delle quest per classe
-const IN = {}, OUT = {}; // IN[classe][id] = motivo; OUT[id] = motivo dell'esclusione
-const why = {};
+// --- voti di classe: per ogni fonte la maschera delle classi (0 o assente = non dice niente)
+// fonti di Forever: QuestieDB, Wowhead, Polestar (forever-db, o le sue guide dove il db non ha classi), RestedXP, WoW-Pro, APR; poi il Classic
+const SRC = { qdb: 'QuestieDB', wh: 'Wowhead', ps: 'Polestar', psg: 'guide Polestar', rxp: 'RestedXP', wowpro: 'WoW-Pro', apr: 'APR', cm: 'Classic' };
+const masks = id => ({ qdb: ev(Q[id].c, C), wh: WH[id] ? WH[id].c : 0, ps: (PS[id] && PS[id].classes) || 0, psg: (GV.c.polestar || {})[id] || 0,
+  rxp: (GV.c.rxp || {})[id] || 0, wowpro: (GV.c.wowpro || {})[id] || 0, apr: (GV.c.apr || {})[id] || 0, cm: CM[id] ? CM[id].c || 0 : 0 });
+const VOTE = {}; // VOTE[id] = maschere per fonte, per il documento
+const tally = (m, cb) => { const pro = [], con = []; for (const [k, v] of Object.entries(m)) if (v) (bit(v, cb) ? pro : con).push(k); return { pro, con, fpro: pro.filter(k => k !== 'cm').length, db: pro.some(k => DB.includes(k)) }; };
+const DB = ['qdb', 'wh', 'ps']; // le guide confermano soltanto: almeno uno di questi database deve dare la classe
+const vtxt = m => Object.entries(m).filter(([, v]) => v).map(([k, v]) => SRC[k] + ' ' + Object.keys(CLS).filter(c => bit(v, CLS[c])).join('+')).join(', ');
+const IN = {}, OUT = {}; // IN[classe][id] = fonti a favore; OUT[«classe id nome»] = motivo dell'esclusione
+const cand = new Set([...Object.keys(Q), ...Object.keys(WH)].filter(id => Q[id]));
 for (const [cls, cb] of Object.entries(CLS)) {
   const inc = IN[cls] = {};
-  for (const [id, q] of Object.entries(Q)) {
-    const qc = ev(q.c, C), w = WH[id], cm = CM[id];
-    if (!bit(qc, cb) && !(w && bit(w.c, cb))) continue;
+  for (const id of cand) {
+    const q = Q[id], m = masks(id), qc = m.qdb, t = tally(m, cb);
+    if (!t.db) continue; // senza un database che le dia la classe non è candidata (le guide da sole confermano soltanto)
     const tag = cls + ' ' + id + ' ' + q.n;
     if (/<NYI>|<TXT>/.test(q.n)) { OUT[tag] = 'segnata <NYI> nei dati del client'; continue; }
     if (RAID.has(String(q.z)) || /Valthalak|Components of Importance|An Earnest Proposition/.test(q.n)) { OUT[tag] = 'raid o set dei dungeon 0.5 (fuori dal leveling)'; continue; }
     if (q.sk || /^Camping 101/.test(q.n)) { OUT[tag] = 'quest di profession'; continue; }
     if (qc && nbits(qc) >= 3) { OUT[tag] = 'per 3 classi o più (non è di classe)'; continue; }
-    if (bit(qc, cb) && w && bit(w.c, cb)) inc[id] = 'qw';
-    else if (bit(qc, cb) && cm && bit(cm.c, cb) && XP.has(+id)) inc[id] = 'qc';
-    else if (bit(qc, cb)) OUT[tag] = 'classe solo in QuestieDB' + (w ? ' (Wowhead Forever: classi ' + w.c + ')' : ' (Wowhead Forever non la dà come quest di classe)') + (XP.has(+id) ? ', XP registrata in Forever' : '');
-    else if (!qc) why[cls + id] = 1; // solo Wowhead: dentro se è un passo di una catena già dentro (sotto)
-    else OUT[tag] = 'classe solo in Wowhead Forever (QuestieDB: classi ' + qc + ')';
+    VOTE[id] = m;
+    if (t.db && t.fpro >= 2 && t.pro.length > t.con.length) inc[id] = t.pro;
+    else OUT[tag] = 'classe data da ' + (t.pro.map(k => SRC[k]).join(', ') || 'nessuno') + (t.con.length ? '; contro: ' + t.con.map(k => SRC[k]).join(', ') : '') + ' (' + vtxt(m) + ')';
   }
-  // solo Wowhead + QuestieDB senza classe: dentro se tra le quest prima o dopo ce n'è una già dentro
-  for (let again = true; again;) {
-    again = false;
-    for (const k of Object.keys(why)) {
-      if (!k.startsWith(cls)) continue;
-      const id = k.slice(cls.length), q = Q[id];
-      const linked = q.pre.some(p => inc[p]) || Object.keys(inc).some(i => Q[i].pre.includes(+id));
-      if (linked) { inc[id] = 'wc'; delete why[k]; again = true; }
-    }
-  }
-  for (const k of Object.keys(why)) if (k.startsWith(cls)) { const id = k.slice(cls.length); OUT[cls + ' ' + id + ' ' + Q[id].n] = 'classe solo in Wowhead Forever (QuestieDB senza classe)'; delete why[k]; }
 }
 // --- razze e fazione di ogni quest (0 = tutte; senza razze, la fazione di chi la dà)
+// voti: QuestieDB e Polestar forever-db (maschere delle razze), le guide di Polestar (passi `only` per razza: solo voti a favore).
+// Il Classic non vota: Forever ha combinazioni razza-classe nuove. A pari voti vale QuestieDB. RACE: dove il risultato non è QuestieDB
+const RACE = {};
 const raceOk = (id, rk) => {
-  const q = Q[id], r = ev(q.r, R) + (FIXR[id] || 0);
-  if (r) return bit(r, RB[rk]);
-  const fr = q.by.map(b => (N[b] || [])[2] || '').filter(Boolean);
-  return !fr.length || fr.some(f => f.includes(FAC[rk]));
+  const q = Q[id], r = ev(q.r, R) + (FIXR[id] || 0), pr = PS[id] && PS[id].races, gr = GV.r[id] || [];
+  let yes = 0, no = 0; const v = x => x ? yes++ : no++;
+  if (r) v(bit(r, RB[rk])); if (pr) v(bit(pr, RB[rk]));
+  const gname = rk.startsWith('skyborne') ? 'skyborne' : rk;
+  if (gr.includes(gname) || (rk === 'undead' && gr.includes('scourge'))) if (!rk.startsWith('skyborne') || !PS[id] || !PS[id].side || PS[id].side === (rk === 'skyborne_a' ? 1 : 2)) yes++;
+  if (!yes && !no) { const fr = q.by.map(b => (N[b] || [])[2] || '').filter(Boolean); return !fr.length || fr.some(f => f.includes(FAC[rk])); }
+  const ok = yes === no ? (r ? bit(r, RB[rk]) : true) : yes > no;
+  if (r && ok !== bit(r, RB[rk])) (RACE[id] = RACE[id] || new Set()).add(rk + (ok ? ' sì' : ' no'));
+  return ok;
 };
 // --- catene: per ogni razza-classe, le quest finali (che nessun'altra quest della classe richiede) con tutti i passi prima, in ordine
 const combos = [];
 for (const f of ['alliance', 'horde']) for (const [rk0, r] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/factions', f + '.json'), 'utf8')).races)) {
   const rk = rk0 === 'skyborne_windshaper' ? 'skyborne_h' : rk0; for (const c of r.classes) combos.push([rk, c]);
 }
-// quest prima: quelle di QuestieDB più, come alternative, quelle del Classic (spesso le quest «breadcrumb» delle capitali, che
-// QuestieDB non collega); PRE = scelte a mano dove le due fonti non vanno d'accordo
+// quest prima: quelle di QuestieDB più, come alternative, quelle del Classic e di Polestar (spesso le quest «breadcrumb» delle capitali,
+// che QuestieDB non collega); fra le alternative vince quella che più fonti danno (QuestieDB, Classic, Polestar, guide che la
+// consegnano e prendono la quest dopo nello stesso passo); un passo prima che dà solo Polestar serve confermato da un'altra fonte.
+// PRE = scelte a mano dove le fonti sono pari
 const PRE = {
-  1842: [1839], // Satyr Hooves la dà Ula'elek: viene dopo «Ula'elek and the Brutal Gauntlets» (Classic), non dopo Brutal Hauberk (QuestieDB)
+  1842: [1839], // Satyr Hooves la dà Ula'elek: viene dopo «Ula'elek and the Brutal Gauntlets» (Classic, Polestar), non dopo Brutal Hauberk (QuestieDB, Polestar)
 };
-const preOf = id => { const q = Q[id]; if (PRE[id]) return { g: [], s: PRE[id] }; return { g: q.pg, s: [...new Set([...q.ps, ...(q.pg.length ? [] : [...(CMPRE[id] || [])].sort((a, b) => a - b))])] }; };
+const preOf = id => { const q = Q[id]; if (PRE[id]) return { g: [], s: PRE[id] }; return { g: q.pg, s: [...new Set([...q.ps, ...(q.pg.length ? [] : [...new Set([...(CMPRE[id] || []), ...[...(PSPRE[id] || [])].filter(p => preVotes(id, p) >= 2)])].sort((a, b) => a - b))])] }; };
+const preVotes = (id, p) => +Q[id].pre.includes(p) + +(CMPRE[id] || new Set()).has(p) + +(PSPRE[id] || new Set()).has(p) + +(PAIR[id] || new Set()).has(p);
+const HOME = { human: 'Stormwind City', dwarf: 'Ironforge', gnome: 'Ironforge', nightelf: 'Darnassus', orc: 'Orgrimmar', troll: 'Orgrimmar', tauren: 'Thunder Bluff', undead: 'Undercity' };
 const K = {}, used = new Set(), GAP = {}; // GAP: catene che QuestieDB interrompe per una razza
 const gap = (rk, cls, id, why) => { const k = cls + ' ' + id + ' ' + Q[id].n + ': ' + why; (GAP[k] = GAP[k] || []).push(rk); };
 for (const [rk, cls] of combos) {
@@ -121,13 +138,15 @@ for (const [rk, cls] of combos) {
       if (g.some(x => !set.has(x)) || (a.length && !a.some(x => set.has(x)))) { set.delete(id); again = true; gap(rk, cls, id, 'tolta: il passo prima [' + [...g, ...a].join(',') + '] non è per questa razza'); }
     }
   }
-  // tra le alternative una sola: quella del Classic se c'è (QuestieDB mette insieme le linee di razze diverse, es. Call of Earth),
+  // tra le alternative una sola: quella che più fonti danno (QuestieDB mette insieme le linee di razze diverse, es. Call of Earth),
   // poi la più legata alla razza (meno razze ammesse), poi l'ID più basso
   const spec = id => { const r = ev(Q[id].r, R) + (FIXR[id] || 0); return r ? r.toString(2).split('1').length - 1 : 99; };
-  const best = (id, a) => { const c = CMPRE[id] || new Set(); return a.slice().sort((x, y) => c.has(y) - c.has(x) || spec(x) - spec(y) || x - y)[0]; };
+  // lettere di più capitali che portano allo stesso passo (es. Call of Fire): quella della capitale della razza
+  const home = x => +Q[x].by.some(b => N[b] && N[b][1] === HOME[rk]);
+  const best = (id, a) => a.slice().sort((x, y) => home(y) - home(x) || preVotes(id, y) - preVotes(id, x) || spec(x) - spec(y) || x - y)[0];
   const chosen = id => { const p = preOf(id), a = p.s.filter(x => set.has(x)); return [...p.g.filter(x => set.has(x)), ...(a.length ? [best(id, a)] : [])]; };
   // le alternative non scelte (di solito le «breadcrumb» delle altre capitali) non diventano catene a sé
-  const isPre = new Set(); for (const id of set) { const p = preOf(id); for (const x of [...p.g, ...p.s]) if (set.has(x)) isPre.add(x); }
+  const isPre = new Set(); for (const id of set) { const p = preOf(id); for (const x of [...p.g, ...p.s]) if (set.has(x) && (!PSPRE[id] || !PSPRE[id].has(x) || Q[id].pre.includes(x) || (CMPRE[id] || new Set()).has(x) || chosen(id).includes(x))) isPre.add(x); }
   let chains = [];
   for (const fin of [...set].filter(id => !isPre.has(id))) {
     const order = [], seen = new Set();
@@ -138,8 +157,20 @@ for (const [rk, cls] of combos) {
   // nell'addon una quest conta fatta anche se è fatta una delle sue esclusive (campo x)
   const excl = (a, b) => a.some(i => b.some(j => Q[i].x.includes(j) || Q[j].x.includes(i)));
   const score = ch => ch.reduce((s, id) => s + spec(id), 0) / ch.length;
-  chains.sort((a, b) => score(a) - score(b) || b.length - a.length || a[0] - b[0]);
-  chains = chains.reduce((keep, ch) => keep.some(k => excl(k, ch)) ? keep : keep.concat([ch]), []);
+  // quanto la catena è della razza: +1 per ogni quest che le guide di Polestar o il Classic danno a questa razza, -1 se la danno ad altre
+  const gname = rk.startsWith('skyborne') ? 'skyborne' : rk;
+  const fit = ch => ch.reduce((s, id) => { const g = GV.r[id] || [], cr = CM[id] && CM[id].r; if (g.length) s += g.includes(gname) || (rk === 'undead' && g.includes('scourge')) ? 1 : -1; if (cr && cr !== 255 && !rk.startsWith('skyborne')) s += bit(cr, RB[rk]) ? 1 : -1; return s + home(id); }, 0) / ch.length;
+  const links = ch => ch.length < 2 ? 0 : ch.slice(1).reduce((s, id, i) => s + preVotes(id, ch[i]), 0) / (ch.length - 1); // quante fonti confermano i passaggi
+  chains.sort((a, b) => fit(b) - fit(a) || links(b) - links(a) || score(a) - score(b) || b.length - a.length || a[0] - b[0]);
+  // una catena che urta una già tenuta perde le lettere esclusive in testa (breadcrumb di un'altra capitale) e tiene il resto, se per
+  // QuestieDB quelle lettere non sono obbligatorie;
+  // se l'urto è più avanti, la catena è l'altra linea e va via
+  chains = chains.reduce((keep, ch) => {
+    const bad = ch.filter(i => keep.some(k => excl(k, [i]))); if (!bad.length) return keep.concat([ch]);
+    let j = 0; while (j < ch.length && bad.includes(ch[j])) j++;
+    const rest = ch.slice(j); if (!rest.length || rest.some(i => bad.includes(i)) || Q[rest[0]].pre.some(p => ch.slice(0, j).includes(p)) || keep.some(k => rest.every(i => k.includes(i)))) return keep;
+    return keep.concat([rest]);
+  }, []);
   chains.sort((a, b) => Q[a[0]].lv - Q[b[0]].lv || Q[a[a.length - 1]].lv - Q[b[b.length - 1]].lv || a[0] - b[0]);
   for (const ch of chains) { const fin = ch[ch.length - 1]; for (const n of Object.keys(IN[cls]).map(Number)) if (!set.has(n) && !raceOk(n, rk) && [...preOf(n).g, ...preOf(n).s].includes(fin)) gap(rk, cls, fin, 'la catena si ferma qui: il passo dopo, ' + n + ' ' + Q[n].n + ', non è per questa razza'); }
   chains.forEach(ch => ch.forEach(id => used.add(id)));
@@ -154,8 +185,12 @@ const q = {}, notes = [];
 for (const id of [...used].sort((a, b) => a - b)) {
   const x = Q[id], cm = CM[id], wm = WM[id], w = WH[id];
   const gs = x.by.map(npcOf).filter(Boolean), wb = wm ? wm.by : [];
-  let giver = gs.find(g => wb.includes(g.n)) || gs[0], fromWh = false;
-  if (!giver && wb.length) { const nid = Object.keys(N).find(k => N[k][0] === wb[0]); giver = nid ? npcOf(nid) : { n: wb[0], z: '' }; fromWh = true; }
+  // chi la dà: il nome che più fonti danno (QuestieDB, mappa di Wowhead, Polestar, mezzo voto il Classic); a pari voti l'ordine di QuestieDB
+  const GS = { QuestieDB: gs.map(g => g.n), Wowhead: wb, Polestar: PSS[id] || [], Classic: (cm && CMS[id]) || [] };
+  const gv = n => Object.entries(GS).reduce((v, [k, a]) => v + (a.includes(n) ? (k === 'Classic' ? 0.5 : 1) : 0), 0); // il Classic conta metà: Forever può essere diverso
+  let giver = gs.slice().sort((a, b) => gv(b.n) - gv(a.n))[0], fromWh = false;
+  const other = [...wb, ...GS.Polestar].sort((a, b) => gv(b) - gv(a))[0];
+  if (other && (!giver || gv(other) > gv(giver.n))) { const nid = Object.keys(N).find(k => N[k][0] === other); giver = nid ? npcOf(nid) : { n: other, z: '' }; fromWh = true; }
   const gid = giver && (fromWh ? +(Object.keys(N).find(k => N[k][0] === giver.n) || 0) : x.by[gs.indexOf(giver)]);
   const e = { n: x.n, lv: x.lv > 0 ? x.lv : x.rq || 0 };
   if (x.rq > 0 && x.rq !== e.lv) e.rq = x.rq; // livello richiesto per prenderla (la pagina la mette «più avanti» se sei sotto)
@@ -171,29 +206,36 @@ for (const id of [...used].sort((a, b) => a - b)) {
   if (cm && cm.lv > 0 && e.lv && cm.lv !== e.lv) d.push('livello ' + cm.lv + ' nel Classic');
   if (cm) {
     const a = [...(CMPRE[id] || [])].filter(p => Q[p]).sort().join(), b = [...x.pre].sort().join();
-    if (a !== b) d.push('quest prima: QuestieDB [' + b + '], Classic [' + a + ']');
+    if (a !== b) d.push('quest prima: QuestieDB [' + b + '], Classic [' + a + ']' + (PSPRE[id] ? ', Polestar [' + [...PSPRE[id]].sort().join() + ']' : ''));
     const cr = cm.r || 0, qr = ev(x.r, R) % S;
     if (cr !== qr && !(cr === 255 && qr === 0) && !(cr === 77 && qr === R.ALL_ALLIANCE % S) && !(cr === 178 && qr === R.ALL_HORDE % S)) d.push('razze: QuestieDB ' + qr + ', Classic ' + cr + ' (Forever ha combinazioni razza-classe nuove)');
-    if (gs.length && CMS[id] && !gs.some(g => CMS[id].includes(g.n))) d.push('chi la dà: QuestieDB ' + gs.map(g => g.n).join('/') + ', Classic ' + CMS[id].join('/'));
-  }
-  if (gs.length && wb.length && !gs.some(g => wb.includes(g.n))) d.push('chi la dà: QuestieDB ' + gs.map(g => g.n).join('/') + ', Wowhead Forever ' + wb.join('/'));
-  if (fromWh) d.push('chi la dà solo da Wowhead Forever (' + giver.n + ')');
+  } else if (PSPRE[id] && [...PSPRE[id]].sort().join() !== [...x.pre].sort().join()) d.push('quest prima: QuestieDB [' + [...x.pre].sort().join() + '], Polestar [' + [...PSPRE[id]].sort().join() + ']');
+  if (giver && Object.values(GS).some(a => a.length && !a.includes(giver.n))) d.push('chi la dà: ' + Object.entries(GS).filter(([, a]) => a.length).map(([k, a]) => k + ' ' + [...new Set(a)].join('/')).join(', ') + ' (scelto ' + giver.n + ')');
+  const vm = VOTE[id]; if (vm && Object.values(vm).filter(Boolean).some(v => v !== Object.values(vm).find(Boolean))) d.push('classi: ' + vtxt(vm));
+  if (RACE[id]) d.push('razze diverse da QuestieDB per la maggioranza delle fonti: ' + [...RACE[id]].join(', '));
   if (PRE[id]) d.push('quest prima scelte a mano: ' + PRE[id].join(', ') + ' (QuestieDB [' + x.pre.join(',') + '])');
   if (d.length) notes.push([id, x.n, d]);
   q[id] = e;
 }
-const out = { source: 'QuestieDB per Forever + Wowhead Forever (classi, mappa) + CMaNGOS classic-db; src/tools/classquests.js', made: new Date().toISOString().slice(0, 10), q, k: K };
+const out = { source: 'QuestieDB per Forever + Wowhead Forever + Polestar forever-db + guide Forever (RestedXP, WoW-Pro, APR, Polestar) + CMaNGOS classic-db; src/tools/classquests.js', made: new Date().toISOString().slice(0, 10), q, k: K,
+  ra: Object.fromEntries(Object.entries(RACE).map(([id, v]) => [id, [...v].filter(x => x.endsWith(' sì')).map(x => x.split(' ')[0])]).filter(([, v]) => v.length)) }; // ra: razze che la maggioranza aggiunge a QuestieDB (per addon-test)
 fs.writeFileSync(path.join(ROOT, 'src/data/classquests.json'), JSON.stringify(out) + '\n');
 // --- documento delle fonti
 const CN = { warrior: 'Warrior', paladin: 'Paladin', hunter: 'Hunter', rogue: 'Rogue', priest: 'Priest', shaman: 'Shaman', mage: 'Mage', warlock: 'Warlock', druid: 'Druid' };
 let md = '# Quest di classe: fonti e controlli\n\nGenerato da `node src/tools/classquests.js <cartella>` il ' + out.made + ' (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).\n\n';
-md += '## Fonti\n\n- **QuestieDB per Forever** (repo `Questie/QuestieDB`, dati del client di Forever più tracce raccolte in gioco): elenco, razze, catene (`preQuestSingle`/`preQuestGroup`), chi dà la quest, XP registrata in Forever (`support/Forever/QuestXP/xpDB-traces.lua`), nomi spagnoli e francesi (`l10n/Forever`).\n';
+md += '## Fonti\n\nOgni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna decide da sola.\n\n';
+md += '- **QuestieDB per Forever** (repo `Questie/QuestieDB`, dati del client di Forever più tracce raccolte in gioco): elenco, classi, razze, catene (`preQuestSingle`/`preQuestGroup`), esclusive, chi dà la quest, nomi spagnoli e francesi (`l10n/Forever`).\n';
 md += '- **Wowhead Forever** (database di Forever): elenchi «Class-specific» per classe (`wowhead.com/forever/quests?filter=37;<classe>;0`) e quest giver della mappa del mondo.\n';
-md += '- **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): nome, livello, classi, razze, catena e chi dà la quest nel Classic. Serve solo come conferma: dove Forever è diverso vale Forever.\n\n';
-md += '## Regole\n\n- Una quest entra se **QuestieDB e Wowhead Forever** la danno alla classe; oppure se la classe la confermano **QuestieDB e il Classic** e la quest è stata consegnata in Forever (XP registrata da Questie); oppure se Wowhead Forever la dà alla classe, QuestieDB la ha senza classe e sta in mezzo a una catena già dentro.\n';
-md += '- Razze e fazione: da QuestieDB (Forever ha combinazioni razza-classe che il Classic non ha), con le stesse correzioni di `questinfo.js`. Senza razze, vale la fazione di chi dà la quest.\n';
+md += '- **Polestar forever-db** ' + PSVER + ' (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.\n';
+md += '- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, ' + (GV.files.rxp || 0) + ' file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, ' + (GV.files.wowpro || 0) + '), Azeroth Pilot Reloaded (`Routes/Forever`, ' + (GV.files.apr || 0) + '), Polestar (`guides/forever`, ' + (GV.files.polestar || 0) + ', con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.\n';
+md += '- **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.\n';
+md += '- Non lette: Guidelime (con TUGs e Sage), Dugi Guides e Joana’s (codice chiuso, non installati nella cartella AddOns del gioco), Follow The Arrow (senza file Forever).\n\n';
+md += '## Regole\n\n- **Classe.** Ogni fonte vota con le classi che dà alla quest (QuestieDB, Wowhead, Polestar forever-db, guida di Polestar, RestedXP, WoW-Pro, APR, Classic); chi non dà classi non vota. La quest entra per una classe se almeno **2 fonti di Forever** la danno a quella classe, almeno una è un database (QuestieDB, Wowhead o Polestar forever-db) e i voti a favore (Classic compreso) superano quelli contro. Una guida vota solo se la quest è in passi per 1 o 2 classi e mai in passi per tutti: le guide cambiano strada per classe, e un passo «solo Warlock» non fa di una quest di Westfall una quest di classe.\n';
+md += '- **Razze.** Votano QuestieDB, Polestar forever-db e le guide di Polestar (righe `only` con la razza); il Classic no, perché Forever ha combinazioni razza-classe nuove. Vince la maggioranza, a pari voti QuestieDB (con le correzioni di `questinfo.js`). Senza razze in nessuna fonte, vale la fazione di chi dà la quest.\n';
+md += '- **Catene.** Le quest prima sono quelle di QuestieDB più, come alternative, quelle del Classic e di Polestar (un passo che dà solo Polestar serve confermato da un’altra fonte). Fra le alternative vince quella della capitale della razza, poi quella che danno più fonti (QuestieDB, Classic, Polestar, guide che consegnano l’una e prendono l’altra nello stesso passo). Fra linee che si escludono (es. le Call of Earth delle razze dell’Orda) vince quella che le guide di Polestar e il Classic danno alla razza, poi quella coi passaggi confermati da più fonti.\n';
+md += '- **Chi la dà.** Il nome che più fonti danno fra QuestieDB, la mappa di Wowhead e Polestar; il Classic conta mezzo voto. A pari voti QuestieDB.\n';
 md += '- Fuori: raid (Zul’Gurub, Ahn’Qiraj e guerra di Silithus, Naxxramas, Atiesh), set dei dungeon 0.5, quest di profession, eventi, quest aperte a 3 classi o più, quest `<NYI>`.\n';
-md += '- Catene: ogni quest finale (che nessun’altra quest della classe richiede) con tutti i passi prima, dal primo all’ultimo. Tra quest alternative (`preQuestSingle`) una sola, quella per la razza.\n\n';
+md += '- Ogni quest finale (che nessun’altra quest della classe richiede) è una catena con tutti i passi prima, dal primo all’ultimo.\n\n';
 md += '## Catene per classe\n\n`f` = solo in Forever (non c’è nel Classic). Per razza: la pagina mostra solo quelle del personaggio.\n\n';
 for (const cls of Object.keys(CLS)) {
   const seen = new Map();
@@ -205,15 +247,15 @@ for (const cls of Object.keys(CLS)) {
   }
   md += '\n';
 }
-md += '## Differenze tra le fonti (quest nella pagina)\n\n';
+md += '## Differenze tra le fonti (quest nella pagina; vale la maggioranza)\n\n';
 for (const [id, n, d] of notes) md += '- ' + n + ' (' + id + '): ' + d.join('; ') + '\n';
-md += '\n## Catene interrotte per razza (razze di QuestieDB)\n\nDi solito è giusto (la quest dopo è di un’altra razza); con le combinazioni nuove di Forever (Skyborne, Undead Paladin, Human Hunter, Dwarf Shaman…) può essere un buco di QuestieDB: da verificare in gioco.\n\n';
+md += '\n## Catene interrotte per razza\n\nDi solito è giusto (la quest dopo è di un’altra razza); con le combinazioni nuove di Forever (Skyborne, Undead Paladin, Human Hunter, Dwarf Shaman…) può essere un buco di QuestieDB: da verificare in gioco.\n\n';
 for (const [k, v] of Object.entries(GAP).sort()) md += '- ' + k + ' — ' + [...new Set(v)].join(', ') + '\n';
-md += '\n## Da verificare (non nella pagina)\n\n';
-for (const [k, v] of Object.entries(OUT).filter(([, v]) => /^classe solo/.test(v)).sort()) md += '- ' + k + ': ' + v + '\n';
+md += '\n## Da verificare (non nella pagina)\n\nUn database di Forever dà la classe, ma non abbastanza fonti per la regola sopra.\n\n';
+for (const [k, v] of Object.entries(OUT).filter(([, v]) => /^classe data/.test(v)).sort()) md += '- ' + k + ': ' + v + '\n';
 md += '\n## Escluse di proposito\n\n';
-const ex = {}; for (const [k, v] of Object.entries(OUT)) if (!/^classe solo/.test(v)) (ex[v] = ex[v] || []).push(k.split(' ').slice(2).join(' '));
+const ex = {}; for (const [k, v] of Object.entries(OUT)) if (!/^classe data/.test(v)) (ex[v] = ex[v] || []).push(k.split(' ').slice(2).join(' '));
 for (const [v, a] of Object.entries(ex)) md += '- ' + v + ': ' + a.length + ' (' + [...new Set(a)].slice(0, 8).join(', ') + (new Set(a).size > 8 ? ', …' : '') + ')\n';
 fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/quest-classe-fonti.md'), md);
-console.log('quest', used.size, '· combinazioni', Object.keys(K).length, '· differenze', notes.length, '· da verificare', Object.values(OUT).filter(v => /^classe solo/.test(v)).length);
+console.log('quest', used.size, '· combinazioni', Object.keys(K).length, '· differenze', notes.length, '· da verificare', Object.values(OUT).filter(v => /^classe data/.test(v)).length);
