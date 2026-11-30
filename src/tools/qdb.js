@@ -83,7 +83,8 @@ console.log(Object.entries(out).map(([k, v]) => k + ' ' + v.length + (v.some(x =
     const st = arr(q[QK.startedBy]);
     all[id] = { n: q[QK.name], lv: q[QK.questLevel], rq: q[QK.requiredLevel], r: q[QK.requiredRaces] ?? null, c: q[QK.requiredClasses] ?? null, z: q[QK.zoneOrSort] ?? null,
       sp: q[QK.specialFlags] ?? null, fl: q[QK.questFlags] ?? null, by: arr(st[0]), ob: arr(st[1]).length, it: arr(st[2]).length, pre: [...arr(q[QK.preQuestSingle]), ...arr(q[QK.preQuestGroup])],
-      sk: q[QK.requiredSkill] ? 1 : 0, ex: arr(q[QK.exclusiveTo]).length, par: q[QK.parentQuest] || 0 }; }
+      sk: q[QK.requiredSkill] ? 1 : 0, ex: arr(q[QK.exclusiveTo]).length, par: q[QK.parentQuest] || 0,
+      ps: arr(q[QK.preQuestSingle]), pg: arr(q[QK.preQuestGroup]), x: arr(q[QK.exclusiveTo]) }; }
   fs.writeFileSync(D + 'qall.json', JSON.stringify(all));
   const np = {}; for (const [id, n] of Object.entries(N)) if (n && n[NK.name]) np[id] = [n[NK.name], npcZone(id), n[NK.friendlyToFaction] || ""];
   fs.writeFileSync(D + 'npc.json', JSON.stringify(np));

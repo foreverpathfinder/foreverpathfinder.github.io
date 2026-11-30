@@ -443,6 +443,32 @@ for _, s in ipairs(L4({ "Rotazione", "Spell", "Razza", "Consigli" }, { "Rotation
   local b = nav(s); check(b ~= nil, "sezione " .. s .. " della scheda Classe")
   b.scripts.OnClick(b); check(#shownTexts() >= 6, "sezione " .. s .. " con contenuto")
 end
+-- 1.10.33: Classe › Quest, le quest di classe del personaggio a catene come nella scheda Dungeon. La catena più lunga: fatto il
+-- secondo passo, conta fatto anche il primo (prossimo = il terzo); fatta l'ultima, la catena va tra le fatte. Al livello 1 le
+-- quest sopra il livello stanno in "Più avanti"
+do
+  local CQ, key = ForeverPathfinderClassQuests, "human-warrior" -- la guida mostrata qui (fp set human-warrior)
+  check(CQ and CQ.k[key] and #CQ.k[key] > 0, "quest di classe nei dati per " .. key)
+  local ch = CQ.k[key][1]
+  for _, c in ipairs(CQ.k[key]) do if #c > #ch then ch = c end end
+  check(#ch >= 3, "una catena di almeno 3 passi per " .. key)
+  local function nm(id) local e = CQ.q[id]; return e[lang] or e[1] end
+  local qb = nav(L4("Quest", "Quests", "Misiones", "Quêtes"))
+  check(qb ~= nil, "sezione Quest della scheda Classe")
+  local lv0 = LEVEL
+  LEVEL = 1; qb.scripts.OnClick(qb)
+  check(has(L4("Tutte le quest di classe", "All the class quests", "Todas las misiones de clase", "Toutes les quêtes de classe")), "Classe › Quest: introduzione")
+  check(has(L4("Più avanti", "Later on", "Más adelante", "Plus tard")), "Classe › Quest: al livello 1 le quest più alte stanno in Più avanti")
+  LEVEL = 60
+  for _, id in ipairs(ch) do QDONE[id] = nil end
+  QDONE[ch[2]] = true; qb.scripts.OnClick(qb)
+  local step = L4("passo 3 di ", "step 3 of ", "paso 3 de ", "étape 3 sur ") .. #ch
+  if #ch > 3 then check(has(step) and has(nm(ch[#ch])), "catena " .. nm(ch[#ch]) .. ": fatto il passo 2, il prossimo è il 3 (" .. step .. ")") end
+  QDONE[ch[#ch]] = true; qb.scripts.OnClick(qb)
+  check(not has(step) and has(L4("Fatte", "Done", "Hechas", "Faites")), "catena " .. nm(ch[#ch]) .. ": fatta l'ultima, è tra le fatte")
+  for _, id in ipairs(ch) do QDONE[id] = nil end
+  LEVEL = lv0
+end
 -- Dungeon (dalla 1.5): menu con i dungeon; un clic apre la scheda del dungeon. "Ingresso" apre la mappa del mondo sull'ingresso
 -- con il segnaposto; "Boss e loot" apre il dungeon in OneForAll; le quest con la prima della catena (Questie)
 nav(tabName("dungeon")).scripts.OnClick()

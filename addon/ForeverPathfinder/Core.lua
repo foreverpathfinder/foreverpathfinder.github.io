@@ -37,7 +37,10 @@ local TT = {
     talTitle = "Talent · %s", talLv = "Livello %d", talMine = "Il mio livello (%d)", talNow = "Al livello %d prendi: {%s} %d/%d", talNext = "Poi, al %d: %s",
     talFrom10 = "I talenti cominciano al livello 10: qui vedi cosa prenderai.", talDone = "Build completa: dopo il %d non ci sono altri punti.", talRespec = "Respec al %d: %s", resize = "Trascina per ingrandire o rimpicciolire la finestra", talWhy = "Perché questa build", talHide = "Nascondi",
     talTrees = "Passa sopra un talento per la descrizione; clic per andare al livello in cui si prende.", talOrder = "Ordine dei talenti (clic per andare a quel livello)",
-    cRot = "Rotazione", cSpells = "Spell", cRace = "Razza", cNotes = "Consigli", cRotPick = "Scegli la situazione (all'apertura quella del tuo livello):",
+    cRot = "Rotazione", cSpells = "Spell", cRace = "Razza", cNotes = "Consigli", cQuests = "Quest",
+    cqIntro = "Tutte le quest di classe del tuo personaggio. Le catene vanno dalla prima all'ultima quest; una quest conta fatta se l'hai consegnata o hai fatto un passo dopo.",
+    cqNone = "Nessuna quest di classe nei dati per il tuo personaggio.", cqLater = "Più avanti", cqLast = "ultima quest",
+    cRotPick = "Scegli la situazione (all'apertura quella del tuo livello):",
     cSpNow = "Da comprare e prossime", cSpAll = "Tutte", cSpNone = "Niente da comprare adesso: torna dal trainer tra qualche livello.", cBuy = "da comprare", cHave = "appresa",
     cSoon = "al liv. %d", cTal = "talent", cSpTip = "Passa sopra una spell per la descrizione.", cStats = "Stats e armi", cForever = "Novità di Forever",
     dgNone = "Nessun dungeon consigliato al liv. %d.", dgEntry = "Ingresso: %s", dgQuests = "Prima di entrare prendi:", dgClass = "(di classe)",
@@ -102,7 +105,10 @@ local TT = {
     talTitle = "Talents · %s", talLv = "Level %d", talMine = "My level (%d)", talNow = "At level %d take: {%s} %d/%d", talNext = "Then, at %d: %s",
     talFrom10 = "Talents start at level 10: here you see what you will take.", talDone = "Build complete: no more points after %d.", talRespec = "Respec at %d: %s", resize = "Drag to make the window bigger or smaller", talWhy = "Why this build", talHide = "Hide",
     talTrees = "Hover a talent for its description; click to go to the level where you take it.", talOrder = "Talent order (click to go to that level)",
-    cRot = "Rotation", cSpells = "Spells", cRace = "Race", cNotes = "Tips", cRotPick = "Pick the situation (it opens on your level):",
+    cRot = "Rotation", cSpells = "Spells", cRace = "Race", cNotes = "Tips", cQuests = "Quests",
+    cqIntro = "All the class quests for your character. Chains run from the first quest to the last; a quest counts as done if you turned it in or did a later step.",
+    cqNone = "No class quests in the data for your character.", cqLater = "Later on", cqLast = "last quest",
+    cRotPick = "Pick the situation (it opens on your level):",
     cSpNow = "To buy and next", cSpAll = "All", cSpNone = "Nothing to buy now: go back to the trainer in a few levels.", cBuy = "to buy", cHave = "learned",
     cSoon = "at lvl %d", cTal = "talent", cSpTip = "Hover a spell for its description.", cStats = "Stats and weapons", cForever = "New in Forever",
     dgNone = "No recommended dungeon at lvl %d.", dgEntry = "Entrance: %s", dgQuests = "Before going in, pick up:", dgClass = "(class)",
@@ -166,7 +172,10 @@ local TT = {
     talTitle = "Talentos · %s", talLv = "Nivel %d", talMine = "Mi nivel (%d)", talNow = "Al nivel %d coge: {%s} %d/%d", talNext = "Después, al %d: %s",
     talFrom10 = "Los talentos empiezan al nivel 10: aquí ves lo que cogerás.", talDone = "Build completa: no hay más puntos después del %d.", talRespec = "Respec al %d: %s", resize = "Arrastra para agrandar o achicar la ventana", talWhy = "Por qué esta build", talHide = "Ocultar",
     talTrees = "Pasa el ratón por un talento para ver su descripción; haz clic para ir al nivel en que lo coges.", talOrder = "Orden de los talentos (clic para ir a ese nivel)",
-    cRot = "Rotación", cSpells = "Hechizos", cRace = "Raza", cNotes = "Consejos", cRotPick = "Elige la situación (se abre en tu nivel):",
+    cRot = "Rotación", cSpells = "Hechizos", cRace = "Raza", cNotes = "Consejos", cQuests = "Misiones",
+    cqIntro = "Todas las misiones de clase de tu personaje. Las cadenas van de la primera misión a la última; una misión cuenta como hecha si la entregaste o hiciste un paso posterior.",
+    cqNone = "No hay misiones de clase en los datos para tu personaje.", cqLater = "Más adelante", cqLast = "última misión",
+    cRotPick = "Elige la situación (se abre en tu nivel):",
     cSpNow = "Para comprar y próximos", cSpAll = "Todos", cSpNone = "Nada que comprar ahora: vuelve al entrenador dentro de unos niveles.", cBuy = "comprar", cHave = "aprendido",
     cSoon = "al nv. %d", cTal = "talento", cSpTip = "Pasa el ratón por un hechizo para ver su descripción.", cStats = "Estadísticas y armas", cForever = "Novedades de Forever",
     dgNone = "Ninguna mazmorra recomendada al nv. %d.", dgEntry = "Entrada: %s", dgQuests = "Antes de entrar, coge:", dgClass = "(clase)",
@@ -230,7 +239,10 @@ local TT = {
     talTitle = "Talents · %s", talLv = "Niveau %d", talMine = "Mon niveau (%d)", talNow = "Au niveau %d prenez : {%s} %d/%d", talNext = "Puis, au %d : %s",
     talFrom10 = "Les talents commencent au niveau 10 : ici vous voyez ce que vous prendrez.", talDone = "Build terminé : plus de points après le %d.", talRespec = "Respec au %d : %s", resize = "Faites glisser pour agrandir ou réduire la fenêtre", talWhy = "Pourquoi ce build", talHide = "Masquer",
     talTrees = "Survolez un talent pour sa description ; cliquez pour aller au niveau où vous le prenez.", talOrder = "Ordre des talents (clic pour aller à ce niveau)",
-    cRot = "Rotation", cSpells = "Sorts", cRace = "Race", cNotes = "Conseils", cRotPick = "Choisissez la situation (elle s’ouvre sur votre niveau) :",
+    cRot = "Rotation", cSpells = "Sorts", cRace = "Race", cNotes = "Conseils", cQuests = "Quêtes",
+    cqIntro = "Toutes les quêtes de classe de votre personnage. Les chaînes vont de la première quête à la dernière ; une quête compte comme faite si vous l’avez rendue ou avez fait une étape suivante.",
+    cqNone = "Aucune quête de classe dans les données pour votre personnage.", cqLater = "Plus tard", cqLast = "dernière quête",
+    cRotPick = "Choisissez la situation (elle s’ouvre sur votre niveau) :",
     cSpNow = "À acheter et prochains", cSpAll = "Tous", cSpNone = "Rien à acheter maintenant : retournez voir le Trainer dans quelques niveaux.", cBuy = "à acheter", cHave = "appris",
     cSoon = "au niv. %d", cTal = "talent", cSpTip = "Survolez un sort pour sa description.", cStats = "Stats et armes", cForever = "Nouveautés de Forever",
     dgNone = "Aucun donjon conseillé au niv. %d.", dgEntry = "Entrée : %s", dgQuests = "Avant d’entrer, prenez :", dgClass = "(classe)",
@@ -554,8 +566,8 @@ local function qMap(name, id)
   return mapAt(p)
 end
 -- la scheda della quest nel Journey di Questie (scheda Cerca, per ID)
-local function qInfo(name)
-  local id = qPick(name)
+local function qInfo(name, qid)
+  local id = qid or qPick(name)
   if not id then return false end
   return pcall(function()
     local J = mod("QuestieJourney")
@@ -1251,7 +1263,7 @@ local function dgQState(name)
   local ch = fin and qChain(name)
   local nextI
   for i, s in ipairs(ch or {}) do if not nextI and not qDoneId(s[1]) then nextI = i end end
-  return { fin = fin, ch = ch, nextI = nextI, done = fin and qDoneId(fin) or false, locked = nextI ~= nil and nextI < #ch }
+  return { fin = fin, ch = ch, nextI = nextI, done = fin and qDoneId(fin) or false, locked = nextI ~= nil and nextI < #ch, log = inLog[name] }
 end
 local function toMap(id, nm)
   if not QZ() then say(T.qWait) elseif not qMap(nm, id) then say(T.qNoPoint:format(nm)) end
@@ -1264,10 +1276,11 @@ local function questRow(q, s)
   local right = 0
   if on("map") then
     mini("inv_misc_map_01", BW - PAD - 20, y, name, T.qMapTip, function() toMap(s.fin or nil, name) end)
-    mini("inv_misc_book_09", BW - PAD - 46, y, name, T.qInfoTip, function() if not (QZ() and qInfo(name)) then say(T.qWait) end end)
+    mini("inv_misc_book_09", BW - PAD - 46, y, name, T.qInfoTip, function() if not (QZ() and qInfo(name, s.qid)) then say(T.qWait) end end)
     right = 54
   end
-  local st = inLog[name] == "done" and "  |cff7fd4b0[" .. T.toTurn .. "]|r" or inLog[name] and "  |cff7fd4b0[" .. T.inLog .. "]|r" or ""
+  local lg = s.log
+  local st = lg == "done" and "  |cff7fd4b0[" .. T.toTurn .. "]|r" or lg and "  |cff7fd4b0[" .. T.inLog .. "]|r" or ""
   local from = q[2] and q[2] ~= "" and "   |cffa5a199" .. q[2] .. "|r" or ""
   local top = y
   local o = str(F.h3, "gold", name .. clsTag(q) .. st .. from, PAD, BW - 2 * PAD - right)
@@ -1279,12 +1292,13 @@ local function chainRow(q, s)
   local name, ch, n = q[1], s.ch, s.nextI
   local cur = ch[n]
   y = y - 10
-  if on("map") then mini("inv_misc_book_09", BW - PAD - 20, y, name, T.qInfoTip, function() if not (QZ() and qInfo(name)) then say(T.qWait) end end) end
+  if on("map") then mini("inv_misc_book_09", BW - PAD - 20, y, name, T.qInfoTip, function() if not (QZ() and qInfo(name, s.qid)) then say(T.qWait) end end) end
   local o = str(F.h3, "gold", name .. clsTag(q) .. "   |cff7fd4b0" .. T.dgStep:format(n, #ch) .. "|r", PAD, BW - 2 * PAD - 28); y = y - o:GetStringHeight() - 6
   V.dgOpen = V.dgOpen or {}
-  local open = V.dgOpen[name]
+  local key = s.key or name -- quest di classe: più catene con lo stesso nome finale (Call of Water)
+  local open = V.dgOpen[key]
   local top = y
-  local b = button(open and T.dgStepsHide or T.dgSteps, 0, y + 2, function() V.dgOpen[name] = not open; render() end); b.set(open and true or false)
+  local b = button(open and T.dgStepsHide or T.dgSteps, 0, y + 2, function() V.dgOpen[key] = not open; render() end); b.set(open and true or false)
   b:ClearAllPoints(); b:SetPoint("TOPLEFT", BW - PAD - b:GetWidth(), y + 2)
   local sw = math.min(34, math.floor((BW - 2 * PAD - b:GetWidth() - 12 - (#ch - 1) * 3) / #ch))
   for i = 1, #ch do box(i < n and "ok" or i == n and "gold" or "bd", 1, PAD + (i - 1) * (sw + 3), y - 9, sw, 5, true) end
@@ -1304,11 +1318,74 @@ local function chainRow(q, s)
   for i, x in ipairs(ch) do
     local tag = i < n and "|cff7fd4b0[" .. T.qDoneTag .. "]|r"
       or i == n and (st == "done" and "|cff7fd4b0[" .. T.toTurn .. "]|r" or st and "|cff7fd4b0[" .. T.inLog .. "]|r" or "|cfff1eee8[" .. T.dgNext .. "]|r")
-      or (i == #ch and "|cffa5a199[" .. T.dgThis .. "]|r") or ""
+      or (i == #ch and "|cffa5a199[" .. (s.last or T.dgThis) .. "]|r") or ""
     str(F.small, i == n and "gold" or "mu", tostring(i), PAD + 8, 24)
     local so = str(F.p, i < n and "mu" or "tx", x[2] .. (x[3] and "  |cffa5a199" .. x[3] .. "|r" or "") .. (tag ~= "" and "  " .. tag or ""), PAD + 34, BW - 2 * PAD - 34)
     y = y - math.max(so:GetStringHeight(), 14) - 5
   end
+end
+-- quest a gruppi (scheda Dungeon e Classe › Quest): G[i] = { { quest, stato }, … } con i titoli in ordine; i gruppi in flat
+-- (fatte, più avanti) in una riga sola con i nomi (e.label se c'è); le catene da sbloccare col riquadro "Adesso"
+local function questGroups(G, titles, flat)
+  local first = true
+  for gi, title in ipairs(titles) do
+    if #G[gi] > 0 then
+      if not first then y = y - 12 end
+      first = false
+      line("2", title .. "  " .. #G[gi])
+      if flat[gi] then
+        local names = {}
+        for i, e in ipairs(G[gi]) do names[i] = e.label or e[1][1] end
+        line("0", table.concat(names, "  ·  "))
+      else
+        for _, e in ipairs(G[gi]) do if e[2].locked then chainRow(e[1], e[2]) else questRow(e[1], e[2]) end end
+      end
+    end
+  end
+end
+-- Classe › Quest: le quest di classe del personaggio (ForeverPathfinderClassQuests, da classquests.js: ID controllati su QuestieDB,
+-- Wowhead Forever e Classic), ognuna una catena di ID dal primo passo all'ultimo, con le stesse righe della scheda Dungeon.
+-- Una quest conta fatta se è consegnata, se lo è una sua esclusiva (x) o se lo è un passo dopo nella catena.
+function V.cqState(ch)
+  local CQ = ForeverPathfinderClassQuests.q
+  local function done(id)
+    if qDoneId(id) then return true end
+    for _, x in ipairs(CQ[id] and CQ[id].x or {}) do if qDoneId(x) then return true end end
+    return false
+  end
+  local last = 0
+  for i, id in ipairs(ch) do if done(id) then last = i end end
+  local steps = {}
+  for i, id in ipairs(ch) do
+    local e = CQ[id] or { "#" .. id, 0, "", "" }
+    local by, z = e[LANG .. "By"] or e[3], e[LANG .. "Z"] or e[4]
+    by, z = by ~= "" and by or nil, z ~= "" and z or nil
+    steps[i] = { id, e[LANG] or e[1], by and (z and by .. ", " .. z or by) or z, by, z, lv = e[2], rq = e.rq or e[2] }
+  end
+  local n = last < #ch and last + 1 or nil
+  local fin = ch[#ch]
+  return { fin = fin, qid = fin, ch = steps, nextI = n, done = last == #ch, locked = #ch > 1 and n ~= nil and n < #ch,
+    log = n and idLog[ch[n]], key = table.concat(ch, ","), last = T.cqLast }
+end
+function V.drawClassQuests(k)
+  local list = ForeverPathfinderClassQuests and ForeverPathfinderClassQuests.k[k]
+  cardOpen(); y = y - 12
+  if not (list and list[1]) then line("0", T.cqNone); cardClose(); return end
+  line("0", T.cqIntro)
+  y = y - 6
+  -- nel registro, da sbloccare, da prendere (fino al tuo livello), più avanti (passo da fare sopra il tuo livello), fatte
+  local G, me = { {}, {}, {}, {}, {} }, UnitLevel("player")
+  for _, ch in ipairs(list) do
+    local st = V.cqState(ch)
+    local cur = st.ch[st.nextI or #ch]
+    local q = { st.ch[#ch][2], cur.lv .. (cur[3] and "  ·  " .. cur[3] or "") }
+    local gi = st.done and 5 or st.log and (st.locked and 2 or 1) or cur.rq > me and 4 or st.locked and 2 or 3
+    local e = { q, st }
+    if gi == 4 then e.label = "|cffe0a074" .. cur.lv .. "|r " .. q[1] end
+    G[gi][#G[gi] + 1] = e
+  end
+  questGroups(G, { T.dgGLog, T.dgGLock, T.dgGTake, T.cqLater, T.dgGDone }, { [4] = true, [5] = true })
+  cardClose()
 end
 -- riga del menu: pulsante del dungeon (pallino verderame = nuovo in Forever: Barlow non ha la stella), livelli e giudizio; nel riquadro "adatti al tuo livello" anche
 -- quante quest hai e se serve una chiave, sulla stessa riga
@@ -1555,26 +1632,13 @@ function drawDungeons(g)
   if sec == "q" then
     -- quest a gruppi: nel registro, da sbloccare (con passi prima: riquadro "Adesso"), da prendere subito, fatte (una riga)
     if #qs == 0 then line("0", T.dgNoQ) end
-    local G, first = { {}, {}, {}, {} }, true
+    local G = { {}, {}, {}, {} }
     for _, q in ipairs(qs) do
       local st = dgQState(q[1])
-      local gi = st.done and 4 or st.locked and 2 or inLog[q[1]] and 1 or 3
+      local gi = st.done and 4 or st.locked and 2 or st.log and 1 or 3
       G[gi][#G[gi] + 1] = { q, st }
     end
-    for gi, title in ipairs({ T.dgGLog, T.dgGLock, T.dgGTake, T.dgGDone }) do
-      if #G[gi] > 0 then
-        if not first then y = y - 12 end
-        first = false
-        line("2", title .. "  " .. #G[gi])
-        if gi == 4 then
-          local names = {}
-          for i, e in ipairs(G[gi]) do names[i] = e[1][1] end
-          line("0", table.concat(names, "  ·  "))
-        else
-          for _, e in ipairs(G[gi]) do if gi == 2 then chainRow(e[1], e[2]) else questRow(e[1], e[2]) end end
-        end
-      end
-    end
+    questGroups(G, { T.dgGLog, T.dgGLock, T.dgGTake, T.dgGDone }, { [4] = true })
   elseif sec == "b" then
     -- boss in ordine, ognuno con i consigli che lo nominano in grassetto
     line("2", T.dgBoss)
@@ -1812,7 +1876,7 @@ function V.drawClass(g, k, v)
   local CD, me = clsData()[cls] or {}, UnitLevel("player")
   V.clsSec = V.clsSec or 1
   cardOpen(); y = y - 12
-  flow({ T.cRot, T.cSpells, T.cRace, T.cNotes }, V.clsSec, function(i) V.clsSec = i; render(true) end)
+  flow({ T.cRot, T.cSpells, T.cRace, T.cNotes, T.cQuests }, V.clsSec, function(i) V.clsSec = i; render(true) end)
   y = y + 18
   cardClose()
   if V.clsSec == 1 then
@@ -1868,6 +1932,8 @@ function V.drawClass(g, k, v)
     end
     if not any then line("0", T.cSpNone) end
     cardClose()
+  elseif V.clsSec == 5 then
+    V.drawClassQuests(k)
   elseif V.clsSec == 3 then
     local RC = (clsData()._races or {})[race] or {}
     cardOpen(); y = y - 12
