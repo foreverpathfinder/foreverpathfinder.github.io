@@ -113,15 +113,20 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  // quest con lo stesso nome (Encrypted Letter: lettera del Rogue al 1 e un'altra al 34): contano quelle entro 10 livelli dalla voce, se ce ne sono
  let ENM={},FWD={};const EnN=n=>ENM[n]||n,Fw=n=>FWD[n]||n;
  const doable=(n,lv)=>{n=EnN(n);if(!CUR||!QI[n])return true;const near=QI[n].filter(e=>Math.abs(e[3]-lv)<=10),E=near.length?near:QI[n];return E.some(e=>(!e[0]||e[0]===CUR.side)&&bit(e[1],CUR.race)&&bit(e[2],CUR.cls))};
- const questsOf=t=>{const o=questsAll(t);o.q=o.q.filter(n=>doable(n,t[0]));if(o.any&&o.q.length===1)o.any=false;return o};
+ // "★ In alternativa, Mount Hyjal: …" (milestone 58–59, in ogni lingua): le quest dopo il segno sono l'altra strada, alt = quante
+ // vengono prima. L'addon spunta la voce quando uno dei due gruppi è consegnato tutto (prima le chiedeva tutte)
+ const ALT=/★\s*(In alternativa|Or|O|Ou)\b/;
+ const altOf=t=>{const at=t[2].search(ALT),b=new Set();let pos=0;if(at>=0)for(const x of t[4]){const i=t[2].indexOf(x,pos);if(i>=0){pos=i+x.length;if(i>at)b.add(x)}}return b};
+ const questsOf=t=>{const o=questsAll(t),b=altOf(t);o.q=o.q.filter(n=>doable(n,t[0]));if(o.any&&o.q.length===1)o.any=false;
+  const A=o.q.filter(n=>!b.has(n)),B=o.q.filter(n=>b.has(n));if(A.length&&B.length){o.q=A.concat(B);o.alt=A.length}return o};
  const questsAll=t=>{const plain=clean(t[2]).replace(/^\^[^^]*\^/,''),m=plain.match(/^(?:Lettera di classe|Class letter|Carta de clase|Lettre de classe)\s?:\s*([^,.]+)/);
   if(m)return {q:[...new Set(QL.filter(x=>x[2]===EnN(m[1].trim())&&x[1]==='1'&&LETTER.test(x[0])).map(x=>Fw(x[0])))],any:true};
   const q=[...new Set(t[4].filter(x=>QN.has(EnN(x))))];if(q.length||/^(Trainer|Prima di partire|Before you leave|Antes de salir|Avant de partir)/.test(plain))return {q};
   if(!qc.has(plain))qc.set(plain,QLONG.map(Fw).filter(n=>plain.includes(n)));return {q:qc.get(plain).slice()}};
  // la stessa frase può avere segnaposti diversi per razza (es. "Trainer: Fireball…": Northshire per l'Human, Anvilmar per lo Gnome):
  // allora prende un altro numero dell'elenco, con lo stesso testo, perché l'addon legge i collegamenti per numero
- const ext=new Map(),sig=new Map(),Tk=t=>{const pins=t[3].map(p=>{const w=where(p[0],p[1]);return w&&[w[0],w[1].toFixed(4),w[2].toFixed(4),clean(p[2]),w[3]]}).filter(Boolean),{q,any}=questsOf(t);
-  const e=(pins.length||q.length)?{pins,q,any}:null,k=clean(t[2])+'\x00'+JSON.stringify(e);if(sig.has(k))return sig.get(k);
+ const ext=new Map(),sig=new Map(),Tk=t=>{const pins=t[3].map(p=>{const w=where(p[0],p[1]);return w&&[w[0],w[1].toFixed(4),w[2].toFixed(4),clean(p[2]),w[3]]}).filter(Boolean),{q,any,alt}=questsOf(t);
+  const e=(pins.length||q.length)?{pins,q,any,alt}:null,k=clean(t[2])+'\x00'+JSON.stringify(e);if(sig.has(k))return sig.get(k);
   let i=P(t[2]);if(ext.has(i)){pool.push(clean(t[2]));i=pool.length}ext.set(i,e);sig.set(k,i);return i};
  const CM=JSON.parse(fs.readFileSync(path.join(ROOT,'src/data/common.json'),'utf8'));
  let s='-- generato da src/tools/addon.js: non modificare a mano\nForeverPathfinderConst = { maxLevel = '+CM.maxLevel+', talentStart = '+CM.talentStart+' }\nForeverPathfinderData = {\n';
@@ -144,7 +149,7 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  for(const l of LL)s+=' '+l+' = {\n'+pagesL[l].map(x=>'  '+lua(x)+',').join('\n')+'\n },\n';
  // collegamenti delle voci (numero del testo): p = segnaposti { continente, x, y, nome }, q = quest da consegnare
  s+='}\nForeverPathfinderLinks = {\n';
- for(const l of LL)s+=' '+l+' = {\n'+links[l].map(([i,e])=>'  ['+i+'] = { p = { '+e.pins.map(p=>'{ '+lua(p[0])+', '+p[1]+', '+p[2]+', '+lua(p[3])+zf(p[4])+' }').join(', ')+' }, q = { '+e.q.map(lua).join(', ')+' }'+(e.any?', any = true':'')+' },').join('\n')+'\n },\n';
+ for(const l of LL)s+=' '+l+' = {\n'+links[l].map(([i,e])=>'  ['+i+'] = { p = { '+e.pins.map(p=>'{ '+lua(p[0])+', '+p[1]+', '+p[2]+', '+lua(p[3])+zf(p[4])+' }').join(', ')+' }, q = { '+e.q.map(lua).join(', ')+' }'+(e.any?', any = true':'')+(e.alt?', alt = '+e.alt:'')+' },').join('\n')+'\n },\n';
  // dungeon: { nome, min, max, giudizio go/opt/skip, livello ideale, perché, ingresso, {quest, dove}, {quest di classe, classe, dove},
  //   catena della chiave, {boss}, {consigli}, dove si trova, nota, nuovo (true/false) }; grassetto tra { } (l'addon lo colora)
  const tx=x=>lua(clean(String(x).replace(/<[^>]+>/g,''))),txb=x=>lua(clean(String(x).replace(/<b>/g,'{').replace(/<\/b>/g,'}').replace(/<[^>]+>/g,'')));

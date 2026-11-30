@@ -320,8 +320,9 @@ for (const [L, suf, nome] of LANGS) {
   DATA.map.dg.forEach((d, i) => { const l = ALL.map.dg[i][6]; if (l) d[6] = l in T ? T[l] : (miss.add(l), l); }); // k = chiave della scheda Dungeon, non un testo
   // D.en: nome tradotto → inglese, per le chiavi dei dati scritte in inglese (dungeon e boss: EN() in engine.js); anche i nomi dei dungeon tradotti nei testi
   if (L !== 'en') {
+    // nomi con le virgolette (Kim'jael's "Missing" Equipment): nel JSON sono scritte \", si cercano così
     const js = JSON.stringify(ALL), st = s => s.replace(/[★✔🟡]/g, '').trim();
-    DATA.en = Object.fromEntries(Object.entries(NM).filter(([e]) => js.includes(e)).map(([e, l]) => [l, e]));
+    DATA.en = Object.fromEntries(Object.entries(NM).filter(([e]) => js.includes(JSON.stringify(e).slice(1, -1))).map(([e, l]) => [l, e]));
     for (const d of Object.values(factions).flatMap(f => f.dungeons).concat(map.dg)) if (!(d[0] in NM) && d[0] in T && T[d[0]] !== d[0]) DATA.en[st(T[d[0]])] = st(d[0]);
   }
   let tpl = TPL, eng = ENG;

@@ -53,7 +53,9 @@ const D = path.join(ROOT, 'src/data'), SP = new Set();
 for (const f of fs.readdirSync(path.join(D, 'classes'))) { const c = JSON.parse(rd(path.join(D, 'classes', f))); for (const s of (c.spells || []).concat(c.talentSpells || [])) SP.add(s[1]); }
 for (const f of fs.readdirSync(path.join(D, 'talents'))) for (const t of JSON.parse(rd(path.join(D, 'talents', f))).trees || []) { SP.add(t.name); for (const n of Object.values(t.nodes || {})) SP.add(n.name); }
 for (const [L, m] of Object.entries(out)) {
-  const keep = Object.fromEntries(Object.keys(m).filter(e => e.length > 3 && !SP.has(e) && used(e)).sort().map(e => [e, m[e]]));
+  // spazio non separabile dei nomi francesi («Bigobox 827», « : ») → spazio normale, come nei testi tradotti: se no sito e addon
+  // non riconoscono il nome (l'addon non collegava la quest alla voce e non la spuntava)
+  const keep = Object.fromEntries(Object.keys(m).filter(e => e.length > 3 && !SP.has(e) && used(e)).sort().map(e => [e, m[e].replace(/[  ]/g, ' ')]));
   fs.writeFileSync(path.join(ROOT, 'src/i18n/names-' + L + '.json'), JSON.stringify(keep, null, 1) + '\n');
   console.log('names-' + L + '.json', Object.keys(keep).length, 'nomi (su', Object.keys(m).length + ')');
 }
