@@ -469,6 +469,7 @@ local function scanLog()
       title, _, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
     end
     if title and not isHeader then
+      title = title:gsub("\194\160", " ") -- come in turnedIn
       inLog[title] = (isComplete == 1 or isComplete == true) and "done" or "log"
       if questID then idTitle[questID] = title; idLog[questID] = inLog[title] end
     end
@@ -2323,11 +2324,22 @@ local function stagePins()
   for _, t in ipairs(v._tasks) do
     local L = t[2] == ch and LINKS[t[4]]
     if L then for _, p in ipairs(L.p) do
-      local id = p[4] .. p[2]
-      if not seen[id] then
-        seen[id] = true
-        local pq = pinQuests(p[4], L.q)
-        out[#out + 1] = { p[1], p[2], p[3], p[4], t[1], z = p.z, q = L.q, done = C.done[k .. ":" .. t[5]], sub = pq[1] and table.concat(pq, ", ") or nil }
+      -- fatto: la voce spuntata, o tutte le quest che questo NPC dà o ritira consegnate (le altre della voce possono mancare:
+      -- prima il segnaposto restava pieno, con il "!", finché non finivi tutta la voce)
+      local pq = pinQuests(p[4], L.q)
+      local d = C.done[k .. ":" .. t[5]] or false
+      if not d and pq[1] then
+        d = true
+        for _, q in ipairs(pq) do d = d and (C.turned[q] or qDone(q)) and true or false end
+      end
+      local id, q, sub = p[4] .. p[2], pq[1] and pq or L.q, pq[1] and table.concat(pq, ", ") or nil
+      local o = seen[id]
+      if o then -- stesso NPC in più voci della tappa: fatto solo se lo è in tutte, con le quest della prima voce ancora da fare
+        if o.done and not d then o.q, o.sub, o[5] = q, sub, t[1] end
+        o.done = o.done and d
+      else
+        out[#out + 1] = { p[1], p[2], p[3], p[4], t[1], z = p.z, q = q, done = d, sub = sub }
+        seen[id] = out[#out]
       end
     end end
   end
@@ -2779,11 +2791,15 @@ local function tick(quiet)
     if not C.done[k .. ":" .. t[5]] then
       local all, sp = false, on("trainer") and trainerList(t[3])
       if on("quests") and L and L.q[1] then
-        all = not L.any -- any: una sola basta (lettere di classe: ognuno fa solo la sua)
-        for _, q in ipairs(L.q) do
-          local d = C.turned[q] or qDone(q)
-          if L.any then all = all or d else all = all and d end
+        -- any: una sola basta (lettere di classe: ognuno fa solo la sua). alt = n: le prime n quest o le altre ("★ In alternativa,
+        -- Mount Hyjal: …" delle milestone 58–59): basta finire uno dei due gruppi
+        local one, a, b = false, true, L.alt ~= nil
+        for i, q in ipairs(L.q) do
+          local d = (C.turned[q] or qDone(q)) and true or false
+          one = one or d
+          if L.alt and i > L.alt then b = b and d else a = a and d end
         end
+        if L.any then all = one else all = a or b end
       elseif sp and sp[1] then
         all = true
         for _, s in ipairs(sp) do all = all and known(s, bk) end
@@ -2807,7 +2823,7 @@ end
 local function turnedIn(questID)
   local title = idTitle[questID] or (C_QuestLog and C_QuestLog.GetQuestInfo and C_QuestLog.GetQuestInfo(questID))
   if not title then return end
-  C.turned[title] = true
+  C.turned[(title:gsub("\194\160", " "))] = true -- spazio non separabile dei titoli francesi: la guida ha lo spazio normale
   tick()
 end
 
@@ -2953,7 +2969,7 @@ f:RegisterEvent("PLAYER_LOGIN")
 f:RegisterEvent("PLAYER_LEVEL_UP")
 f:RegisterEvent("CHARACTER_POINTS_CHANGED")
 for _, e in ipairs({ "TRAIT_CONFIG_UPDATED", "TRAIT_NODE_CHANGED", "PLAYER_TALENT_UPDATE" }) do pcall(f.RegisterEvent, f, e) end
-for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "TRAINER_SHOW", "SPELLS_CHANGED", "TAXIMAP_OPENED", "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL", "BAG_UPDATE_DELAYED" }) do pcall(f.RegisterEvent, f, e) end
+for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_REMOVED", "TRAINER_SHOW", "SPELLS_CHANGED", "TAXIMAP_OPENED", "SKILL_LINES_CHANGED", "CHAT_MSG_SKILL", "BAG_UPDATE_DELAYED" }) do pcall(f.RegisterEvent, f, e) end
 f:SetScript("OnEvent", function(_, event, arg1)
   if event == "ADDON_LOADED" then
     if arg1 ~= ADDON then hookBlizzard(); return end
@@ -2992,6 +3008,17 @@ f:SetScript("OnEvent", function(_, event, arg1)
     end
   elseif event == "QUEST_TURNED_IN" then
     turnedIn(arg1)
+  elseif event == "QUEST_REMOVED" then
+    -- Forever manda QUEST_TURNED_IN anche un minuto dopo, o mai (lo dice Questie, QuestEventHandler.lua); il server segna la quest
+    -- fatta entro QUEST_REMOVED: dopo un secondo, se è fatta è stata consegnata (se no, abbandonata). Come fa Questie
+    if not (C and arg1 and C_Timer and C_Timer.After) then return end
+    C_Timer.After(1, function()
+      if not qDoneId(arg1) then return end
+      turnedIn(arg1)
+      if f:IsShown() then render() end
+      drawMapPins()
+    end)
+    return
   elseif event == "SPELLS_CHANGED" then
     if not C then return end
     BOOK = nil; tick(true)

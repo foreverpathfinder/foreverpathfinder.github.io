@@ -1,5 +1,6 @@
-### 1.10.28
+### 1.10.29
 
-- Groundwork for the 30–60 update: the game rules the guide relies on (max level, first talent level) now come from the guide data instead of being written into the addon.
-- Dungeon tips are matched to their boss when the guide is built, the same in every language: in Spanish and French the Sneed tip in The Deadmines now sits under its boss as in English.
-- /fp dungeon lists class quests with the same rules as the Dungeon tab.
+- Guide items now tick themselves even when the game does not send the "quest turned in" event: WoW Forever sometimes sends it a minute late or not at all, so the addon now also checks a second after a quest leaves your log.
+- The level 58–59 milestones with "Or Mount Hyjal" tick when you finish either the Plaguelands quests or the Mount Hyjal ones, instead of waiting for both.
+- Map waypoints fade as soon as that NPC's quests are turned in, instead of staying bright with the "!" until every quest of the item was done.
+- Spanish and French: some quest names did not match the game's names (spacing, capital letters), so those items never ticked. Fixed.

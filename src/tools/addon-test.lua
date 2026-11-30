@@ -350,6 +350,37 @@ ForeverPathfinderChar.done["human-warrior:" .. ltask[5]] = nil; f.scripts.OnEven
 check(not ForeverPathfinderChar.done["human-warrior:" .. ltask[5]], "lettera di classe non consegnata: voce da spuntare")
 QDONE[QID("Simple Letter")] = true; f.scripts.OnEvent(f, "SPELLS_CHANGED")
 check(ForeverPathfinderChar.done["human-warrior:" .. ltask[5]] == true, "lettera di classe consegnata: voce spuntata")
+-- 1.10.29: Forever a volte non manda QUEST_TURNED_IN; QUEST_REMOVED c'è sempre e il server segna la quest fatta: dopo 1 s la voce si spunta
+-- (una quest abbandonata, non segnata, no)
+do
+  local rtask
+  for _, t in ipairs(hv._tasks) do local l = L[t[4]]; if l and #l.q == 1 and not l.any and not ForeverPathfinderChar.done["human-warrior:" .. t[5]] then rtask = t; break end end
+  check(rtask ~= nil, "una voce con una quest sola, da spuntare")
+  local timers, flagged = {}, {}
+  C_Timer = { After = function(_, fn) timers[#timers + 1] = fn end }
+  C_QuestLog.IsQuestFlaggedCompleted = function(id) return flagged[id] == true end
+  local function run() local t = timers; timers = {}; for _, fn in ipairs(t) do fn() end end
+  QUESTLOG = { { L[rtask[4]].q[1], 123456, true } }; f.scripts.OnEvent(f, "QUEST_LOG_UPDATE")
+  QUESTLOG = {}; f.scripts.OnEvent(f, "QUEST_REMOVED", 123456); run()
+  check(not ForeverPathfinderChar.done["human-warrior:" .. rtask[5]], "quest abbandonata (non segnata fatta): voce non spuntata")
+  flagged[123456] = true; f.scripts.OnEvent(f, "QUEST_REMOVED", 123456); run()
+  check(ForeverPathfinderChar.done["human-warrior:" .. rtask[5]] == true, "quest consegnata senza QUEST_TURNED_IN: voce spuntata da QUEST_REMOVED")
+  C_Timer, C_QuestLog.IsQuestFlaggedCompleted = nil, nil
+end
+-- milestone 58–59 «★ In alternativa, Mount Hyjal: …» (alt = n): basta il secondo gruppo di quest, non servono tutte
+do
+  local atask
+  for _, t in ipairs(hv._tasks) do if L[t[4]] and L[t[4]].alt then atask = t; break end end
+  check(atask ~= nil, "una milestone con l'alternativa Mount Hyjal")
+  local l, key = L[atask[4]], "human-warrior:" .. atask[5]
+  ForeverPathfinderChar.done[key] = nil
+  QDONE[QID(ENNAMES and ENNAMES[l.q[1]] or l.q[1])] = true -- solo una del primo gruppo
+  f.scripts.OnEvent(f, "SPELLS_CHANGED")
+  check(not ForeverPathfinderChar.done[key], "alternativa: una quest del primo gruppo non basta")
+  for i = l.alt + 1, #l.q do QDONE[QID(ENNAMES and ENNAMES[l.q[i]] or l.q[i])] = true end
+  f.scripts.OnEvent(f, "SPELLS_CHANGED")
+  check(ForeverPathfinderChar.done[key] == true, "alternativa: le quest di Mount Hyjal bastano per la milestone")
+end
 -- segnaposto di una voce: sulla zona del gioco (uiMapID da ForeverPathfinderZoneMaps), non dai bordi del continente di Wowhead
 LEVEL = 1; f.shown = false; fp("")
 local pinB = find(function(o) return o.kind == "Button" and rawget(o, "fn") and o.shown and o.tip2 == L4("Mostra sulla mappa e sulla minimappa", "Show on the map and the minimap", "Ver en el mapa y en el minimapa", "Voir sur la carte et la minicarte") end)
@@ -461,6 +492,35 @@ do
   local mc = stPin(N("Marshal McBride")); local mq = mc.p.sub; mc.scripts.OnClick(mc)
   check(said(mq .. (lang == "fr" and " : " or ": ") .. N("Marshal McBride")), "riga in chat con quest e NPC del segnaposto")
   WorldMapFrame.scripts.OnShow(); hotPin().scripts.OnClick(hotPin())
+end
+-- 1.10.29: segnaposto "fatto" (sbiadito) quando le quest di quell'NPC sono consegnate, anche se la voce aspetta quelle di un altro NPC
+do
+  local tk
+  for _, t in ipairs(hv._tasks) do if t[2] == 1 and not ForeverPathfinderChar.done["human-warrior:" .. t[5]] then tk = t; break end end
+  check(tk ~= nil, "una voce da fare nella prima tappa")
+  local old, mc = L[tk[4]], nil
+  for _, l in pairs(L) do for _, p in ipairs(l.p) do if p[4] == N("Marshal McBride") then mc = p end end end
+  check(mc ~= nil, "segnaposto di Marshal McBride nei dati")
+  local other = { mc[1], mc[2] + 0.01, mc[3], N("Sam Sarsaparilla"), z = mc.z }
+  L[tk[4]] = { p = { mc, other }, q = { N("Simple Letter"), N("Wolves Across the Border") } }
+  QDONE[QID("Simple Letter")] = true; QDONE[QID("Wolves Across the Border")] = nil; ForeverPathfinderChar.turned[N("Wolves Across the Border")] = nil
+  WorldMapFrame.shown = true; WorldMapFrame.scripts.OnShow()
+  local function pin(n) return find(function(o) return o.kind == "Button" and rawget(o, "p") and o.shown and o.p[4] == n and o.p[2] == (n == N("Marshal McBride") and mc[2] or other[2]) end) end
+  check(pin(N("Marshal McBride")) and pin(N("Marshal McBride")).p.done and pin(N("Sam Sarsaparilla")) and not pin(N("Sam Sarsaparilla")).p.done,
+    "segnaposto sbiadito per l'NPC con la quest consegnata, pieno per l'altro")
+  -- lo stesso NPC in una voce dopo, con una quest da fare: segnaposto pieno, con le quest di quella voce (non quelle già consegnate)
+  local tk2
+  for _, t in ipairs(hv._tasks) do if t[2] == 1 and t ~= tk and not ForeverPathfinderChar.done["human-warrior:" .. t[5]] and tk2 == nil and t[4] ~= tk[4] then
+    local after = false; for _, u in ipairs(hv._tasks) do if u == tk then after = true elseif u == t then break end end
+    if after then tk2 = t end end end
+  check(tk2 ~= nil, "un'altra voce da fare nella prima tappa, dopo")
+  local old2 = L[tk2[4]]
+  L[tk2[4]] = { p = { mc }, q = { N("Wolves Across the Border") } }
+  WorldMapFrame.scripts.OnShow()
+  local m2 = pin(N("Marshal McBride"))
+  check(m2 and not m2.p.done and m2.p.sub == nil and m2.p.q[1] == N("Wolves Across the Border"), "stesso NPC in due voci: pieno, con le quest della voce ancora da fare")
+  L[tk2[4]] = old2
+  L[tk[4]] = old
 end
 -- dalla 1.6 anche tutti i trainer della classe (con il nome dell'NPC nel tooltip)
 check(find(function(o) return o.kind == "Button" and rawget(o, "p") and o.p.who and o.shown end) ~= nil, "trainer della classe sulla mappa del mondo")
