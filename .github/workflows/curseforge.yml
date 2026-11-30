@@ -1,13 +1,18 @@
-# Carica ForeverPathfinder.zip (già costruito e committato) su CurseForge quando cambia la versione nel .toc, o a mano
-# (Actions → CurseForge → Run workflow). Serve il secret FOREVER_PATHFINDER (token API di CurseForge) (https://authors.curseforge.com/#/settings/api-tokens).
-# Changelog: addon/changelog.md (le note della versione nuova, in inglese). Un tag cf/v<versione> evita di caricare due volte.
+# Carica ForeverPathfinder.zip (già costruito e committato su main) su CurseForge. Solo a mano, a lotti di 2–3 modifiche
+# (decisione dell'utente del 30 nov): `gh workflow run curseforge.yml` (o Actions → CurseForge → Run workflow).
+# Serve il secret FOREVER_PATHFINDER (token API di CurseForge) (https://authors.curseforge.com/#/settings/api-tokens).
+# Versione: quella del .toc. Changelog: addon/changelog.md (in inglese, versioni nuove in cima); si caricano le sezioni
+# fino all'ultima versione già caricata, esclusa. Un tag cf/v<versione> evita di caricare due volte.
 # Tipo di file: beta (richiesta dell'utente del 14 nov: su CurseForge si carica in beta, non in release).
 name: CurseForge
 on:
-  push:
-    branches: [main]
-    paths: [addon/ForeverPathfinder/ForeverPathfinder.toc]
   workflow_dispatch:
+    inputs:
+      tipo:
+        description: Tipo di file su CurseForge
+        type: choice
+        options: [beta, release]
+        default: beta
 permissions:
   contents: write
 env:
@@ -31,10 +36,13 @@ jobs:
           [ "$VER" = "$ZIPVER" ] || { echo "::error::lo zip è la $ZIPVER, il .toc la $VER: rifai node src/tools/addon.js"; exit 1; }
           TAG="cf/v$VER"
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then echo "$TAG già caricata, niente da fare"; exit 0; fi
+          LAST=$(git tag -l 'cf/v*' --sort=-v:refname | head -1 | sed 's#^cf/v##')
+          awk -v last="### $LAST" '{sub(/[[:cntrl:]]$/, "")} $0 == last {exit} {print}' addon/changelog.md > changelog-lotto.md
+          echo "ultima caricata: ${LAST:-nessuna}"; cat changelog-lotto.md
           GV=$(curl -sf -H "X-Api-Token: $CF_API_TOKEN" https://wow.curseforge.com/api/game/versions | jq -c --arg n "$GAME_VERSION" '[.[] | select(.name == $n) | .id][:1]')
           [ "$GV" != "[]" ] || { echo "::error::CurseForge non conosce la versione di gioco $GAME_VERSION"; exit 1; }
-          jq -n --arg v "$VER" --rawfile c addon/changelog.md --argjson gv "$GV" '{
-            displayName: ("Forever Pathfinder " + $v), changelog: $c, changelogType: "markdown", releaseType: "beta", gameVersions: $gv,
+          jq -n --arg v "$VER" --rawfile c changelog-lotto.md --arg t "${{ inputs.tipo }}" --argjson gv "$GV" '{
+            displayName: ("Forever Pathfinder " + $v), changelog: $c, changelogType: "markdown", releaseType: $t, gameVersions: $gv,
             relations: { projects: [
               { slug: "questie", type: "requiredDependency" },
               { slug: "maputils", type: "optionalDependency" },
