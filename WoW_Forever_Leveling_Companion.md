@@ -1,4 +1,4 @@
-# Forever Pathfinder – WoW: Forever leveling 1–60 (v41)
+# Forever Pathfinder – WoW: Forever leveling 1–60 (v42)
 
 > Aggiornato: **30 novembre 2026**. Riepilogo della pagina `WoW_Forever_Leveling_Companion.html` (aprila per mappa, calcolatore talent e planner per livello).
 > Lancio: undefined. Legenda: ✔ confermato · 🟡 fonte singola · ★ novità di Forever.
@@ -414,16 +414,30 @@ Protection (one-hand + shield) è la spec da solo più consigliata: Mobalytics h
 | 22–27 | Ashenvale | Splintertree Post | Splintertree Post e Zoram'gar; Blackfathom Deeps dal 24. Ashenvale 19–30 sulla mappa. |
 | 27–30 | Thousand Needles / Barrens | Freewind Post | Oppure avanzi dei Barrens e seconda visita a Stonetalon (24–27). |
 | 30–33 | Desolace | Shadowprey Village | Quest di Shadowprey Village e Kodo Graveyard di livello 31–36 (Questie). |
-| 33–36 | Stranglethorn Vale | Grom'gol Base Camp | Grom'gol e Nesingwary's Expedition: quest di livello 30–36 (Questie). |
-| 36–38 | Stranglethorn Vale | Grom'gol Base Camp | Quest di Grom'gol di livello 36–38; a 38 Report to Rog'mar. |
-| 38–41 | Riverglades ★ | Rog'mar | Zona nuova di Forever (36–44, meglio dal 40 secondo wowforever.be): quest di Rog'mar di livello 36–40. |
-| 41–44 | Riverglades ★ | Bolder'ok / Powderfuse Port | Sunnyglade, Bolder'ok, Powderfuse Port e Twilight's Shroud (quest 40–46); Krol'dok Stronghold 40–45. |
-| 44–47 | Tanaris | Gadgetzan | Quest di Gadgetzan e Steamwheedle Port di livello 43–47 (Questie); Zul'Farrak 44–54. |
-| 47–50 | Feralas | Camp Mojache | Quest di Camp Mojache di livello 42–52 (Questie). Alternativa: The Hinterlands da Revantusk Village (41–49). |
-| 50–53 | Un'Goro Crater | Marshal's Refuge | Quest di Marshal's Refuge di livello 50–56 (Questie); The Shaper's Terrace usa i cristalli di Un'Goro. |
-| 53–55 | Felwood | Bloodvenom Post / Emerald Sanctuary | Quest di Bloodvenom Post ed Emerald Sanctuary di livello 51–59 (Questie). |
-| 55–57 | Winterspring | Everlook | Quest di Everlook e Frostfire Hot Springs di livello 52–60 (Questie). |
-| 57–60 | Western / Eastern Plaguelands | The Bulwark / Light's Hope Chapel | Quest di The Bulwark e Light's Hope Chapel di livello 50–58 (Questie). Alternativa: Burning Steppes da Flame Crest (50–59). |
+| 33–34 | Thousand Needles | Mirage Raceway | 10 quest di APR e Polestar, liv. 30–37. |
+| 34–35 | Desolace | Shadowprey Village | 13 quest di APR e Polestar, liv. 31–38. |
+| 35–37 | Stranglethorn Vale | Grom'gol Base Camp | 15 quest di APR e Polestar, liv. 30–38. |
+| 37–38 | Swamp of Sorrows | Stonard | 4 quest di APR e Polestar, liv. 35–39. |
+| 38–38 | Dustwallow Marsh | Brackenwall Village | 13 quest di APR e Polestar, liv. 35–37. |
+| 38–39 | Alterac Mountains / Arathi Highlands | Hammerfall | 13 quest di APR e Polestar, liv. 33–40. |
+| 39–40 | Badlands | Kargath | 10 quest di APR e Polestar, liv. 37–40. |
+| 40–42 | Riverglades ★ | Rog'mar | 41 quest di APR e Polestar, liv. 36–43. |
+| 42–42 | Stranglethorn Vale | Grom'gol Base Camp | 5 quest di APR e Polestar, liv. 40–45. |
+| 42–43 | Tanaris | Gadgetzan | 13 quest di APR e Polestar, liv. 37–46. |
+| 43–44 | Riverglades ★ | Bolder'ok | 20 quest di APR e Polestar, liv. 40–45. |
+| 44–45 | Feralas | Camp Mojache | 18 quest di APR e Polestar, liv. 42–48. |
+| 45–46 | Stranglethorn Vale | Booty Bay | 15 quest di APR e Polestar, liv. 41–46. |
+| 46–48 | Tanaris | Gadgetzan | 12 quest di APR e Polestar, liv. 46–50. |
+| 48–49 | The Hinterlands | Revantusk Village | 18 quest di APR e Polestar, liv. 44–50. |
+| 49–50 | Feralas | Camp Mojache | 13 quest di APR e Polestar, liv. 45–52. |
+| 50–51 | Blasted Lands | Dreadmaul Hold | 5 quest di APR e Polestar, liv. 50–50. |
+| 51–52 | Searing Gorge | Thorium Point | 21 quest di APR e Polestar, liv. 45–54. |
+| 52–53 | Azshara | Valormok | 11 quest di APR e Polestar, liv. 47–53. |
+| 53–54 | Felwood | Emerald Sanctuary | 9 quest di APR e Polestar, liv. 48–55. |
+| 54–55 | Un'Goro Crater | Marshal's Refuge | 18 quest di APR e Polestar, liv. 51–55. |
+| 55–56 | Felwood / Winterspring | Everlook | 16 quest di APR e Polestar, liv. 52–59. |
+| 56–58 | Western / Eastern Plaguelands | The Bulwark | 32 quest di APR e Polestar, liv. 52–60. |
+| 58–60 | Winterspring / Silithus | Cenarion Hold | 24 quest di APR e Polestar, liv. 54–60. |
 | 60–60 | Mount Hyjal ★ | Elderwild | Zona nuova (mostri 54–60): 33 quest di livello 56–60 viste nel gioco (Questie), dopo le Plaguelands o al loro posto. |
 
 ### Mulgore (Tauren)
@@ -439,16 +453,30 @@ Protection (one-hand + shield) è la spec da solo più consigliata: Mobalytics h
 | 22–27 | Ashenvale | Splintertree Post | Come Orc e Troll. |
 | 27–30 | Thousand Needles / Barrens | Freewind Post | Con Thunder Bluff → Freewind Post (flight). |
 | 30–33 | Desolace | Shadowprey Village | Quest di Shadowprey Village e Kodo Graveyard di livello 31–36 (Questie). |
-| 33–36 | Stranglethorn Vale | Grom'gol Base Camp | Grom'gol e Nesingwary's Expedition: quest di livello 30–36 (Questie). |
-| 36–38 | Stranglethorn Vale | Grom'gol Base Camp | Quest di Grom'gol di livello 36–38; a 38 Report to Rog'mar. |
-| 38–41 | Riverglades ★ | Rog'mar | Zona nuova di Forever (36–44, meglio dal 40 secondo wowforever.be): quest di Rog'mar di livello 36–40. |
-| 41–44 | Riverglades ★ | Bolder'ok / Powderfuse Port | Sunnyglade, Bolder'ok, Powderfuse Port e Twilight's Shroud (quest 40–46); Krol'dok Stronghold 40–45. |
-| 44–47 | Tanaris | Gadgetzan | Quest di Gadgetzan e Steamwheedle Port di livello 43–47 (Questie); Zul'Farrak 44–54. |
-| 47–50 | Feralas | Camp Mojache | Quest di Camp Mojache di livello 42–52 (Questie). Alternativa: The Hinterlands da Revantusk Village (41–49). |
-| 50–53 | Un'Goro Crater | Marshal's Refuge | Quest di Marshal's Refuge di livello 50–56 (Questie); The Shaper's Terrace usa i cristalli di Un'Goro. |
-| 53–55 | Felwood | Bloodvenom Post / Emerald Sanctuary | Quest di Bloodvenom Post ed Emerald Sanctuary di livello 51–59 (Questie). |
-| 55–57 | Winterspring | Everlook | Quest di Everlook e Frostfire Hot Springs di livello 52–60 (Questie). |
-| 57–60 | Western / Eastern Plaguelands | The Bulwark / Light's Hope Chapel | Quest di The Bulwark e Light's Hope Chapel di livello 50–58 (Questie). Alternativa: Burning Steppes da Flame Crest (50–59). |
+| 33–34 | Thousand Needles | Mirage Raceway | 10 quest di APR e Polestar, liv. 30–37. |
+| 34–35 | Desolace | Shadowprey Village | 13 quest di APR e Polestar, liv. 31–38. |
+| 35–37 | Stranglethorn Vale | Grom'gol Base Camp | 15 quest di APR e Polestar, liv. 30–38. |
+| 37–38 | Swamp of Sorrows | Stonard | 4 quest di APR e Polestar, liv. 35–39. |
+| 38–38 | Dustwallow Marsh | Brackenwall Village | 13 quest di APR e Polestar, liv. 35–37. |
+| 38–39 | Alterac Mountains / Arathi Highlands | Hammerfall | 13 quest di APR e Polestar, liv. 33–40. |
+| 39–40 | Badlands | Kargath | 10 quest di APR e Polestar, liv. 37–40. |
+| 40–42 | Riverglades ★ | Rog'mar | 41 quest di APR e Polestar, liv. 36–43. |
+| 42–42 | Stranglethorn Vale | Grom'gol Base Camp | 5 quest di APR e Polestar, liv. 40–45. |
+| 42–43 | Tanaris | Gadgetzan | 13 quest di APR e Polestar, liv. 37–46. |
+| 43–44 | Riverglades ★ | Bolder'ok | 20 quest di APR e Polestar, liv. 40–45. |
+| 44–45 | Feralas | Camp Mojache | 18 quest di APR e Polestar, liv. 42–48. |
+| 45–46 | Stranglethorn Vale | Booty Bay | 15 quest di APR e Polestar, liv. 41–46. |
+| 46–48 | Tanaris | Gadgetzan | 12 quest di APR e Polestar, liv. 46–50. |
+| 48–49 | The Hinterlands | Revantusk Village | 18 quest di APR e Polestar, liv. 44–50. |
+| 49–50 | Feralas | Camp Mojache | 13 quest di APR e Polestar, liv. 45–52. |
+| 50–51 | Blasted Lands | Dreadmaul Hold | 5 quest di APR e Polestar, liv. 50–50. |
+| 51–52 | Searing Gorge | Thorium Point | 21 quest di APR e Polestar, liv. 45–54. |
+| 52–53 | Azshara | Valormok | 11 quest di APR e Polestar, liv. 47–53. |
+| 53–54 | Felwood | Emerald Sanctuary | 9 quest di APR e Polestar, liv. 48–55. |
+| 54–55 | Un'Goro Crater | Marshal's Refuge | 18 quest di APR e Polestar, liv. 51–55. |
+| 55–56 | Felwood / Winterspring | Everlook | 16 quest di APR e Polestar, liv. 52–59. |
+| 56–58 | Western / Eastern Plaguelands | The Bulwark | 32 quest di APR e Polestar, liv. 52–60. |
+| 58–60 | Winterspring / Silithus | Cenarion Hold | 24 quest di APR e Polestar, liv. 54–60. |
 | 60–60 | Mount Hyjal ★ | Elderwild | Zona nuova (mostri 54–60): 33 quest di livello 56–60 viste nel gioco (Questie), dopo le Plaguelands o al loro posto. |
 
 ### Tirisfal Glades (Undead)
@@ -462,16 +490,30 @@ Protection (one-hand + shield) è la spec da solo più consigliata: Mobalytics h
 | 21–27 | Silverpine Forest | The Sepulcher | Ritorno per elite lasciate (The Weaver, Beren's Peril) e Shadowfang Keep (22–30). |
 | 26–30 | Tirisfal / Alterac | Tarren Mill | Scarlet Monastery Graveyard (SM 26–45) o City of Dalaran (28–33, Alterac Mountains 16.7 68.8). Arathi Highlands dal 30. |
 | 30–33 | Hillsbrad Foothills / Arathi Highlands | Tarren Mill / Hammerfall | Quest di Tarren Mill e Hammerfall di livello 30–34 (Questie). |
-| 33–36 | Stranglethorn Vale | Grom'gol Base Camp | Grom'gol e Nesingwary's Expedition: quest di livello 30–36 (Questie). |
-| 36–38 | Stranglethorn Vale | Grom'gol Base Camp | Quest di Grom'gol di livello 36–38; a 38 Report to Rog'mar. |
-| 38–41 | Riverglades ★ | Rog'mar | Zona nuova di Forever (36–44, meglio dal 40 secondo wowforever.be): quest di Rog'mar di livello 36–40. |
-| 41–44 | Riverglades ★ | Bolder'ok / Powderfuse Port | Sunnyglade, Bolder'ok, Powderfuse Port e Twilight's Shroud (quest 40–46); Krol'dok Stronghold 40–45. |
-| 44–47 | Tanaris | Gadgetzan | Quest di Gadgetzan e Steamwheedle Port di livello 43–47 (Questie); Zul'Farrak 44–54. |
-| 47–50 | Feralas | Camp Mojache | Quest di Camp Mojache di livello 42–52 (Questie). Alternativa: The Hinterlands da Revantusk Village (41–49). |
-| 50–53 | Un'Goro Crater | Marshal's Refuge | Quest di Marshal's Refuge di livello 50–56 (Questie); The Shaper's Terrace usa i cristalli di Un'Goro. |
-| 53–55 | Felwood | Bloodvenom Post / Emerald Sanctuary | Quest di Bloodvenom Post ed Emerald Sanctuary di livello 51–59 (Questie). |
-| 55–57 | Winterspring | Everlook | Quest di Everlook e Frostfire Hot Springs di livello 52–60 (Questie). |
-| 57–60 | Western / Eastern Plaguelands | The Bulwark / Light's Hope Chapel | Quest di The Bulwark e Light's Hope Chapel di livello 50–58 (Questie). Alternativa: Burning Steppes da Flame Crest (50–59). |
+| 33–34 | Thousand Needles | Mirage Raceway | 10 quest di APR e Polestar, liv. 30–37. |
+| 34–35 | Desolace | Shadowprey Village | 13 quest di APR e Polestar, liv. 31–38. |
+| 35–37 | Stranglethorn Vale | Grom'gol Base Camp | 15 quest di APR e Polestar, liv. 30–38. |
+| 37–38 | Swamp of Sorrows | Stonard | 4 quest di APR e Polestar, liv. 35–39. |
+| 38–38 | Dustwallow Marsh | Brackenwall Village | 13 quest di APR e Polestar, liv. 35–37. |
+| 38–39 | Alterac Mountains / Arathi Highlands | Hammerfall | 13 quest di APR e Polestar, liv. 33–40. |
+| 39–40 | Badlands | Kargath | 10 quest di APR e Polestar, liv. 37–40. |
+| 40–42 | Riverglades ★ | Rog'mar | 41 quest di APR e Polestar, liv. 36–43. |
+| 42–42 | Stranglethorn Vale | Grom'gol Base Camp | 5 quest di APR e Polestar, liv. 40–45. |
+| 42–43 | Tanaris | Gadgetzan | 13 quest di APR e Polestar, liv. 37–46. |
+| 43–44 | Riverglades ★ | Bolder'ok | 20 quest di APR e Polestar, liv. 40–45. |
+| 44–45 | Feralas | Camp Mojache | 18 quest di APR e Polestar, liv. 42–48. |
+| 45–46 | Stranglethorn Vale | Booty Bay | 15 quest di APR e Polestar, liv. 41–46. |
+| 46–48 | Tanaris | Gadgetzan | 12 quest di APR e Polestar, liv. 46–50. |
+| 48–49 | The Hinterlands | Revantusk Village | 18 quest di APR e Polestar, liv. 44–50. |
+| 49–50 | Feralas | Camp Mojache | 13 quest di APR e Polestar, liv. 45–52. |
+| 50–51 | Blasted Lands | Dreadmaul Hold | 5 quest di APR e Polestar, liv. 50–50. |
+| 51–52 | Searing Gorge | Thorium Point | 21 quest di APR e Polestar, liv. 45–54. |
+| 52–53 | Azshara | Valormok | 11 quest di APR e Polestar, liv. 47–53. |
+| 53–54 | Felwood | Emerald Sanctuary | 9 quest di APR e Polestar, liv. 48–55. |
+| 54–55 | Un'Goro Crater | Marshal's Refuge | 18 quest di APR e Polestar, liv. 51–55. |
+| 55–56 | Felwood / Winterspring | Everlook | 16 quest di APR e Polestar, liv. 52–59. |
+| 56–58 | Western / Eastern Plaguelands | The Bulwark | 32 quest di APR e Polestar, liv. 52–60. |
+| 58–60 | Winterspring / Silithus | Cenarion Hold | 24 quest di APR e Polestar, liv. 54–60. |
 | 60–60 | Mount Hyjal ★ | Elderwild | Zona nuova (mostri 54–60): 33 quest di livello 56–60 viste nel gioco (Questie), dopo le Plaguelands o al loro posto. |
 
 ### Zephras Isle (Skyborne Windshaper)
@@ -487,16 +529,30 @@ Protection (one-hand + shield) è la spec da solo più consigliata: Mobalytics h
 | 22–27 | Ashenvale | Splintertree Post | Come le altre razze Kalimdor. |
 | 27–30 | Thousand Needles / Barrens | Freewind Post | Fine rotta. |
 | 30–33 | Desolace | Shadowprey Village | Quest di Shadowprey Village e Kodo Graveyard di livello 31–36 (Questie). |
-| 33–36 | Stranglethorn Vale | Grom'gol Base Camp | Grom'gol e Nesingwary's Expedition: quest di livello 30–36 (Questie). |
-| 36–38 | Stranglethorn Vale | Grom'gol Base Camp | Quest di Grom'gol di livello 36–38; a 38 Report to Rog'mar. |
-| 38–41 | Riverglades ★ | Rog'mar | Zona nuova di Forever (36–44, meglio dal 40 secondo wowforever.be): quest di Rog'mar di livello 36–40. |
-| 41–44 | Riverglades ★ | Bolder'ok / Powderfuse Port | Sunnyglade, Bolder'ok, Powderfuse Port e Twilight's Shroud (quest 40–46); Krol'dok Stronghold 40–45. |
-| 44–47 | Tanaris | Gadgetzan | Quest di Gadgetzan e Steamwheedle Port di livello 43–47 (Questie); Zul'Farrak 44–54. |
-| 47–50 | Feralas | Camp Mojache | Quest di Camp Mojache di livello 42–52 (Questie). Alternativa: The Hinterlands da Revantusk Village (41–49). |
-| 50–53 | Un'Goro Crater | Marshal's Refuge | Quest di Marshal's Refuge di livello 50–56 (Questie); The Shaper's Terrace usa i cristalli di Un'Goro. |
-| 53–55 | Felwood | Bloodvenom Post / Emerald Sanctuary | Quest di Bloodvenom Post ed Emerald Sanctuary di livello 51–59 (Questie). |
-| 55–57 | Winterspring | Everlook | Quest di Everlook e Frostfire Hot Springs di livello 52–60 (Questie). |
-| 57–60 | Western / Eastern Plaguelands | The Bulwark / Light's Hope Chapel | Quest di The Bulwark e Light's Hope Chapel di livello 50–58 (Questie). Alternativa: Burning Steppes da Flame Crest (50–59). |
+| 33–34 | Thousand Needles | Mirage Raceway | 10 quest di APR e Polestar, liv. 30–37. |
+| 34–35 | Desolace | Shadowprey Village | 13 quest di APR e Polestar, liv. 31–38. |
+| 35–37 | Stranglethorn Vale | Grom'gol Base Camp | 15 quest di APR e Polestar, liv. 30–38. |
+| 37–38 | Swamp of Sorrows | Stonard | 4 quest di APR e Polestar, liv. 35–39. |
+| 38–38 | Dustwallow Marsh | Brackenwall Village | 13 quest di APR e Polestar, liv. 35–37. |
+| 38–39 | Alterac Mountains / Arathi Highlands | Hammerfall | 13 quest di APR e Polestar, liv. 33–40. |
+| 39–40 | Badlands | Kargath | 10 quest di APR e Polestar, liv. 37–40. |
+| 40–42 | Riverglades ★ | Rog'mar | 41 quest di APR e Polestar, liv. 36–43. |
+| 42–42 | Stranglethorn Vale | Grom'gol Base Camp | 5 quest di APR e Polestar, liv. 40–45. |
+| 42–43 | Tanaris | Gadgetzan | 13 quest di APR e Polestar, liv. 37–46. |
+| 43–44 | Riverglades ★ | Bolder'ok | 20 quest di APR e Polestar, liv. 40–45. |
+| 44–45 | Feralas | Camp Mojache | 18 quest di APR e Polestar, liv. 42–48. |
+| 45–46 | Stranglethorn Vale | Booty Bay | 15 quest di APR e Polestar, liv. 41–46. |
+| 46–48 | Tanaris | Gadgetzan | 12 quest di APR e Polestar, liv. 46–50. |
+| 48–49 | The Hinterlands | Revantusk Village | 18 quest di APR e Polestar, liv. 44–50. |
+| 49–50 | Feralas | Camp Mojache | 13 quest di APR e Polestar, liv. 45–52. |
+| 50–51 | Blasted Lands | Dreadmaul Hold | 5 quest di APR e Polestar, liv. 50–50. |
+| 51–52 | Searing Gorge | Thorium Point | 21 quest di APR e Polestar, liv. 45–54. |
+| 52–53 | Azshara | Valormok | 11 quest di APR e Polestar, liv. 47–53. |
+| 53–54 | Felwood | Emerald Sanctuary | 9 quest di APR e Polestar, liv. 48–55. |
+| 54–55 | Un'Goro Crater | Marshal's Refuge | 18 quest di APR e Polestar, liv. 51–55. |
+| 55–56 | Felwood / Winterspring | Everlook | 16 quest di APR e Polestar, liv. 52–59. |
+| 56–58 | Western / Eastern Plaguelands | The Bulwark | 32 quest di APR e Polestar, liv. 52–60. |
+| 58–60 | Winterspring / Silithus | Cenarion Hold | 24 quest di APR e Polestar, liv. 54–60. |
 | 60–60 | Mount Hyjal ★ | Elderwild | Zona nuova (mostri 54–60): 33 quest di livello 56–60 viste nel gioco (Questie), dopo le Plaguelands o al loro posto. |
 
 ## Fonti principali
