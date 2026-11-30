@@ -1,4 +1,4 @@
-// node src/tools/build.js → ../WoW_Forever_Leveling_Companion.html (un solo file, funziona offline salvo immagini/mappa)
+// node src/tools/build.js → ../WoW_Forever_Leveling_Companion(_EN|_ES|_FR).html, più ../data/ (classi, rotte e nodi caricati a parte)
 // Unisce src/data/* nel template, risolve i nomi (talent → chiavi del client, città/NPC → coordinate) e segnala gli errori.
 const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..'), DATA = path.join(SRC, 'data'), OUT = path.join(SRC, '../WoW_Forever_Leveling_Companion.html');
@@ -7,7 +7,7 @@ const dir = d => fs.readdirSync(path.join(DATA, d)).filter(f => f.endsWith('.jso
 const warn = [], W = m => warn.push(m);
 const common = J(path.join(DATA, 'common.json')), WM = J(path.join(DATA, 'worldmap.json')).continents;
 const COLORS = { warrior: '#C69B6D', paladin: '#F48CBA', hunter: '#AAD372', rogue: '#FFF468', priest: '#FFFFFF', shaman: '#0070DD', mage: '#3FC7EB', warlock: '#8788EE', druid: '#FF7C0A' };
-const MAXL = common.maxLevel;
+const MAXL = common.maxLevel, T0 = common.talentStart; // livello massimo e primo talento (common.json)
 // Tutte le coordinate diventano globali (tela del mondo di Wowhead): i 3 continenti stanno sulla stessa mappa.
 for (const M of Object.values(WM)) {
   const g = (a, i) => { a[i] += M.ox; a[i + 1] += M.oy; };
@@ -86,18 +86,18 @@ for (const [k, cl] of dir('classes')) {
   // nomi dei talent (1 per livello dal 10) → chiavi del client; l'albero della spec = quello con più punti fino al livello massimo
   function resolve(names, ctx) {
     const cnt = [0, 0, 0];
-    names.slice(0, MAXL - 9).forEach(nm => { const c = byName[String(nm).toLowerCase()]; if (c) cnt[c[0].ti]++; });
+    names.slice(0, MAXL - T0 + 1).forEach(nm => { const c = byName[String(nm).toLowerCase()]; if (c) cnt[c[0].ti]++; });
     const treeIndex = cnt.indexOf(Math.max(...cnt)), build = [], ranks = {};
     names.forEach((nm, i) => {
       const c = byName[String(nm).toLowerCase()];
-      if (!c) return W(`${ctx}: talent "${nm}" (liv. ${10 + i}) non esiste nel client`);
+      if (!c) return W(`${ctx}: talent "${nm}" (liv. ${T0 + i}) non esiste nel client`);
       const t = c.find(x => x.ti === treeIndex) || c[0];
       ranks[t.key] = (ranks[t.key] || 0) + 1;
-      if (ranks[t.key] > t.n.max) W(`${ctx}: "${nm}" oltre il rank massimo al liv. ${10 + i}`);
+      if (ranks[t.key] > t.n.max) W(`${ctx}: "${nm}" oltre il rank massimo al liv. ${T0 + i}`);
       const spent = build.filter(b => b.split('/')[0] === t.key.split('/')[0]).length;
-      if (spent < t.n.needs) W(`${ctx}: "${nm}" al liv. ${10 + i} richiede ${t.n.needs} punti nell'albero (ne hai ${spent})`);
+      if (spent < t.n.needs) W(`${ctx}: "${nm}" al liv. ${T0 + i} richiede ${t.n.needs} punti nell'albero (ne hai ${spent})`);
       const rq = t.n.req && wf.trees[t.ti].nodes[t.n.req], rk = t.key.split('/')[0] + '/' + t.n.req;
-      if (rq && (ranks[rk] || 0) < rq.max) W(`${ctx}: "${nm}" al liv. ${10 + i} richiede ${rq.name} ${rq.max}/${rq.max} (ne hai ${ranks[rk] || 0})`);
+      if (rq && (ranks[rk] || 0) < rq.max) W(`${ctx}: "${nm}" al liv. ${T0 + i} richiede ${rq.name} ${rq.max}/${rq.max} (ne hai ${ranks[rk] || 0})`);
       used[t.key] = [t.n.name, t.n.icon, t.n.max, t.n.rmax, t.n.flag];
       build.push(t.key);
     });
@@ -116,8 +116,8 @@ for (const [k, cl] of dir('classes')) {
     // altrimenti ogni talento attivo (con costo o cooldown nei dati del client) senza descrizione
     if (i && fin.length) {
       const first = {}, cat = {};
-      o.build.forEach((key, j) => { if (!o.respec || 10 + j < o.respec.at) first[key] = first[key] || 10 + j; });
-      if (o.respec) o.respec.build.forEach((key, j) => { if (!(key in first)) first[key] = Math.max(o.respec.at, 10 + j); });
+      o.build.forEach((key, j) => { if (!o.respec || T0 + j < o.respec.at) first[key] = first[key] || T0 + j; });
+      if (o.respec) o.respec.build.forEach((key, j) => { if (!(key in first)) first[key] = Math.max(o.respec.at, T0 + j); });
       (cl.talentSpells || []).forEach(x => { cat[String(x[1]).replace(/ \(.*$/, "").toLowerCase()] = x; });
       o.talentSpells = Object.entries(first).map(([key, lv]) => {
         const [tk, nk] = key.split('/'), n = wf.trees.find(t => t.key === tk).nodes[nk], c = cat[n.name.toLowerCase()];
@@ -126,7 +126,7 @@ for (const [k, cl] of dir('classes')) {
         return c ? [lv, label, c[2], c[3]] : [lv, label, n.icon, ''];
       }).filter(Boolean).sort((a, b) => a[0] - b[0]);
     }
-    if (i && fin.length && fin.length < MAXL - 9) W(`${k} build ${o.id}: ordine corto (${fin.length} punti)`);
+    if (i && fin.length && fin.length < MAXL - T0 + 1) W(`${k} build ${o.id}: ordine corto (${fin.length} punti)`);
     return o;
   });
   talents[k] = { trees: wf.trees.map(t => [t.key, t.name, Object.entries(t.nodes).sort((a, b) => a[1].index - b[1].index).map(e => e[0])]), n: used,
@@ -135,9 +135,9 @@ for (const [k, cl] of dir('classes')) {
   const src = s => Array.isArray(s) ? s : [s.name + (s.author && !s.name.includes(s.author) ? ' (' + s.author + ')' : ''), s.url, [s.date, s.signal].filter(Boolean).join(' · '), s.used];
   const chips = (cl.chips || cl.talentSpells.filter(x => x[0] <= MAXL && !/non in build/i.test(x[1])).slice(0, 2).map(x => [x[2], x[1].replace(/ \(talent\)/i, '') + ' al ' + x[0]]));
   const races = {}; Object.entries(cl.races || {}).forEach(([rk, v]) => { const n = rk.toLowerCase().replace(/[^a-z_]/g, '').replace(/^skyborne_?(alliance|a)$/, 'skyborne_a').replace(/^skyborne_?(horde|h)$/, 'skyborne_h'); if (n === 'skyborne') { races.skyborne_a = races.skyborne_h = v; } else races[n] = v; });
-  classes[k] = Object.assign({}, cl, { build, treeIndex, builds, color: cl.color || COLORS[k], chips, sources: cl.sources.map(src), milestones: normMs(cl.milestones, 0, k), talentSpells: cl.talentSpells || [], rotNotes: cl.rotNotes || [], alternatives: cl.alternatives || [], compare: cl.compare || [], races, camp: (cl.camp || []).filter(c => !/non trovat/i.test(c[0])) });
+  classes[k] = Object.assign({}, cl, { build, treeIndex, builds, color: cl.color || COLORS[k], chips, sources: cl.sources.map(src), milestones: normMs(cl.milestones, 0, k), talentSpells: cl.talentSpells || [], nib: (cl.talentSpells || []).flatMap((x, i) => /non in build/i.test(x[1]) ? [i] : []), rotNotes: cl.rotNotes || [], alternatives: cl.alternatives || [], compare: cl.compare || [], races, camp: (cl.camp || []).filter(c => !/non trovat/i.test(c[0])) });
   ['buildSource', 'doubts', 'class'].forEach(x => delete classes[k][x]);
-  if (build.length < MAXL - 9) W(`${k}: build corta (${build.length} punti)`);
+  if (build.length < MAXL - T0 + 1) W(`${k}: build corta (${build.length} punti)`);
 }
 
 /* ---- luoghi: nome → [continente, x, y] ---- */
@@ -215,6 +215,14 @@ if (TF) {
 }
 const profs = opt('profs.json'), alts = opt('alts.json'), dungeons = opt('dungeons.json');
 if (dungeons) delete dungeons._;
+// M14: il comportamento viene dai dati, non dal testo tradotto. tb = per ogni consiglio il boss (indice in b) che nomina in grassetto,
+// calcolato qui sui nomi inglesi (ogni boss prende il primo consiglio libero), -1 = «In generale»; il giudizio v serve per ogni fazione
+if (dungeons) {
+  const ap = s => s.replace(/’/g, "'");
+  for (const x of Object.values(dungeons.dungeons)) { const T = x.t || []; x.tb = T.map(() => -1);
+    (x.b || []).forEach((b, bi) => { const n = ap(b.replace(/\s*\(.*$/, '')), i = T.findIndex((t, j) => x.tb[j] < 0 && (ap(t).includes('<b>' + n) || n.startsWith('Sneed') && t.includes('<b>Sneed</b>'))); if (i > -1) x.tb[i] = bi; }); }
+  for (const [f, F] of Object.entries(factions)) F.dungeons.forEach(d => { const x = dungeons.dungeons[d[0].replace(/[★✔🟡]/g, '').trim().replace(/^The /, '').toLowerCase()]; if (!x || !x.v || !x.v[f]) W(`dungeon ${d[0]}: manca il giudizio v.${f} in dungeons.json`); });
+}
 // punto in mappa per ogni quest dei dungeon: chi la dà (NPC della mappa) o, se non c'è, la zona citata; "dentro il dungeon" usa l'ingresso
 if (dungeons) { const ZN = Object.values(WM).flatMap(M => M.zones);
   for (const x of Object.values(dungeons.dungeons)) { x.qp = {}; x.qa = {};
@@ -272,11 +280,24 @@ const ZR = opt('zones.json'), zones = ZR && { z: ZR.zones.map(z => { const w = W
 const DGM = opt('dgmaps.json'), dgmaps = DGM && DGM.maps; // mappe dei dungeon da Twinmap (src/tools/dgmaps.js)
 const ALL = { common, classes, talents, races, routes, factions, transfers, profs, alts, dungeons, zones, map, dgmaps };
 const I18N = path.join(SRC, 'i18n'), EN = J(path.join(I18N, 'en.json')), ENUI = J(path.join(I18N, 'en-ui.json')).sort((a, b) => b[0].length - a[0].length);
-const page = (data, tpl, eng) => tpl.replace('/*STYLE*/', () => fs.readFileSync(path.join(SRC, 'style.css'), 'utf8'))
-  .replace('/*DATA*/', () => JSON.stringify(data).replace(/<\/script/gi, '<\\/script'))
+// M12: classe con i suoi talenti, rotta e nodi Ore/Herb vanno in file a parte (data/<lingua>/…, data/nodes.json), caricati dal
+// motore solo quando servono (part() in engine.js). Nella pagina resta un indice leggero: nome, spec e build (id, spec) delle classi,
+// nome e continente delle rotte; D.parts ha l'impronta di ogni file, che fa da versione per la cache del browser.
+const PARTS = path.join(SRC, '../data'), hsh = s => require('crypto').createHash('md5').update(s).digest('hex').slice(0, 8);
+fs.rmSync(PARTS, { recursive: true, force: true });
+const put = (rel, o, parts, key) => { const s = JSON.stringify(o), f = path.join(PARTS, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); parts[key] = hsh(s); };
+function split(data, L) {
+  const parts = {}, out = { ...data, classes: {}, talents: {}, routes: {}, map: { ...data.map }, parts };
+  for (const [k, c] of Object.entries(data.classes)) { put(L + '/' + k + '.json', { c, t: data.talents[k] }, parts, k); out.classes[k] = { name: c.name, spec: c.spec, builds: (c.builds || []).map(b => ({ id: b.id, spec: b.spec })) }; }
+  for (const [k, r] of Object.entries(data.routes)) { put(L + '/r-' + k + '.json', r, parts, 'r-' + k); out.routes[k] = { name: r.name, trunk: r.trunk }; }
+  put('nodes.json', data.map.nodes, parts, 'nodes'); delete out.map.nodes;
+  return out;
+}
+const page = (data, tpl, eng, L) => tpl.replace('/*STYLE*/', () => fs.readFileSync(path.join(SRC, 'style.css'), 'utf8'))
+  .replace('/*DATA*/', () => JSON.stringify(split(data, L)).replace(/<\/script/gi, '<\\/script'))
   .replace('/*ENGINE*/', () => eng);
 const TPL = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8'), ENG = fs.readFileSync(path.join(SRC, 'engine.js'), 'utf8');
-const html = page(ALL, TPL, ENG);
+const html = page(ALL, TPL, ENG, 'it');
 fs.writeFileSync(OUT, html);
 // altre lingue: <lingua>.json traduce ogni testo dei dati con uno spazio (talent e mappa sono già i nomi del client),
 // <lingua>-ui.json template ed engine. Spagnolo e francese: i nomi di quest, NPC, oggetti e zone vengono da names-<lingua>.json
@@ -303,17 +324,17 @@ for (const [L, suf, nome] of LANGS) {
   }
   let tpl = TPL, eng = ENG;
   UI.forEach(([a, b]) => { if (!tpl.includes(a) && !eng.includes(a)) W(L + '-ui: "' + a + '" non trovato'); tpl = tpl.split(a).join(b); eng = eng.split(a).join(b); });
-  fs.writeFileSync(OUT.replace(/\.html$/, suf + '.html'), page(DATA, tpl, eng));
+  fs.writeFileSync(OUT.replace(/\.html$/, suf + '.html'), page(DATA, tpl, eng, L));
   fs.writeFileSync(path.join(I18N, 'missing-' + L + '.json'), JSON.stringify([...miss], null, 1));
   if (miss.size) W(miss.size + ' testi senza traduzione ' + nome + ' → src/i18n/missing-' + L + '.json');
 }
 
 /* ---- riepilogo Markdown (stessi dati della pagina) ---- */
 const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const grp = b => { const g = []; b.slice(0, MAXL - 9).forEach((k, i) => { const l = g[g.length - 1]; if (l && l.k === k) { l.to = 10 + i; l.n++; } else g.push({ k, from: 10 + i, to: 10 + i, n: 1 }); }); return g; };
+const grp = b => { const g = []; b.slice(0, MAXL - T0 + 1).forEach((k, i) => { const l = g[g.length - 1]; if (l && l.k === k) { l.to = T0 + i; l.n++; } else g.push({ k, from: T0 + i, to: T0 + i, n: 1 }); }); return g; };
 let md = `# Forever Pathfinder – WoW: Forever leveling 1–${MAXL} (${common.version})\n\n> Aggiornato: **${common.updated}**. Riepilogo della pagina \`WoW_Forever_Leveling_Companion.html\` (aprila per mappa, calcolatore talent e planner per livello).\n> Lancio: ${common.launchText}. Legenda: ✔ confermato · 🟡 fonte singola · ★ novità di Forever.\n\n## Razze e classi\n| Razza | Fazione | Zona iniziale | Classi |\n|---|---|---|---|\n`;
 for (const r of Object.values(races)) md += `| ${r.name} | ${r.faction === 'A' ? 'Alleanza' : 'Orda'} | ${routes[r.start] ? routes[r.start].name : r.start} | ${r.classes.map(c => classes[c] ? classes[c].name : c + ' (in arrivo)').join(', ')} |\n`;
-md += `\n## Build per classe (talent point 10–${MAXL})\n`;
+md += `\n## Build per classe (talent point ${T0}–${MAXL})\n`;
 for (const [k, c] of Object.entries(classes)) {
   const t = talents[k].n, cnt = {};
   md += `\n### ${c.name} – ${c.spec}\n${strip(c.summary)}\n\n` + grp(c.build).map(x => { cnt[x.k] = (cnt[x.k] || 0) + x.n; return `- ${x.from === x.to ? x.from : x.from + '–' + x.to}: ${t[x.k][0]} ${cnt[x.k]}/${t[x.k][2]}`; }).join('\n') + '\n';

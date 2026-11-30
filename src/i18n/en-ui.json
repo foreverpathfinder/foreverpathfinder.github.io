@@ -73,10 +73,7 @@
 ["<h2>Fonti e affidabilità</h2>","<h2>Sources and reliability</h2>"],
 ["FN={A:'Alleanza',H:'Orda'}","FN={A:'Alliance',H:'Horde'}"],
 ["'Impara <b>'","'Learn <b>'"],
-["'</b> dal Trainer (Apprentice, skill 1–75)'","'</b> from the Trainer (Apprentice, skill 1–75)'"],
 ["': raccogli lungo la rotta mentre fai quest.'","': gather along the route while you quest.'"],
-["'</b>: Journeyman (skill 50 → max 150) dal Trainer.'","'</b>: Journeyman (skill 50 → max 150) from the Trainer.'"],
-["'</b>: Expert (skill 125 → max 225) dal Trainer.'","'</b>: Expert (skill 125 → max 225) from the Trainer.'"],
 ["P.join(' e ')","P.join(' and ')"],
 [">Calcolatore ›</button>",">Calculator ›</button>"],
 ["'Le <b>Waylaid Crates</b> diventano utilizzabili (consegna: '","'<b>Waylaid Crates</b> become usable (turn in: '"],
@@ -314,5 +311,8 @@
 ["aria-label=\"Mappa del dungeon\"","aria-label=\"Dungeon map\""],
 ["bindTooltip('Ingresso')","bindTooltip('Entrance')"],
 ["🗺 Mappa del dungeon</a>","🗺 Dungeon map</a>"],
-["sei al cap: vai a impararlo","at the cap: go and learn it"]
+["sei al cap: vai a impararlo","at the cap: go and learn it"],
+["Non riesco a caricare i dati della guida: controlla la connessione e ricarica la pagina.","Could not load the guide data: check your connection and reload the page."],
+["'</b> dal Trainer ('","'</b> from the Trainer ('"],
+["' dal Trainer.'","' from the Trainer.'"]
 ]

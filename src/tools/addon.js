@@ -15,8 +15,9 @@ const clean=s=>s.replace(/→/g,'->').replace(/\|/g,'/').replace(/[^\x20-\xFF–
 const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';
 (async()=>{const b=await chromium.launch({channel:'chrome'}),all={};
  for(const [f,l] of LANGS){const p=await b.newPage();await p.addInitScript(l=>localStorage.setItem('wfcLang',l),l);
-  await p.goto('file:///'+path.join(ROOT,'WoW_Forever_Leveling_Companion'+f+'.html').replace(/\\/g,'/')+'#gnome-mage',{waitUntil:'load'});
-  all[l]=await p.evaluate(TABS=>{
+  // dal sito v39 classi e rotte sono file a parte (fetch): serve il server locale, come per test.js (preview "guida-wow", PORT)
+  await p.goto('http://localhost:'+(process.env.PORT||8765)+'/'+encodeURI(path.relative(require('os').homedir()+'/Desktop',ROOT).split(path.sep).join('/'))+'/WoW_Forever_Leveling_Companion'+f+'.html#gnome-mage',{waitUntil:'load'});
+  all[l]=await p.evaluate(async TABS=>{await loadAll();
    // una scheda del sito → righe: "1"/"2"/"3" titoli, "0" paragrafi; grassetto tra \x01 e \x02 (l'addon lo colora)
    // voci dell'ordine dei talent point (pulsanti sul sito): una riga ciascuna, senza icona; le card delle build (Scegli la build) no
    const isO=n=>n.tagName==='BUTTON'&&n.classList.contains('o');
@@ -56,7 +57,7 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
        const pins=[...t.querySelectorAll('button.go[data-x]')].map(e=>[+e.dataset.x,+e.dataset.y,e.textContent.replace(/^\W+/,'').trim()]);
        const bold=[...t.querySelectorAll('.tx b')].map(e=>e.textContent.replace(/[:\s]+$/,'').trim());
        tasks.push([parseInt(t.querySelector('.lv').textContent.replace(/\D/g,''))||1,i+1,ic+y.textContent.replace(/;\s*$/,'').trim(),pins,bold,t.querySelector('input[data-id]').dataset.id])})});
-     const tl=b=>b.map((k,i)=>{const t=TAL.trees.filter(z=>z[0]===k.split('/')[0])[0];return [i+10,TAL.n[k][0],t?t[1]:'']});
+     const tl=b=>b.map((k,i)=>{const t=TAL.trees.filter(z=>z[0]===k.split('/')[0])[0];return [i+T0,TAL.n[k][0],t?t[1]:'']});
      // respec: segno "@livello:testo", poi il secondo ordine dal primo punto
      const tal=CL.respec?tl(CL.build).concat([[0,'@'+CL.respec.at,CL.respec.text.replace(/;/g,',')]],tl(CL.respec.build)):tl(CL.build);
      const tabs={};for(const t of TABS){const e=document.getElementById('t-'+t);tabs[t]=e?lines(e):[]}
@@ -66,22 +67,22 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
    const cls={},rcs={};
    for(const c of Object.keys(D.classes)){const K=D.classes[c];
     // spell del trainer + spell dei talenti (1 = talento); B e C hanno i loro (bsp)
-    const sl=ts=>K.spells.filter(x=>x[0]<=MAXL).map(x=>[x[0],x[1],x[2],x[3],0]).concat(ts.filter(x=>x[0]<=MAXL&&!/non in build|not in build|no está en la build|pas dans le build/i.test(x[1])).map(x=>[x[0],x[1],x[2],x[3],1])).sort((a,b)=>a[0]-b[0]);
+    // nib (build.js): posizioni in talentSpells dei talenti «(non in build)», uguali in tutte le lingue
+    const sl=(ts,nib)=>K.spells.filter(x=>x[0]<=MAXL).map(x=>[x[0],x[1],x[2],x[3],0]).concat(ts.filter((x,i)=>x[0]<=MAXL&&!(nib||[]).includes(i)).map(x=>[x[0],x[1],x[2],x[3],1])).sort((a,b)=>a[0]-b[0]);
     cls[c]={why:K.why||{},summary:K.summary||'',bsum:Object.fromEntries((K.builds||[]).slice(1).filter(b=>b.when).map(b=>[b.id,b.when])),rot:K.rotation||[],brot:Object.fromEntries((K.builds||[]).filter(b=>b.rotation&&b.rotation.length).map(b=>[b.id,b.rotation])),
      notes:(K.rotNotes||[]).map(a=>[a.title,a.html]),stats:K.stats||'',forever:K.forever||[],races:K.races||{},
-     spells:sl(K.talentSpells),bsp:Object.fromEntries((K.builds||[]).filter(b=>b.talentSpells).map(b=>[b.id,sl(b.talentSpells)]))}}
+     spells:sl(K.talentSpells,K.nib),bsp:Object.fromEntries((K.builds||[]).filter(b=>b.talentSpells).map(b=>[b.id,sl(b.talentSpells)]))}}
    for(const r of Object.keys(D.races)){const R=D.races[r];rcs[r]={name:R.name,racials:R.racials||[],tips:R.tips||''}}
    out._cls=cls;out._rcs=rcs;
    // dungeon per fazione, come nella scheda Dungeon: livelli, giudizio, ingresso, quest (anche di classe)
    const G=(D.dungeons||{}).dungeons||{},dg={};
    for(const f of ['A','H'])dg[f]=D.factions[f].dungeons.filter(d=>d[1]<=MAXL+2).map(d=>{const x=G[EN(d[0].replace(/[★✔🟡]/g,'').trim()).replace(/^The /,'').toLowerCase()]||{},v=(x.v||{})[f]||[],q=x.q||{},last=a=>a.filter(s=>typeof s==='string').pop()||'';
-    // dal menu dei dungeon (1.5): anche dove si trova e nota della fazione, catena della chiave, boss e consigli; senza giudizio, "salta" se la nota lo sconsiglia
+    // dal menu dei dungeon (1.5): anche dove si trova e nota della fazione, catena della chiave, boss e consigli (tb: per ogni consiglio il boss, 1 = il primo, 0 = in generale)
     // chi può fare le quest (x.qa da QuestieDB, come nella scheda Dungeon del sito): via quelle dell'altra fazione; razze e classi
     // ammesse ("human,dwarf", "" = tutte) le controlla l'addon col personaggio
     const qa=x.qa||{},qf=n=>{const a=qa[EN(n)];return !a||!a[0]||a[0]===f},qx=n=>{const a=qa[EN(n)]||[];return [(a[1]||[]).join(','),(a[2]||[]).join(',')]};
-    const skip=!v[0]&&/non consigliat|not recommended|no recomendad|déconseill/i.test(d[4]||'');
-    return [d[0].replace(/[★✔🟡]/g,'').trim(),d[1],d[2],v[0]||(skip?'skip':''),v[1]||'',v[2]||'',x.e||'',(q[f]||[]).concat(q.N||[]).filter(y=>qf(y[0])).map(y=>[y[0],last(y.slice(1)),...qx(y[0])]),(q.C||[]).filter(y=>qf(y[0])).map(y=>[y[0],y[1],last(y.slice(2)),qx(y[0])[0]]),
-     (x.k||{})[f]||'',x.b||[],x.t||[],d[3]||'',d[4]||'',/★/.test(d[0])]});
+    return [d[0].replace(/[★✔🟡]/g,'').trim(),d[1],d[2],v[0]||'',v[1]||'',v[2]||'',x.e||'',(q[f]||[]).concat(q.N||[]).filter(y=>qf(y[0])).map(y=>[y[0],last(y.slice(1)),...qx(y[0])]),(q.C||[]).filter(y=>qf(y[0])).map(y=>[y[0],y[1],last(y.slice(2)),qx(y[0])[0]]),
+     (x.k||{})[f]||'',x.b||[],x.t||[],d[3]||'',d[4]||'',/★/.test(d[0]),(x.tb||[]).map(i=>i+1)]});
    // scheda Profession (1.7): percorsi 1–300 di profs.json, già nella lingua della pagina
    const X=D.profs;const nm=t=>String(t).replace(/\s*🟡/g,'');out._prof={ranks:X.ranks,src:nm(X.routeSource),picks:Object.fromEntries(Object.entries(X.classPicks||{}).map(([c,t])=>[c,nm(t)])),list:X.professions.map(p=>({name:p.name,icon:p.icon,type:p.type,route:p.route||[],alt:p.alt||[],altTitle:p.altTitle||'',how:p.rankHow||{},forever:p.forever||[],camp:p.camp||'',gold:p.gold||'',tips:p.tips||[],ap:p.apprentice||[]}))};
    out._dg=dg;out._dginfo=[(D.dungeons||{}).general||[],(D.dungeons||{}).glossary||''];out._dgpos=D.map.dg.map(d=>[d[0],d[2],d[3],d[6]||'']);out._en=D.en||{};out._tabs=[...document.querySelectorAll('nav button[data-tab]')].map(x=>[x.dataset.tab,x.textContent.trim()]);return out},TABS);await p.close()}
@@ -122,7 +123,8 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  const ext=new Map(),sig=new Map(),Tk=t=>{const pins=t[3].map(p=>{const w=where(p[0],p[1]);return w&&[w[0],w[1].toFixed(4),w[2].toFixed(4),clean(p[2]),w[3]]}).filter(Boolean),{q,any}=questsOf(t);
   const e=(pins.length||q.length)?{pins,q,any}:null,k=clean(t[2])+'\x00'+JSON.stringify(e);if(sig.has(k))return sig.get(k);
   let i=P(t[2]);if(ext.has(i)){pool.push(clean(t[2]));i=pool.length}ext.set(i,e);sig.set(k,i);return i};
- let s='-- generato da src/tools/addon.js: non modificare a mano\nForeverPathfinderData = {\n';
+ const CM=JSON.parse(fs.readFileSync(path.join(ROOT,'src/data/common.json'),'utf8'));
+ let s='-- generato da src/tools/addon.js: non modificare a mano\nForeverPathfinderConst = { maxLevel = '+CM.maxLevel+', talentStart = '+CM.talentStart+' }\nForeverPathfinderData = {\n';
  const pools={},pagesL={},links={};
  for(const l of LL){pool.length=0;pix.clear();pages.length=0;gix.clear();ext.clear();sig.clear();s+=' '+l+' = {\n';
   ENM=all[l]._en;FWD=Object.fromEntries(Object.entries(ENM).map(([a,b])=>[b,a]));
@@ -148,7 +150,7 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  const tx=x=>lua(clean(String(x).replace(/<[^>]+>/g,''))),txb=x=>lua(clean(String(x).replace(/<b>/g,'{').replace(/<\/b>/g,'}').replace(/<[^>]+>/g,'')));
  s+='}\nForeverPathfinderDungeons = {\n';
  for(const l of LL){s+=' '+l+' = {\n';
-  for(const f of ['A','H'])s+='  '+f+' = {\n'+all[l]._dg[f].map(d=>'   { '+tx(d[0])+', '+d[1]+', '+d[2]+', '+lua(d[3])+', '+tx(d[4])+', '+tx(d[5])+', '+tx(d[6])+',\n    { '+d[7].map(q=>'{ '+tx(q[0])+', '+tx(q[1])+', '+lua(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    { '+d[8].map(q=>'{ '+tx(q[0])+', '+lua(q[1])+', '+tx(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    '+tx(d[9])+', { '+d[10].map(tx).join(', ')+' }, { '+d[11].map(txb).join(', ')+' }, '+tx(d[12])+', '+tx(d[13])+', '+(d[14]?'true':'false')+' },').join('\n')+'\n  },\n';
+  for(const f of ['A','H'])s+='  '+f+' = {\n'+all[l]._dg[f].map(d=>'   { '+tx(d[0])+', '+d[1]+', '+d[2]+', '+lua(d[3])+', '+tx(d[4])+', '+tx(d[5])+', '+tx(d[6])+',\n    { '+d[7].map(q=>'{ '+tx(q[0])+', '+tx(q[1])+', '+lua(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    { '+d[8].map(q=>'{ '+tx(q[0])+', '+lua(q[1])+', '+tx(q[2])+', '+lua(q[3])+' }').join(', ')+' },\n    '+tx(d[9])+', { '+d[10].map(tx).join(', ')+' }, { '+d[11].map(txb).join(', ')+' }, '+tx(d[12])+', '+tx(d[13])+', '+(d[14]?'true':'false')+', { '+d[15].join(', ')+' } },').join('\n')+'\n  },\n';
   // consigli generali e glossario della scheda Dungeon del sito
   s+='  info = { '+all[l]._dginfo[0].map(txb).join(', ')+' }, glossary = '+txb(all[l]._dginfo[1])+',\n';
   s+=' },\n'}
