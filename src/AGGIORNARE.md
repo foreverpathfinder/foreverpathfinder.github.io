@@ -48,14 +48,14 @@ Ciclo unico: **dati → addon**. Il sito non si prova e non si pubblica più.
    - **manda gli screenshot all'utente**.
 6. **Versione**, quando cambia qualcosa di visibile:
    - `version` e `updated` in `src/data/common.json` erano la versione del sito (`v42`): dal 30 nov non servono più, si cambia solo la versione dell'addon. Se cambi `updated` (a mano: quel file ha un formato suo) Per una data nuova serve la riga in `en.json`, `es.json` e `fr.json` (es. «15 novembre 2026» → «November 15, 2026», «15 de noviembre de 2026», «15 novembre 2026»);
-   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `index.html` (it, en, es, fr), poi aggiungi **in cima** ad `addon/changelog.md` la sezione `### <versione>` (in inglese). Le sezioni delle versioni non ancora caricate restano: il caricamento le manda tutte insieme; quelle già caricate (tag `cf/v<versione>`) si possono togliere.
+   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `index.html` (it, en, es, fr), poi aggiungi **in cima** ad `addon/changelog.md` la sezione `### <versione>` (in inglese). Le sezioni delle versioni non ancora caricate restano: il caricamento le manda tutte insieme, sotto il titolo della più nuova; quelle già caricate (tag `cf/v<versione>`) si possono togliere.
 7. **Commit** dei soli file toccati:
    - comando: `git -c user.email=80699208+Stalioot@users.noreply.github.com commit`;
    - messaggio in italiano, senza righe di attribuzione (niente `Co-Authored-By`, nessuna citazione di strumenti).
 8. **Pubblica solo se l'utente lo dice** («pusha», «pusha in beta»):
    - `git push`. Pages (pagina di download e zip) si aggiorna in 1–2 minuti;
    - il merge su `main` aggiorna solo la pagina di download: **CurseForge non si carica più da solo** (decisione dell'utente del 30 nov). Le versioni dell'addon si accumulano e si caricano **a lotti di 2–3 modifiche**; subito solo per bug importanti o contenuti che mancavano;
-   - per caricare, dalla cartella del repo, con `main` aggiornato: `gh workflow run curseforge.yml` (beta). Il workflow `.github/workflows/curseforge.yml` carica lo zip committato con la versione del `.toc` e, come changelog, tutte le sezioni di `addon/changelog.md` sopra l'ultima versione già caricata. Controlla con `gh run list --workflow curseforge.yml --limit 3`: il tag `cf/v<versione>` vuol dire «già caricata» (un secondo avvio non ricarica);
+   - per caricare, dalla cartella del repo, con `main` aggiornato: `gh workflow run curseforge.yml` (beta). Il workflow `.github/workflows/curseforge.yml` carica lo zip committato con la versione del `.toc` e, come changelog, i punti di tutte le sezioni di `addon/changelog.md` sopra l'ultima versione già caricata, raggruppati sotto un solo titolo `### <versione più nuova>`. Controlla con `gh run list --workflow curseforge.yml --limit 3`: il tag `cf/v<versione>` vuol dire «già caricata» (un secondo avvio non ricarica);
    - poi copia l'addon nel gioco: `cp -r addon/ForeverPathfinder/. "<gioco>/Interface/AddOns/ForeverPathfinder/"`. L'app CurseForge dell'utente a volte rimette la versione pubblicata: in quel caso ricopiala.
 
 ## 4. File
