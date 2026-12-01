@@ -11,6 +11,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - **Polestar forever-db** 2026.11.2 (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.
 - **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 23 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 204), Polestar (`guides/forever`, 283, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
 - **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.
+- **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: Dragonslayer's Helm (78132): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Shield (78133): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Lance (78134): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Brought to Heel (81919): un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi; Beach Bot (84135): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Poacher's Den (84211): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Rift Away (84213): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); A Scribbled Letter (92479): si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato; A Taste of Darkness (95771): quest segreta solo per Paladin (commenti di Wowhead Forever, warcraft.wiki.gg/wiki/A_Taste_of_Darkness); Junkboxes Needed (98529): Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed).
 - Non lette: Guidelime (con TUGs e Sage), Dugi Guides e Joana’s (codice chiuso, non installati nella cartella AddOns del gioco), Follow The Arrow (senza file Forever).
 
 ## Regole
@@ -58,9 +59,10 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Simple Scroll (3095, 1) — undead
 - Speak with Dillinger (1818, 10) → Ulag the Cleaver (1819, 10) → Speak with Coleman (1820, 10) → Agamand Heirlooms (1821, 11) → Heirloom Weapon (1822, 11) — undead
 
-### Paladin (63)
+### Paladin (64)
 
 - Consecrated Letter (3101, 1) — human
+- A Taste of Darkness (95771 f, 10) — human, dwarf
 - The Symbol of Life (1790, 12) — human
 - Tome of Divinity (2998, 12) → The Tome of Divinity (1641, 12) → The Tome of Divinity (1642, 12) → The Tome of Divinity (1643, 12) → The Tome of Divinity (1644, 13) → The Tome of Divinity (1780, 13) → The Tome of Divinity (1781, 13) → The Tome of Divinity (1786, 13) → The Tome of Divinity (1787, 13) → The Tome of Divinity (1788, 13) — human
 - The Tome of Valor (1793, 20) — human
@@ -147,7 +149,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Etched Note (3092, 1) — tauren
 - The Hunter's Path (6065, 10) → Taming the Beast (6061, 10) → Taming the Beast (6087, 10) → Taming the Beast (6088, 10) → Training the Beast (6089, 10) — tauren
 
-### Rogue (34)
+### Rogue (35)
 
 - Encrypted Letter (3102, 1) — human
 - At Home in the Shadows (92483 f, 2) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
@@ -179,6 +181,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Find the Shattered Hand (2378, 16) → Zando'zan (2379, 16) → Wrenix of Ratchet (2382, 16) → Plundering the Plunderers (2381, 18) — orc, troll, undead, skyborne_h
 - The Shattered Salute (2460, 20) → Deep Cover (2458, 20) → Mission: Possible But Not Probable (2478, 24) → Hinott's Assistance (2479, 26) → Hinott's Assistance (2480, 20) — orc, troll, undead, skyborne_h
 - The Manor, Ravenholdt (6681, 24) → What's the Big Idea? (96781 f, 36) — orc, troll, undead, skyborne_h
+- Junkboxes Needed (98529 f, 60) — orc, troll, undead, skyborne_h
 - Encrypted Tablet (3083, 1) — troll
 - Encrypted Scroll (3096, 1) — undead
 - Mennet Carkad (1885, 10) → The Deathstalkers (1886, 13) → The Deathstalkers (1898, 13) → The Deathstalkers (1899, 13) → The Deathstalkers (1978, 13) — undead
@@ -453,7 +456,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Wish You Were Here (65610): quest prima: QuestieDB [], Polestar [65601]
 - By The Light's Grace (79963): quest prima: QuestieDB [], Polestar [79946]
 - Aeonas the Vindicated (79970): quest prima: QuestieDB [], Polestar [79963]
-- A Scribbled Letter (92479): classi: QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter
+- A Scribbled Letter (92479): classi: QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter
 - A Paladin's Steed (94971): quest prima: QuestieDB [], Polestar [97022]
 - Call of Fire (97243): quest prima: QuestieDB [], Polestar [98517]
 
@@ -492,22 +495,15 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 
 Un database di Forever dà la classe, ma non abbastanza fonti per la regola sopra.
 
-- druid 81919 Brought to Heel: classe data da QuestieDB (QuestieDB hunter+druid)
-- hunter 81919 Brought to Heel: classe data da QuestieDB (QuestieDB hunter+druid)
-- paladin 95771 A Taste of Darkness: classe data da QuestieDB (QuestieDB paladin)
 - rogue 2358 Horns of Nez'ra: classe data da QuestieDB, Classic (QuestieDB rogue, Classic rogue)
-- rogue 98529 Junkboxes Needed: classe data da Wowhead (Wowhead rogue)
-- warrior 78132 Dragonslayer's Helm: classe data da Polestar (Polestar warrior)
-- warrior 78133 Dragonslayer's Shield: classe data da Polestar (Polestar warrior)
-- warrior 78134 Dragonslayer's Lance: classe data da Polestar (Polestar warrior)
-- warrior 84135 Beach Bot: classe data da QuestieDB (QuestieDB warrior)
-- warrior 84211 Poacher's Den: classe data da QuestieDB (QuestieDB warrior)
-- warrior 84213 Rift Away: classe data da QuestieDB (QuestieDB warrior)
-- warrior 92479 A Scribbled Letter: classe data da Wowhead; contro: QuestieDB, RestedXP, WoW-Pro, APR (QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter)
+- warrior 92479 A Scribbled Letter: classe data da Wowhead; contro: QuestieDB, RestedXP, WoW-Pro, APR, pagine web (QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter)
 
 ## Escluse di proposito
 
 - per 3 classi o più (non è di classe): 21 (Vile Familiars, A Gently Shaken Gift, Wild Leather Vest)
 - quest di profession: 56 (On Iron Pauldrons, Horns of Frenzy, The Origins of Smithing, In Search of Galvan, Smelt On, Smelt Off, The Great Silver Deceiver, The Art of the Imbue, Expert Blacksmith!, …)
 - raid o set dei dungeon 0.5 (fuori dal leveling): 348 (Strength of Mount Mugamba, The Rage of Mount Mugamba, Paragons of Power: The Vindicator's Armguards, Paragons of Power: The Vindicator's Belt, Paragons of Power: The Vindicator's Breastplate, Presence of Might, Armaments of War, Conqueror's Spaulders, …)
+- non è di classe in Forever: Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior: 3 (Dragonslayer's Helm, Dragonslayer's Shield, Dragonslayer's Lance)
+- non è di classe in Forever: catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr): 3 (Beach Bot, Poacher's Den, Rift Away)
+- non è di classe in Forever: un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi: 2 (Brought to Heel)
 - segnata <NYI> nei dati del client: 14 (<NYI> A Blessing of Light, <NYI> The Light Protects You, <NYI> <TXT> In the Dark it was Created, <NYI> In the Dark It was Created, <NYI> <TXT> Undead Priest Robe, <NYI> No Longer a Shadow, <NYI> <TXT> Flirting With Darkness, <NYI> Flirting With Darkness)

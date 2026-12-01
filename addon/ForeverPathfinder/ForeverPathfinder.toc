@@ -3,7 +3,7 @@
 ## Notes: Leveling guide 1-60 for WoW: Forever: route checklist, talents, class, professions, dungeons (Italiano / English)
 ## Notes-itIT: Guida di leveling 1-60 per WoW: Forever: checklist del percorso, talenti, classe, profession, dungeon
 ## Author: Forever Pathfinder
-## Version: 1.10.34
+## Version: 1.10.35
 ## X-Website: https://foreverpathfinder.github.io/
 ## IconTexture: Interface\AddOns\ForeverPathfinder\icon
 ## AddonCompartmentFunc: ForeverPathfinder_OnCompartment
