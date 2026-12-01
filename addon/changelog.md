@@ -1,19 +1,13 @@
 ### 1.10.35
 
-- Three more class quests on the Quests page: A Taste of Darkness, the hidden Paladin quest in Duskwood, and Junkboxes Needed for Horde Rogues.
-- Brought to Heel, the Red Bag chain and the Dragonslayer quests are open to every class in Forever, so I took them off the class page.
-
-### 1.10.34
-
-- I double-checked the class quests against more Forever guides, so the list should be more accurate now.
-- Lots of new class quests, like the Dire Maul class books, The Forging of Quel'Serrar and the Warlock succubus quests.
-- Chains that differ by race now show your own version, and the starting letter comes from your capital.
-- Skyborne Druids now see the full Aquatic Form and poison chains.
-
-### 1.10.33
-
 - New Quests page in the Class tab. It shows every class quest for your race and class, from 1 to 60.
 - Each chain is listed from start to finish, with the next step, who gives it and a map button.
+- Lots of new class quests, like the Dire Maul class books, The Forging of Quel'Serrar and the Warlock succubus quests.
+- Chains that differ by race now show your own version, and the starting letter comes from your capital.
+- Three more class quests on the Quests page: A Taste of Darkness, the hidden Paladin quest in Duskwood, and Junkboxes Needed for Horde Rogues.
+- Skyborne Druids now see the full Aquatic Form and poison chains.
+- I double-checked the class quests against more Forever guides, so the list should be more accurate now.
+- Brought to Heel, the Red Bag chain and the Dragonslayer quests are open to every class in Forever, so I took them off the class page.
 
 ### 1.10.32
 

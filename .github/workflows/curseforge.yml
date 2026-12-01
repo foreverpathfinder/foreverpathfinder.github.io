@@ -1,8 +1,8 @@
 # Carica ForeverPathfinder.zip (già costruito e committato su main) su CurseForge. Solo a mano, a lotti di 2–3 modifiche
 # (decisione dell'utente del 30 nov): `gh workflow run curseforge.yml` (o Actions → CurseForge → Run workflow).
 # Serve il secret FOREVER_PATHFINDER (token API di CurseForge) (https://authors.curseforge.com/#/settings/api-tokens).
-# Versione: quella del .toc. Changelog: addon/changelog.md (in inglese, versioni nuove in cima); si caricano le sezioni
-# fino all'ultima versione già caricata, esclusa, raggruppate sotto il titolo della più nuova. Un tag cf/v<versione> evita di caricare due volte.
+# Versione: quella del .toc. Changelog: addon/changelog.md (in inglese, versioni nuove in cima); si carica, così com'è, la sezione
+# sopra l'ultima versione già caricata (una sola: le versioni non caricate si uniscono lì, punti per rilevanza). Un tag cf/v<versione> evita di caricare due volte.
 # Tipo di file: beta (richiesta dell'utente del 14 nov: su CurseForge si carica in beta, non in release).
 name: CurseForge
 on:
@@ -37,8 +37,7 @@ jobs:
           TAG="cf/v$VER"
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then echo "$TAG già caricata, niente da fare"; exit 0; fi
           LAST=$(git tag -l 'cf/v*' --sort=-v:refname | head -1 | sed 's#^cf/v##')
-          # un solo titolo (la versione più nuova) con sotto i punti di tutte le versioni del lotto, dal più nuovo
-          awk -v last="### $LAST" '{sub(/[[:cntrl:]]$/, "")} $0 == last {exit} /^### / {if (!h++) print $0 "\n"; next} NF' addon/changelog.md > changelog-lotto.md
+          awk -v last="### $LAST" '{sub(/[[:cntrl:]]$/, "")} $0 == last {exit} {print}' addon/changelog.md > changelog-lotto.md
           echo "ultima caricata: ${LAST:-nessuna}"; cat changelog-lotto.md
           GV=$(curl -sf -H "X-Api-Token: $CF_API_TOKEN" https://wow.curseforge.com/api/game/versions | jq -c --arg n "$GAME_VERSION" '[.[] | select(.name == $n) | .id][:1]')
           [ "$GV" != "[]" ] || { echo "::error::CurseForge non conosce la versione di gioco $GAME_VERSION"; exit 1; }
