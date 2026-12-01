@@ -48,7 +48,7 @@ Ciclo unico: **dati → addon**. Il sito non si prova e non si pubblica più.
    - **manda gli screenshot all'utente**.
 6. **Versione**, quando cambia qualcosa di visibile:
    - `version` e `updated` in `src/data/common.json` erano la versione del sito (`v42`): dal 30 nov non servono più, si cambia solo la versione dell'addon. Se cambi `updated` (a mano: quel file ha un formato suo) Per una data nuova serve la riga in `en.json`, `es.json` e `fr.json` (es. «15 novembre 2026» → «November 15, 2026», «15 de noviembre de 2026», «15 novembre 2026»);
-   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `index.html` (it, en, es, fr), poi aggiungi **in cima** ad `addon/changelog.md` la sezione `### <versione>` (in inglese). Le sezioni delle versioni non ancora caricate restano: il caricamento le manda tutte insieme, sotto il titolo della più nuova; quelle già caricate (tag `cf/v<versione>`) si possono togliere.
+   - addon: `## Version` in `addon/ForeverPathfinder/ForeverPathfinder.toc` e le quattro pill «versione» in `index.html` (it, en, es, fr), poi aggiungi **in cima** ad `addon/changelog.md` la sezione `### <versione>` (in inglese). Scrivila come la scriverebbe una persona ai giocatori: frasi brevi, cosa cambia in gioco, niente dettagli interni (fonti, database, script, test). Le sezioni delle versioni non ancora caricate restano: il caricamento le manda tutte insieme, sotto il titolo della più nuova; quelle già caricate (tag `cf/v<versione>`) si possono togliere.
 7. **Commit** dei soli file toccati:
    - comando: `git -c user.email=80699208+Stalioot@users.noreply.github.com commit`;
    - messaggio in italiano, senza righe di attribuzione (niente `Co-Authored-By`, nessuna citazione di strumenti).
