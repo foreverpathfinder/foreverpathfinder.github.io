@@ -84,10 +84,20 @@ console.log(Object.entries(out).map(([k, v]) => k + ' ' + v.length + (v.some(x =
     all[id] = { n: q[QK.name], lv: q[QK.questLevel], rq: q[QK.requiredLevel], r: q[QK.requiredRaces] ?? null, c: q[QK.requiredClasses] ?? null, z: q[QK.zoneOrSort] ?? null,
       sp: q[QK.specialFlags] ?? null, fl: q[QK.questFlags] ?? null, by: arr(st[0]), ob: arr(st[1]).length, it: arr(st[2]).length, pre: [...arr(q[QK.preQuestSingle]), ...arr(q[QK.preQuestGroup])],
       sk: q[QK.requiredSkill] ? 1 : 0, ex: arr(q[QK.exclusiveTo]).length, par: q[QK.parentQuest] || 0,
-      ps: arr(q[QK.preQuestSingle]), pg: arr(q[QK.preQuestGroup]), x: arr(q[QK.exclusiveTo]) }; }
+      ps: arr(q[QK.preQuestSingle]), pg: arr(q[QK.preQuestGroup]), x: arr(q[QK.exclusiveTo]), nx: q[QK.nextQuestInChain] || 0 }; }
   fs.writeFileSync(D + 'qall.json', JSON.stringify(all));
   const np = {}; for (const [id, n] of Object.entries(N)) if (n && n[NK.name]) np[id] = [n[NK.name], npcZone(id), n[NK.friendlyToFaction] || ""];
   fs.writeFileSync(D + 'npc.json', JSON.stringify(np));
   fs.writeFileSync(D + 'zn.json', JSON.stringify(ZN));
   console.log('quest', Object.keys(all).length, 'npc', Object.keys(np).length);
+}
+// oggetti dati come ricompensa (per i motivi delle quest, questwhy.js): id → [nome, classe, sottoclasse, quest che lo danno]
+if (fs.existsSync(D + 'foreverItemDB.lua')) {
+  const IK = keyIdx('foreverItemDB.lua', 'QuestieDB.itemKeys'), I = raw('foreverItemDB.lua', 'QuestieDB.itemData');
+  layer(I, 'foreverBaseItem.lua', IK, 'function ForeverBaseItem:Load');
+  layer(I, 'foreverItemTraces.lua', IK);
+  layer(I, 'foreverItemFixes.lua', IK, 'function ForeverItemFixes:Load');
+  const it = {}; for (const [id, x] of Object.entries(I)) if (x && x[IK.name] && arr(x[IK.questRewards]).length) it[id] = [x[IK.name], x[IK.class] ?? null, x[IK.subClass] ?? null, arr(x[IK.questRewards])];
+  fs.writeFileSync(D + 'items.json', JSON.stringify(it));
+  console.log('oggetti ricompensa', Object.keys(it).length);
 }

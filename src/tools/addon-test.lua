@@ -551,6 +551,42 @@ do
   L[tk2[4]] = old2
   L[tk[4]] = old
 end
+-- 1.10.36: perché fare una quest, sotto il suo nome nel tooltip del segnaposto e nell'«Adesso» del Percorso. Lo Human Warrior al
+-- livello 1 vede la ricompensa che usa (mail verde, non plate prima del 40 né wand), la catena verso un dungeon (non quella di una
+-- quest del Mage) e l'XP; una quest senza altro motivo che l'XP dice con quale altra quest della voce si fa
+do
+  local W = ForeverPathfinderWhy
+  check(W and W.q["Poor Old Blanchy"] and W.items[1537] and W.items[1537][2] == 1, "dati dei motivi: Poor Old Blanchy dà una bag")
+  local lv0, en, en2 = LEVEL, "Simple Letter", "Wolves Across the Border"
+  LEVEL = 1
+  local old, old2 = W.q[en], W.q[en2]
+  W.items[900001] = { "Test Plate", 4, 4, 5, 3 }; W.items[900002] = { "Test Mail", 4, 3, 5, 2 }; W.items[900003] = { "Test Wand", 2, 19, 26, 3 }
+  W.q[en] = { { r = "", c = "mage", l = 1, xp = 99 }, { r = "", c = "", l = 1, xp = 1234, rw = { 900001, 900002, 900003 }, first = true,
+    ch = { { "Mage Thing", "c", "mage" }, { "The Defias Brotherhood", "d", "The Deadmines" } } } }
+  W.q[en2] = { { r = "", c = "", l = 1, xp = 555 } }
+  local lines = {}
+  GameTooltip.AddLine = function(_, s) lines[#lines + 1] = s end
+  WorldMapFrame.shown = true; WorldMapFrame.scripts.OnShow()
+  local mc = find(function(o) return o.kind == "Button" and rawget(o, "p") and o.shown and o.p[4] == N("Marshal McBride") and o.p.sub end)
+  check(mc ~= nil, "segnaposto di Marshal McBride con la sua quest")
+  mc.scripts.OnEnter(mc)
+  local tip = table.concat(lines, "\n")
+  local dm = (ForeverPathfinderWhy.names[lang] or {})["The Deadmines"] or "The Deadmines"
+  check(tip:find("Test Mail", 1, true) and not tip:find("Test Plate", 1, true) and not tip:find("Test Wand", 1, true) and not tip:find("Mage Thing", 1, true)
+    and tip:find(dm, 1, true) and tip:find("1234", 1, true) and not tip:find("99 XP", 1, true), "tooltip del segnaposto con il perché della quest\n" .. tip)
+  -- «Adesso»: la voce con le due quest, una con i suoi motivi e una con la sola XP (insieme all'altra)
+  local tk
+  for _, t in ipairs(hv._tasks) do if t[2] == 1 and not ForeverPathfinderChar.done["human-warrior:" .. t[5]] then tk = t; break end end
+  local oldL = L[tk[4]]
+  L[tk[4]] = { p = { mc.p }, q = { N(en), N(en2) } }
+  f.shown = false; fp(""); nav(tabName("livello")).scripts.OnClick()
+  check(has("Test Mail") and has("555 XP · " .. L4("insieme a", "together with", "junto con", "avec") .. " " .. N(en)), "«Adesso» del Percorso con il perché delle quest")
+  L[tk[4]] = oldL
+  W.q[en], W.q[en2] = old, old2
+  W.items[900001], W.items[900002], W.items[900003] = nil, nil, nil
+  GameTooltip.AddLine = nil
+  LEVEL = lv0
+end
 -- dalla 1.6 anche tutti i trainer della classe (con il nome dell'NPC nel tooltip)
 check(find(function(o) return o.kind == "Button" and rawget(o, "p") and o.p.who and o.shown end) ~= nil, "trainer della classe sulla mappa del mondo")
 -- icone di OneForAll sulla tela: quella sopra un nostro segnaposto si nasconde, quella lontana resta

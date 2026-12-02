@@ -123,6 +123,8 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
   const A=o.q.filter(n=>!b.has(n)),B=o.q.filter(n=>b.has(n));if(A.length&&B.length){o.q=A.concat(B);o.alt=A.length}return o};
  const questsAll=t=>{const plain=clean(t[2]).replace(/^\^[^^]*\^/,''),m=plain.match(/^(?:Lettera di classe|Class letter|Carta de clase|Lettre de classe)\s?:\s*([^,.]+)/);
   if(m)return {q:[...new Set(QL.filter(x=>x[2]===EnN(m[1].trim())&&x[1]==='1'&&LETTER.test(x[0])).map(x=>Fw(x[0])))],any:true};
+  // "Prendi il Flight Path: Southshore": il luogo in grassetto non è la quest omonima (la voce si spunta col volo imparato)
+  if(/Flight Path ?: /.test(plain))return {q:[]};
   const q=[...new Set(t[4].filter(x=>QN.has(EnN(x))))];if(q.length||/^(Trainer|Prima di partire|Before you leave|Antes de salir|Avant de partir)/.test(plain))return {q};
   if(!qc.has(plain))qc.set(plain,QLONG.map(Fw).filter(n=>plain.includes(n)));return {q:qc.get(plain).slice()}};
  // la stessa frase può avere segnaposti diversi per razza (es. "Trainer: Fireball…": Northshire per l'Human, Anvilmar per lo Gnome):
@@ -219,6 +221,19 @@ const lua=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n
  // x = quest esclusive (fatta una, conta fatta anche questa) }; k = per razza-classe le catene, ognuna gli ID dal primo passo all'ultimo
  const CQ=JSON.parse(fs.readFileSync(path.join(ROOT,'src/data/classquests.json'),'utf8'));
  s+='}\nForeverPathfinderClassQuests = {\n q = {\n'+Object.entries(CQ.q).map(([id,e])=>'  ['+id+'] = { '+lua(e.n)+', '+e.lv+', '+lua(e.by||'')+', '+lua(e.z||'')+(e.rq?', rq = '+e.rq:'')+['es','esBy','esZ','fr','frBy','frZ'].filter(k=>e[k]).map(k=>', '+k+' = '+lua(e[k])).join('')+(e.x?', x = { '+e.x.join(', ')+' }':'')+' },').join('\n')+'\n },\n k = {\n'+Object.entries(CQ.k).map(([k,a])=>'  ['+lua(k)+'] = { '+a.map(ch=>'{ '+ch.join(', ')+' }').join(', ')+' },').join('\n')+'\n },\n';
+ // perché fare le quest del percorso (questwhy.js), solo quelle nei collegamenti delle voci. q = per nome inglese le varianti
+ // { r, c = razze e classi ("" = tutte, come V.forMe), l livello, xp, hi = XP alta, rw = oggetti, cq = quest di classe, dg = dungeon,
+ //   first = primo passo, ch = mete { nome, "d"|"c"|"r", dungeon | classi | { oggetti } } }; items = { nome, classe, sottoclasse, slot,
+ //   qualità, es, fr }; nomi di quest e dungeon nel client spagnolo e francese in names; hand = sblocchi scritti a mano, nelle 4 lingue
+ const QW=JSON.parse(fs.readFileSync(path.join(ROOT,'src/data/questwhy.json'),'utf8')),NM={es:JSON.parse(fs.readFileSync(path.join(ROOT,'src/i18n/names-es.json'),'utf8')),fr:JSON.parse(fs.readFileSync(path.join(ROOT,'src/i18n/names-fr.json'),'utf8'))};
+ const RK={1:'human',2:'orc',3:'dwarf',4:'nightelf',5:'undead',6:'tauren',7:'gnome',8:'troll',33:'skyborne_a',34:'skyborne_h'},CK={1:'warrior',2:'paladin',3:'hunter',4:'rogue',5:'priest',7:'shaman',8:'mage',9:'warlock',11:'druid'};
+ const keys=(m,K)=>m?Object.keys(K).filter(n=>bit(m,+n)).map(n=>K[n]).join(','):'',races=v=>keys(v.r||(v.s===1?4294967373:v.s===2?8589934770:0),RK);
+ const USED=new Set(links.en.flatMap(([,e])=>e.q)),WI=new Set(),WN=new Set();
+ const wq=Object.entries(QW.quests).filter(([n])=>USED.has(n)).map(([n,a])=>'  ['+lua(n)+'] = { '+a.map(v=>{(v.rw||[]).forEach(i=>WI.add(i));(v.ch||[]).forEach(g=>{WN.add(g[0]);if(g[1]==='d')WN.add(g[2]);if(g[1]==='r')g[2].forEach(i=>WI.add(i))});if(v.dg)WN.add(v.dg);
+  return '{ r = '+lua(races(v))+', c = '+lua(keys(v.c,CK))+', l = '+v.l+(v.xp?', xp = '+v.xp:'')+(v.hi?', hi = true':'')+(v.rw?', rw = { '+v.rw.join(', ')+' }':'')+(v.cq?', cq = true':'')+(v.dg?', dg = '+lua(v.dg):'')+(v.first?', first = true':'')+
+   (v.ch?', ch = { '+v.ch.map(g=>'{ '+lua(g[0])+', '+lua(g[1])+', '+(g[1]==='d'?lua(g[2]):g[1]==='c'?lua(keys(g[2],CK)):'{ '+g[2].join(', ')+' }')+' }').join(', ')+' }':'')+' }'}).join(', ')+' },');
+ s+='}\nForeverPathfinderWhy = {\n q = {\n'+wq.join('\n')+'\n },\n items = {\n'+[...WI].sort((a,b)=>a-b).filter(i=>QW.items[i]).map(i=>{const x=QW.items[i];return '  ['+i+'] = { '+lua(x[0]||'')+', '+(x[1]??-1)+', '+(x[2]??-1)+', '+(x[3]??-1)+', '+(x[4]??-1)+['es','fr'].filter(l=>NM[l][x[0]]).map(l=>', '+l+' = '+lua(NM[l][x[0]])).join('')+' },'}).join('\n')+
+  '\n },\n names = { es = { '+[...WN].filter(n=>NM.es[n]).sort().map(n=>'['+lua(n)+'] = '+lua(NM.es[n])).join(', ')+' }, fr = { '+[...WN].filter(n=>NM.fr[n]).sort().map(n=>'['+lua(n)+'] = '+lua(NM.fr[n])).join(', ')+' } },\n hand = {\n'+Object.entries(QW.hand).filter(([n])=>USED.has(n)).map(([n,t])=>'  ['+lua(n)+'] = '+L4(t)+',').join('\n')+'\n },\n';
  fs.writeFileSync(path.join(OUT,'Data.lua'),s+'}\n');
  const zip=path.join(ROOT,'ForeverPathfinder.zip');if(fs.existsSync(zip))fs.unlinkSync(zip);
  // tar di Windows (non quello di Git, che non fa zip): percorsi con / (lo zip di PowerShell usa \ e su Mac si estrae male)
