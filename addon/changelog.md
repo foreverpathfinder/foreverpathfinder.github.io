@@ -1,3 +1,9 @@
+### 1.10.36
+
+- Quests on the map now tell you why they're worth doing. Hover a quest giver's pin and each quest shows its reason under the name: a reward your class can use, the chain it starts (towards a dungeon, a class quest or a good reward), what it unlocks, and how much XP it gives.
+- The same reasons show up under "Now" on the Path tab.
+- Rewards only show if your class can use them: your armor type, weapons you can equip, cloaks, rings and bags.
+
 ### 1.10.35
 
 - New Quests page in the Class tab. It shows every class quest for your race and class, from 1 to 60.

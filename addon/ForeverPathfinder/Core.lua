@@ -88,7 +88,7 @@ local TT = {
     pMapT = "Trainer delle tue profession sulla mappa del mondo", pMapV = "Reagent vendor e Trade Supplies della tua fazione sulla mappa del mondo (con i materiali delle tue profession che vendono)",
     pCap = "%s %d/%d: impara %s prima di andare avanti (%s).", pCapT = "trainer: %s", pOfaTip = "Apre la ricetta in OneForAll (fonti, chi la conosce, skill-up)",
     pVendT = "Reagent vendor", pTradeT = "Trade Supplies", pCamp = "Camping", pGold = "Gold",
-    pSells = "Vende: %s",
+    pSells = "Vende: %s", whyRw = "Ricompensa: %s", whyCh = "Inizia chain: %s", whyGo = "Porta a: %s", whyDg = "%s (dungeon %s)", whyCq = "%s (quest di classe)", whyChRw = "%s → ricompensa: %s", whyDgQ = "Quest del dungeon %s", whyCls = "Quest di classe", whyXP = "%s XP", whyXPhi = "XP alta: %s", whyWith = "insieme a %s",
   },
   en = {
     level = "Lvl %d", stageWord = "STAGE", build = "Build: %s",
@@ -155,7 +155,7 @@ local TT = {
     pMapT = "Your profession trainers on the world map", pMapV = "Reagent vendors and Trade Supplies of your faction on the world map (with the materials of your professions they sell)",
     pCap = "%s %d/%d: learn %s before going on (%s).", pCapT = "trainer: %s", pOfaTip = "Opens the recipe in OneForAll (sources, who knows it, skill-ups)",
     pVendT = "Reagent vendor", pTradeT = "Trade Supplies", pCamp = "Camping", pGold = "Gold",
-    pSells = "Sells: %s",
+    pSells = "Sells: %s", whyRw = "Reward: %s", whyCh = "Starts chain: %s", whyGo = "Leads to: %s", whyDg = "%s (%s dungeon)", whyCq = "%s (class quest)", whyChRw = "%s → reward: %s", whyDgQ = "Dungeon quest: %s", whyCls = "Class quest", whyXP = "%s XP", whyXPhi = "High XP: %s", whyWith = "together with %s",
   },
   es = {
     level = "Nv. %d", stageWord = "ETAPA", build = "Build: %s",
@@ -222,7 +222,7 @@ local TT = {
     pMapT = "Los entrenadores de tus profesiones en el mapa del mundo", pMapV = "Reagent vendors y Trade Supplies de tu facción en el mapa del mundo (con los materiales de tus profesiones que venden)",
     pCap = "%s %d/%d: aprende %s antes de seguir (%s).", pCapT = "entrenador: %s", pOfaTip = "Abre la receta en OneForAll (fuentes, quién la sabe, skill-ups)",
     pVendT = "Reagent vendor", pTradeT = "Trade Supplies", pCamp = "Camping", pGold = "Oro",
-    pSells = "Vende: %s",
+    pSells = "Vende: %s", whyRw = "Recompensa: %s", whyCh = "Inicia cadena: %s", whyGo = "Lleva a: %s", whyDg = "%s (mazmorra %s)", whyCq = "%s (misión de clase)", whyChRw = "%s → recompensa: %s", whyDgQ = "Misión de la mazmorra %s", whyCls = "Misión de clase", whyXP = "%s XP", whyXPhi = "XP alta: %s", whyWith = "junto con %s",
   },
   fr = {
     level = "Niv. %d", stageWord = "ÉTAPE", build = "Build : %s",
@@ -289,7 +289,7 @@ local TT = {
     pMapT = "Les Trainers de vos métiers sur la carte du monde", pMapV = "Reagent vendors et Trade Supplies de votre faction sur la carte du monde (avec les matériaux de vos métiers qu’ils vendent)",
     pCap = "%s %d/%d : apprenez %s avant de continuer (%s).", pCapT = "Trainer : %s", pOfaTip = "Ouvre la recette dans OneForAll (sources, qui la connaît, skill-ups)",
     pVendT = "Reagent vendor", pTradeT = "Trade Supplies", pCamp = "Camping", pGold = "Or",
-    pSells = "Vend : %s",
+    pSells = "Vend : %s", whyRw = "Récompense : %s", whyCh = "Lance la chaîne : %s", whyGo = "Mène à : %s", whyDg = "%s (donjon %s)", whyCq = "%s (quête de classe)", whyChRw = "%s → récompense : %s", whyDgQ = "Quête du donjon %s", whyCls = "Quête de classe", whyXP = "%s XP", whyXPhi = "XP élevée : %s", whyWith = "avec %s",
   },
 }
 local T = TT.en
@@ -1100,9 +1100,16 @@ drawPath = function(g, k, v)
     local o = str(F.now, "ice", head .. questTag(cur[4]), x, BW - PAD - x)
     y = y - o:GetStringHeight() - 4
     if tail then local d = str(F.p, "mu", tail, CX, BW - PAD - CX); y = y - d:GetStringHeight() end
+    -- perché farle (1.10.36): una riga per quest, come nel tooltip della mappa
+    local L = LINKS[cur[4]]
+    if L and not L.any then
+      for _, q in ipairs(L.q) do
+        local w = V.why(q, L.q)
+        if w then y = y - 2; local d = str(F.p, "mu", "{" .. q .. "}: " .. w, CX, BW - PAD - CX); y = y - d:GetStringHeight() end
+      end
+    end
     y = math.min(y, top - 34) - 12
     -- pulsanti: mappa (l'azione principale), scheda di Questie, fatto
-    local L = LINKS[cur[4]]
     local q, p = L and not L.any and L.q[1], L and L.p[1]
     local bx = CX
     if on("map") and (q or p) then
@@ -2348,6 +2355,79 @@ minimapIcon = function()
   if DB.hide then DBI:Hide(ADDON) else DBI:Show(ADDON) end
 end
 
+-- perché fare una quest del percorso (1.10.36, richiesta dell'utente): ForeverPathfinderWhy di Data.lua, da src/tools/questwhy.js (ricompense
+-- e catene confermate da almeno 2 fonti, XP registrata in Forever, sblocchi scritti a mano). V.why(quest, quest della voce) → una riga
+-- «Ricompensa: … · Inizia chain: … · 1250 XP», per il tuo personaggio: la variante della quest che puoi fare, gli oggetti che la tua classe usa
+do
+  local W = ForeverPathfinderWhy or { q = {}, items = {}, names = {}, hand = {} }
+  -- sottoclassi delle armi per classe; armatura migliore: cloth 1, leather 2, mail 3 (Hunter e Shaman dal 40), plate 4 (Warrior e Paladin dal 40)
+  local WEAP = { WARRIOR = ",0,1,2,3,4,5,6,7,8,10,13,15,16,18,", PALADIN = ",0,1,4,5,6,7,8,", HUNTER = ",0,1,2,3,6,7,8,10,13,15,16,18,",
+    ROGUE = ",2,3,4,7,13,15,16,18,", PRIEST = ",4,10,15,19,", SHAMAN = ",0,1,4,5,10,13,15,", MAGE = ",7,10,15,19,", WARLOCK = ",7,10,15,19,",
+    DRUID = ",4,5,10,13,15," }
+  local ARM = { MAGE = 1, PRIEST = 1, WARLOCK = 1, ROGUE = 2, DRUID = 2, HUNTER = 2, SHAMAN = 2, WARRIOR = 3, PALADIN = 3 }
+  local UP40 = { HUNTER = true, SHAMAN = true, WARRIOR = true, PALADIN = true }
+  local RELIC = { PALADIN = 7, DRUID = 8, SHAMAN = 9 }
+  local SHIELD = { WARRIOR = true, PALADIN = true, SHAMAN = true }
+  local function nm(n) local t = W.names[LANG]; return t and t[n] or n end
+  -- l'oggetto i serve alla tua classe? bag sempre (soul bag solo il Warlock, quiver solo l'Hunter); armi e armature verdi o meglio che usi;
+  -- nelle quest di classe anche totem e reagent (cq). Restituisce il nome nella lingua dell'addon
+  function V.whyItem(i, cq)
+    local x = W.items[i]
+    if not x then return end
+    local cls = ((charKey() or ""):match("%-(%a+)$") or ""):upper() -- la classe della guida (anche con /fp set), come V.forMe
+    local c, sc, slot, ql, ok = x[2], x[3], x[4], x[5]
+    if c == 1 then ok = sc == 0 or (sc == 1 and cls == "WARLOCK")
+    elseif c == 11 then ok = cls == "HUNTER"
+    elseif c == 2 then ok = ql >= 2 and WEAP[cls] and WEAP[cls]:find("," .. sc .. ",", 1, true)
+    elseif c == 4 then
+      local best = (ARM[cls] or 1) + ((UP40[cls] and UnitLevel("player") >= 40) and 1 or 0)
+      ok = ql >= 2 and (sc == 0 or slot == 16 or sc == best or (sc == 6 and SHIELD[cls]) or sc == RELIC[cls])
+    else ok = cq and (c == 5 or c == 15) end
+    if ok then return x[LANG] or x[1] end
+  end
+  -- la variante della quest (quest omonime) che il personaggio può fare, la più vicina al suo livello
+  local function variant(en)
+    local lv, best, bd = UnitLevel("player")
+    for _, v in ipairs(W.q[en] or {}) do
+      if V.forMe(v.r, v.c) then local d = math.abs(v.l - lv); if not bd or d < bd then best, bd = v, d end end
+    end
+    return best
+  end
+  function V.why(q, others)
+    local en, out = enName(q), {}
+    local v, h = variant(enName(q)), W.hand[en]
+    if h then out[#out + 1] = h[LANG] or h.en end
+    if v then
+      local rn, rq
+      for _, i in ipairs(v.rw or {}) do
+        local n, ql = V.whyItem(i, v.cq), W.items[i] and W.items[i][5] or 0
+        if n and (not rq or ql > rq) then rn, rq = n, ql end
+      end
+      if rn then out[#out + 1] = T.whyRw:format(rn) end
+      if v.dg then out[#out + 1] = T.whyDgQ:format(nm(v.dg)) elseif v.cq then out[#out + 1] = T.whyCls end
+      local lab = v.first and T.whyCh or T.whyGo
+      for _, g in ipairs(v.ch or {}) do -- la prima meta che vale per te: dungeon, quest della tua classe, ricompensa che ti serve
+        local s
+        if g[2] == "d" and not v.dg then s = lab:format(T.whyDg:format(nm(g[1]), nm(g[3])))
+        elseif g[2] == "c" and not v.cq and V.forMe(nil, g[3]) then s = lab:format(T.whyCq:format(nm(g[1])))
+        elseif g[2] == "r" then
+          local n; for _, i in ipairs(g[3]) do n = n or V.whyItem(i, v.cq) end
+          if n then s = T.whyChRw:format(lab:format(nm(g[1])), n) end
+        end
+        if s then out[#out + 1] = s; break end
+      end
+      if v.xp then
+        out[#out + 1] = (v.hi and T.whyXPhi or T.whyXP):format(v.xp)
+      end
+    end
+    -- nient'altro che l'XP (o nemmeno quella): conviene perché la fai insieme alle altre quest della voce
+    if #out <= ((v and v.xp) and 1 or 0) then
+      for _, o in ipairs(others or {}) do if o ~= q then out[#out + 1] = T.whyWith:format(o); break end end
+    end
+    return out[1] and table.concat(out, " · ") or nil
+  end
+end
+
 -- mappa del mondo: i segnaposti della tappa (quella mostrata nel Percorso, o quella del tuo livello) sopra la mappa aperta
 local mapPins = {}
 -- quest di una voce che quell'NPC dà o ritira (per nome, da startedBy/finishedBy di Questie), da scrivere sotto il suo nome
@@ -2401,10 +2481,10 @@ local function stagePins()
       local id, q, sub = p[4] .. p[2], pq[1] and pq or L.q, pq[1] and table.concat(pq, ", ") or nil
       local o = seen[id]
       if o then -- stesso NPC in più voci della tappa: fatto solo se lo è in tutte, con le quest della prima voce ancora da fare
-        if o.done and not d then o.q, o.sub, o[5] = q, sub, t[1] end
+        if o.done and not d then o.q, o.sub, o[5], o.all = q, sub, t[1], L.q end
         o.done = o.done and d
       else
-        out[#out + 1] = { p[1], p[2], p[3], p[4], t[1], z = p.z, q = q, done = d, sub = sub }
+        out[#out + 1] = { p[1], p[2], p[3], p[4], t[1], z = p.z, q = q, done = d, sub = sub, all = L.q }
         seen[id] = out[#out]
       end
     end end
@@ -2621,7 +2701,13 @@ drawMapPins = function()
         pin.tx = pin:CreateTexture(nil, "OVERLAY"); pin.tx:SetAllPoints()
         pin:SetScript("OnEnter", function(self)
           GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:AddLine(self.p.who and self.p[4] .. ": " .. self.p.who or self.p[4])
-          if self.p.sub and self.p.sub ~= self.p[4] then GameTooltip:AddLine(self.p.sub, 0.91, 0.72, 0.29) end
+          if self.p.sub and self.p.q and self.p.q[1] then -- quest dell'NPC in oro, ognuna col suo perché sotto (1.10.36)
+            for _, q in ipairs(self.p.q) do
+              GameTooltip:AddLine(q, 0.91, 0.72, 0.29)
+              local w = V.why(q, self.p.all)
+              if w then GameTooltip:AddLine(w, 0.85, 0.85, 0.85, true) end
+            end
+          elseif self.p.sub and self.p.sub ~= self.p[4] then GameTooltip:AddLine(self.p.sub, 0.91, 0.72, 0.29) end
           if self.p.sells then GameTooltip:AddLine(T.pSells:format(self.p.sells), 0.85, 0.85, 0.85, true) end
           GameTooltip:AddLine("Forever Pathfinder" .. (self.p[5] and " · " .. T.level:format(self.p[5]) or ""), 1, 1, 1)
           GameTooltip:AddLine(self.hot and T.pinOff or T.pinOn, 0.58, 0.65, 0.75); GameTooltip:Show()
