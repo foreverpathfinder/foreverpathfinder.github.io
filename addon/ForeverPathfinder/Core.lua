@@ -1362,10 +1362,13 @@ function V.cqState(ch)
   end
   local last = 0
   for i, id in ipairs(ch) do if done(id) then last = i end end
+  local horde = UnitFactionGroup("player") == "Horde"
   local steps = {}
   for i, id in ipairs(ch) do
     local e = CQ[id] or { "#" .. id, 0, "", "" }
-    local by, z = e[LANG .. "By"] or e[3], e[LANG .. "Z"] or e[4]
+    local h = horde and e.h -- NPC dell'Orda quando la quest ne ha uno per fazione
+    local by = h and (h[LANG .. "By"] or h[1]) or e[LANG .. "By"] or e[3]
+    local z = h and (h[LANG .. "Z"] or h[2]) or e[LANG .. "Z"] or e[4]
     by, z = by ~= "" and by or nil, z ~= "" and z or nil
     steps[i] = { id, e[LANG] or e[1], by and (z and by .. ", " .. z or by) or z, by, z, lv = e[2], rq = e.rq or e[2] }
   end

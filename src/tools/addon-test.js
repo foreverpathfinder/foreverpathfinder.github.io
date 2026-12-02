@@ -23,8 +23,15 @@ let bad=0;
 // fazione anche secondo questinfo.json (stesso controllo della prova 4e per i dungeon); le quest che questinfo non ha non contano,
 // e nemmeno quelle con ID 77000–91999 che Forever ha davvero (XP registrata), perché questinfo le scarta e ne vede solo gli omonimi
 {const CQ=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/classquests.json'),'utf8')),SIDE={human:1,dwarf:1,gnome:1,nightelf:1,skyborne_a:1,orc:2,undead:2,troll:2,tauren:2,skyborne_h:2};
+ const START={human:['Elwynn Forest'],dwarf:['Dun Morogh'],gnome:['Dun Morogh'],nightelf:['Teldrassil'],orc:['Durotar'],troll:['Durotar'],tauren:['Mulgore'],undead:['Tirisfal Glades'],skyborne_a:['Zephras Isle'],skyborne_h:['Zephras Isle']},START_Z=new Set(Object.values(START).flat());
  for(const [k,chains] of Object.entries(CQ.k)){const [r,c]=k.split('-');for(const id of chains.flat()){const e=id>=77000&&id<=91999?null:QI[CQ.q[id].n]; // questinfo scarta gli ID 77000–91999 (Season of Discovery): lì vale solo per nome e sbaglia
   
+  {const e=CQ.q[id],fa=SIDE[r]===1?'A':'H',g=fa==='H'&&e.h?e.h:e,i0=chains.find(ch=>ch.includes(id)).indexOf(id)===0,lv=e.rq||e.lv;
+   // l'NPC mostrato è della fazione del personaggio (Magecraft, A Simple Request: uno per fazione, campo h)
+   if(g.f&&!g.f.includes(fa)&&!g.fo){ // fo: l'unico NPC che la dà è dell'altra fazione (es. Brave Stonetorch, tauren, per i Paladin dell'Alleanza)
+   bad++;console.log('ERRORE quest di classe',k,id,e.n,'NPC',g.by,'dell\'altra fazione')}
+   // il primo passo di una catena sotto il livello 10 (o a Zephras Isle) in una zona iniziale è della razza che nasce lì
+   if(i0&&START_Z.has(g.z)&&!START[r].includes(g.z)&&(lv<10||g.z==='Zephras Isle')){bad++;console.log('ERRORE quest di classe',k,id,e.n,'è della zona iniziale',g.z,'di un\'altra razza')}}
   if((CQ.ra[id]||[]).includes(r))continue; // razza aggiunta dalla maggioranza delle fonti (docs/quest-classe-fonti.md), QuestieDB non ce l'ha
   if(e&&!e.some(x=>(!x[0]||x[0]===SIDE[r])&&bit(x[1],RID[r])&&bit(x[2],CID[c]))){bad++;console.log('ERRORE quest di classe',k,id,CQ.q[id].n,'non è per questo personaggio secondo questinfo.json')}}}}
 for(const c of CASES){const L=lauxlib.luaL_newstate();lualib.luaL_openlibs(L);
