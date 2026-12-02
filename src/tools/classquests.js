@@ -46,6 +46,8 @@ for (const l of rd('cls.txt').trim().split('\n')) { const [c, s] = l.split('=');
 // --- Polestar forever-db e addon di guide
 const PSD = path.join(DIR, 'guides/polestar/forever-db/data'), jl = f => fs.readFileSync(path.join(PSD, f + '.jsonl'), 'utf8').trim().split(/\r?\n/).map(l => JSON.parse(l));
 const PS = {}; for (const x of jl('quest')) PS[x.id] = x;
+// quest che Polestar toglie perché non sono in Forever (corrections/quests.json, remove: tabelle del server, registrazioni dei giocatori)
+const PSREM = {}; for (const [id, x] of Object.entries(JSON.parse(fs.readFileSync(path.join(PSD, '../corrections/quests.json'), 'utf8')))) if (x.remove) PSREM[id] = x.note || '';
 const PSPRE = {}; for (const x of jl('quest_prereq')) (PSPRE[x.quest] = PSPRE[x.quest] || new Set()).add(x.pre);
 const PSN = {}; for (const x of jl('npc')) PSN[x.id] = x.name;
 const PSS = {}; for (const x of jl('quest_start')) if (x.kind === 'npc' && PSN[x.id]) (PSS[x.quest] = PSS[x.quest] || []).push(PSN[x.id]);
@@ -60,7 +62,7 @@ const C = { WARRIOR: 1, PALADIN: 2, HUNTER: 4, ROGUE: 8, PRIEST: 16, SHAMAN: 64,
 const ev = (x, T) => { if (x == null) return 0; if (typeof x === 'number') return x; let v = 0; for (const m of String(x).matchAll(/([+-]?)\s*(?:\w+IDs\.)?(\w+)/g)) { const n = /^\d+$/.test(m[2]) ? +m[2] : T[m[2]]; if (n === undefined) throw new Error('costante ' + m[2]); v += m[1] === '-' ? -n : n; } return v; };
 const bit = (m, b) => Math.floor(m / b) % 2 === 1;
 // stesse correzioni di FIX in questinfo.js (razze che QuestieDB non dà): tenerle uguali
-const FIXR = { 6126: R.SKYBORNE_HORDE, 27: R.SKYBORNE_ALLIANCE, 98529: R.ALL_HORDE }; // 98529: Junkboxes Needed dell’Orda (Wowhead Forever); l’Alleanza ha la 8249
+const FIXR = { 6126: R.SKYBORNE_HORDE, 27: R.SKYBORNE_ALLIANCE, 98529: R.ALL_HORDE, 97183: R.ALL_HORDE }; // 97183: Blessed Arcanite Barding dei Forsaken (QuestieDB senza razze né NPC; la sua serie su Wowhead la dà Danitha Morr), l’Alleanza ha la 7644 // 98529: Junkboxes Needed dell’Orda (Wowhead Forever); l’Alleanza ha la 8249
 const RB = { human: R.HUMAN, orc: R.ORC, dwarf: R.DWARF, nightelf: R.NIGHT_ELF, undead: R.UNDEAD, tauren: R.TAUREN, gnome: R.GNOME, troll: R.TROLL, skyborne_a: R.SKYBORNE_ALLIANCE, skyborne_h: R.SKYBORNE_HORDE };
 const FAC = { human: 'A', dwarf: 'A', gnome: 'A', nightelf: 'A', skyborne_a: 'A', orc: 'H', troll: 'H', tauren: 'H', undead: 'H', skyborne_h: 'H' };
 const CLS = { warrior: C.WARRIOR, paladin: C.PALADIN, hunter: C.HUNTER, rogue: C.ROGUE, priest: C.PRIEST, shaman: C.SHAMAN, mage: C.MAGE, warlock: C.WARLOCK, druid: C.DRUID };
@@ -74,7 +76,6 @@ const npcOf = id => N[id] ? { n: N[id][0], z: /^zona \d+$/.test(N[id][1] || '') 
 // pagine web e commenti dei giocatori su Forever (controllati a mano il 1° dic 2026, per le quest rimaste da verificare): un voto di
 // Forever come le guide; c = 0: in Forever non è una quest di classe (fuori, col perché)
 const WEB = {
-  95771: { c: C.PALADIN, n: 'quest segreta solo per Paladin (commenti di Wowhead Forever, warcraft.wiki.gg/wiki/A_Taste_of_Darkness)' },
   98529: { c: C.ROGUE, n: 'Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed)' },
   92479: { c: C.HUNTER, n: 'si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato' },
   81919: { c: 0, n: 'un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi' },
@@ -104,6 +105,7 @@ for (const [cls, cb] of Object.entries(CLS)) {
     if (RAID.has(String(q.z)) || /Valthalak|Components of Importance|An Earnest Proposition/.test(q.n)) { OUT[tag] = 'raid o set dei dungeon 0.5 (fuori dal leveling)'; continue; }
     if (q.sk || /^Camping 101/.test(q.n)) { OUT[tag] = 'quest di profession'; continue; }
     if (qc && nbits(qc) >= 3) { OUT[tag] = 'per 3 classi o più (non è di classe)'; continue; }
+    if (PSREM[id] !== undefined) { OUT[tag] = 'non c’è in Forever: ' + PSREM[id].split('. ')[0] + ' (Polestar forever-db, correzioni)'; continue; }
     if (WEB[id] && !WEB[id].c) { OUT[tag] = 'non è di classe in Forever: ' + WEB[id].n; continue; }
     VOTE[id] = m;
     if (t.db && t.fpro >= 2 && t.pro.length > t.con.length) inc[id] = t.pro;
@@ -114,6 +116,12 @@ for (const [cls, cb] of Object.entries(CLS)) {
 // voti: QuestieDB e Polestar forever-db (maschere delle razze), le guide di Polestar (passi `only` per razza: solo voti a favore).
 // Il Classic non vota: Forever ha combinazioni razza-classe nuove. A pari voti vale QuestieDB. RACE: dove il risultato non è QuestieDB
 const RACE = {};
+// zone iniziali: una quest sotto il livello 10 data solo da NPC di zone iniziali (o di Zephras Isle, a ogni livello: è un'isola dei soli
+// Skyborne) è della razza che nasce lì. QuestieDB apre a tutta la fazione le lettere di classe di Zephras Isle e le prime quest dei
+// Warlock (Beginnings a Dun Morogh, Piercing the Veil a Tirisfal...), così uno gnomo mago vedeva A Student of the Arcane degli Skyborne
+const START = { human: ['Elwynn Forest'], dwarf: ['Dun Morogh'], gnome: ['Dun Morogh'], nightelf: ['Teldrassil'], orc: ['Durotar'], troll: ['Durotar'], tauren: ['Mulgore'], undead: ['Tirisfal Glades'], skyborne_a: ['zona zoneIDs.ZEPHRAS_ISLE'], skyborne_h: ['zona zoneIDs.ZEPHRAS_ISLE'] };
+const START_Z = new Set(Object.values(START).flat()), ZEPH = 'zona zoneIDs.ZEPHRAS_ISLE';
+const startOk = (id, rk, cls) => { if (Q[id].pre.some(p => IN[cls][p])) return true; /* solo i primi passi: a metà catena l'NPC può essere evocato (Minor Manifestation of Earth) */ const g = Q[id].by.map(b => N[b]).filter(Boolean).map(n => n[1]); if (!g.length || !g.every(z => START_Z.has(z))) return true; if (!g.every(z => z === ZEPH) && (Q[id].rq || Q[id].lv) >= 10) return true; return g.some(z => START[rk].includes(z)); };
 const raceOk = (id, rk) => {
   const q = Q[id], r = ev(q.r, R) + (FIXR[id] || 0), pr = PS[id] && PS[id].races, gr = GV.r[id] || [];
   let yes = 0, no = 0; const v = x => x ? yes++ : no++;
@@ -137,13 +145,18 @@ for (const f of ['alliance', 'horde']) for (const [rk0, r] of Object.entries(JSO
 const PRE = {
   1842: [1839], // Satyr Hooves la dà Ula'elek: viene dopo «Ula'elek and the Brutal Gauntlets» (Classic, Polestar), non dopo Brutal Hauberk (QuestieDB, Polestar)
 };
-const preOf = id => { const q = Q[id]; if (PRE[id]) return { g: [], s: PRE[id] }; return { g: q.pg, s: [...new Set([...q.ps, ...(q.pg.length ? [] : [...new Set([...(CMPRE[id] || []), ...[...(PSPRE[id] || [])].filter(p => preVotes(id, p) >= 2)])].sort((a, b) => a - b))])] }; };
-const preVotes = (id, p) => +Q[id].pre.includes(p) + +(CMPRE[id] || new Set()).has(p) + +(PSPRE[id] || new Set()).has(p) + +(PAIR[id] || new Set()).has(p);
+// serie di Wowhead Forever (riquadro «Series» delle pagine delle quest, letto il 2 dic 2026) dove nessun'altra fonte dà l'ordine;
+// 81766 → 96476 → 81790: «Leads to the quest called Materials of Significance» (commento su In Search of Aeonas)
+const SERIES = [[79945, 79946, 79963, 79970], [81762, 81764, 81765], [81885, 82135], [81766, 96476, 81790], [84318, 84319, 84330, 84414, 84332], [91208, 91209],
+  [97022, 94971], [96438, 79939, 79940], [97174, 97175, 97177, 97176, 97182], [97178, 97179], [97183, 97184, 97185]];
+const SPRE = {}; for (const ch of SERIES) ch.slice(1).forEach((id, i) => (SPRE[id] = SPRE[id] || new Set()).add(ch[i]));
+const preOf = id => { const q = Q[id]; if (PRE[id]) return { g: [], s: PRE[id] }; return { g: q.pg, s: [...new Set([...q.ps, ...(SPRE[id] || []), ...(q.pg.length ? [] : [...new Set([...(CMPRE[id] || []), ...[...(PSPRE[id] || [])].filter(p => preVotes(id, p) >= 2)])].sort((a, b) => a - b))])] }; };
+const preVotes = (id, p) => +Q[id].pre.includes(p) + +(SPRE[id] || new Set()).has(p) + +(CMPRE[id] || new Set()).has(p) + +(PSPRE[id] || new Set()).has(p) + +(PAIR[id] || new Set()).has(p);
 const HOME = { human: 'Stormwind City', dwarf: 'Ironforge', gnome: 'Ironforge', nightelf: 'Darnassus', orc: 'Orgrimmar', troll: 'Orgrimmar', tauren: 'Thunder Bluff', undead: 'Undercity' };
 const K = {}, used = new Set(), GAP = {}; // GAP: catene che QuestieDB interrompe per una razza
 const gap = (rk, cls, id, why) => { const k = cls + ' ' + id + ' ' + Q[id].n + ': ' + why; (GAP[k] = GAP[k] || []).push(rk); };
 for (const [rk, cls] of combos) {
-  const set = new Set(Object.keys(IN[cls]).filter(id => raceOk(id, rk)).map(Number));
+  const set = new Set(Object.keys(IN[cls]).filter(id => raceOk(id, rk) && startOk(id, rk, cls)).map(Number));
   const inCls = id => IN[cls][id];
   // senza i passi prima (quest di classe che questa razza non può fare) la quest non si può prendere: via, finché non cambia niente
   for (let again = true; again;) {
@@ -196,6 +209,7 @@ const loc = (T, L) => { const m = {}; for (const f of [T + '-' + L + '.lua', 'tr
 const LQ = { es: loc('Quests', 'esES'), fr: loc('Quests', 'frFR') }, LN = { es: loc('Npcs', 'esES'), fr: loc('Npcs', 'frFR') };
 const ZL = { es: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/i18n/names-es.json'), 'utf8')), fr: JSON.parse(fs.readFileSync(path.join(ROOT, 'src/i18n/names-fr.json'), 'utf8')) };
 // --- schede delle quest e controlli fra le fonti
+const USEDF = {}; for (const [k, ch] of Object.entries(K)) for (const id of ch.flat()) (USEDF[id] = USEDF[id] || new Set()).add(FAC[k.split('-')[0]]);
 const q = {}, notes = [];
 for (const id of [...used].sort((a, b) => a - b)) {
   const x = Q[id], cm = CM[id], wm = WM[id], w = WH[id];
@@ -206,15 +220,23 @@ for (const id of [...used].sort((a, b) => a - b)) {
   let giver = gs.slice().sort((a, b) => gv(b.n) - gv(a.n))[0], fromWh = false;
   const other = [...wb, ...GS.Polestar].sort((a, b) => gv(b) - gv(a))[0];
   if (other && (!giver || gv(other) > gv(giver.n))) { const nid = Object.keys(N).find(k => N[k][0] === other); giver = nid ? npcOf(nid) : { n: other, z: '' }; fromWh = true; }
-  const gid = giver && (fromWh ? +(Object.keys(N).find(k => N[k][0] === giver.n) || 0) : x.by[gs.indexOf(giver)]);
+  // una quest che si prende in tutte e due le fazioni ha spesso un NPC per fazione (Magecraft, A Simple Request): a ognuna il suo.
+  // by/z = NPC dell'Alleanza (o della sola fazione che la fa), h = quello dell'Orda se è un altro
+  const okF = (g, f) => !g.f || g.f.includes(f), d0 = [];
+  const forF = f => !giver || okF(giver, f) ? giver : gs.filter(g => okF(g, f)).sort((a, b) => gv(b.n) - gv(a.n))[0] || giver;
+  const byA = USEDF[id].has('A') ? forF('A') : null, byH = USEDF[id].has('H') ? forF('H') : null;
+  const gidOf = g => g && (gs.includes(g) ? x.by[gs.indexOf(g)] : +(Object.keys(N).find(k => N[k][0] === g.n) || 0));
+  const fields = (g, fa) => { const o = {}; if (!g) return o; if (!okF(g, fa) && gs.every(x => !okF(x, fa))) { o.fo = 1; d0.push('chi la dà: ' + g.n + ' è dell’altra fazione ma è l’unico NPC che la dà (QuestieDB' + ((PSS[id] || []).includes(g.n) ? ', Polestar' : '') + ')'); } o.by = g.n; if (g.z) o.z = g.z; if (g.f) o.f = g.f; /* f: fazione dell'NPC, per addon-test */ const gi = gidOf(g); for (const L of ['es', 'fr']) { if (gi && LN[L][gi] && LN[L][gi] !== g.n) o[L + 'By'] = LN[L][gi]; if (ZL[L][g.z]) o[L + 'Z'] = ZL[L][g.z]; } return o; };
+  giver = byA || byH;
   const e = { n: x.n, lv: x.lv > 0 ? x.lv : x.rq || 0 };
   if (x.rq > 0 && x.rq !== e.lv) e.rq = x.rq; // livello richiesto per prenderla (la pagina la mette «più avanti» se sei sotto)
-  if (giver) { e.by = giver.n; if (giver.z) e.z = giver.z; }
-  for (const L of ['es', 'fr']) { if (LQ[L][id] && LQ[L][id] !== x.n) e[L] = LQ[L][id]; if (gid && LN[L][gid] && LN[L][gid] !== giver.n) e[L + 'By'] = LN[L][gid]; if (giver && ZL[L][giver.z]) e[L + 'Z'] = ZL[L][giver.z]; }
+  Object.assign(e, fields(giver, byA ? 'A' : 'H'));
+  if (byA && byH && byH !== byA) e.h = fields(byH, 'H');
+  for (const L of ['es', 'fr']) if (LQ[L][id] && LQ[L][id] !== x.n) e[L] = LQ[L][id];
   if (x.x.length) e.x = x.x;
   // fonti: c = Classic (CMaNGOS) uguale; f = solo Forever (non c'è nel Classic)
   e.src = cm ? 'c' : 'f';
-  const d = [];
+  const d = d0;
   if (cm && cm.n !== x.n) d.push('nome nel Classic «' + cm.n + '»');
   if (wm && wm.n !== x.n) d.push('nome su Wowhead Forever «' + wm.n + '»');
   if (w && w.lv && e.lv && w.lv !== e.lv) d.push('livello ' + e.lv + ' in QuestieDB, ' + w.lv + ' su Wowhead Forever');
@@ -245,9 +267,13 @@ md += '- **Polestar forever-db** ' + PSVER + ' (repo `fitzforge/polestar`, carte
 md += '- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, ' + (GV.files.rxp || 0) + ' file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, ' + (GV.files.wowpro || 0) + '), Azeroth Pilot Reloaded (`Routes/Forever`, ' + (GV.files.apr || 0) + '), Polestar (`guides/forever`, ' + (GV.files.polestar || 0) + ', con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.\n';
 md += '- **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.\n';
 md += '- **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: ' + Object.entries(WEB).map(([id, w]) => (Q[id] ? Q[id].n : id) + ' (' + id + '): ' + w.n).join('; ') + '.\n';
+md += '- **Serie di Wowhead Forever** (riquadro «Series» delle pagine, letto il 2 dicembre 2026) per le catene che nessun’altra fonte ordina: ' + SERIES.map(ch => ch.map(i => Q[i] ? Q[i].n : i).join(' → ')).join('; ') + '.\n';
+md += '- **Quest che non sono in Forever** secondo le correzioni di Polestar (tabelle del server, registrazioni dei giocatori): fuori per tutti. Es. A Taste of Darkness (95771), segnalata da un giocatore: l’NPC non la dà.\n';
 md += '- Non lette: Guidelime (con TUGs e Sage), Dugi Guides e Joana’s (codice chiuso, non installati nella cartella AddOns del gioco), Follow The Arrow (senza file Forever).\n\n';
 md += '## Regole\n\n- **Classe.** Ogni fonte vota con le classi che dà alla quest (QuestieDB, Wowhead, Polestar forever-db, guida di Polestar, RestedXP, WoW-Pro, APR, Classic); chi non dà classi non vota. La quest entra per una classe se almeno **2 fonti di Forever** la danno a quella classe, almeno una è un database (QuestieDB, Wowhead o Polestar forever-db) e i voti a favore (Classic compreso) superano quelli contro. Una guida vota solo se la quest è in passi per 1 o 2 classi e mai in passi per tutti: le guide cambiano strada per classe, e un passo «solo Warlock» non fa di una quest di Westfall una quest di classe.\n';
 md += '- **Razze.** Votano QuestieDB, Polestar forever-db e le guide di Polestar (righe `only` con la razza); il Classic no, perché Forever ha combinazioni razza-classe nuove. Vince la maggioranza, a pari voti QuestieDB (con le correzioni di `questinfo.js`). Senza razze in nessuna fonte, vale la fazione di chi dà la quest.\n';
+md += '- **Zone iniziali.** Il primo passo di una catena sotto il livello 10, dato solo da NPC di zone iniziali (Elwynn Forest, Dun Morogh, Teldrassil, Durotar, Mulgore, Tirisfal Glades; Zephras Isle a ogni livello), è della razza che nasce lì: QuestieDB apre a tutta la fazione le lettere di classe degli Skyborne e le prime quest dei Warlock.\n';
+md += '- **Fazione dell’NPC.** Una quest che si prende in tutte e due le fazioni mostra a ognuna il suo NPC (es. Magecraft: Juli Stormkettle all’Alleanza, Pierce Shackleton all’Orda). `addon-test.js` controlla su ogni razza-classe NPC, fazione e zone iniziali.\n';
 md += '- **Catene.** Le quest prima sono quelle di QuestieDB più, come alternative, quelle del Classic e di Polestar (un passo che dà solo Polestar serve confermato da un’altra fonte). Fra le alternative vince quella della capitale della razza, poi quella che danno più fonti (QuestieDB, Classic, Polestar, guide che consegnano l’una e prendono l’altra nello stesso passo). Fra linee che si escludono (es. le Call of Earth delle razze dell’Orda) vince quella che le guide di Polestar e il Classic danno alla razza, poi quella coi passaggi confermati da più fonti.\n';
 md += '- **Chi la dà.** Il nome che più fonti danno fra QuestieDB, la mappa di Wowhead e Polestar; il Classic conta mezzo voto. A pari voti QuestieDB.\n';
 md += '- Fuori: raid (Zul’Gurub, Ahn’Qiraj e guerra di Silithus, Naxxramas, Atiesh), set dei dungeon 0.5, quest di profession, eventi, quest aperte a 3 classi o più, quest `<NYI>`.\n';

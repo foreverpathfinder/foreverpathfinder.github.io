@@ -1,8 +1,10 @@
-### 1.10.36
+### 1.10.37
 
 - Quests on the map now tell you why they're worth doing. Hover a quest giver's pin and each quest shows its reason under the name: a reward your class can use, the chain it starts (towards a dungeon, a class quest or a good reward), what it unlocks, and how much XP it gives.
 - The same reasons show up under "Now" on the Path tab.
 - Rewards only show if your class can use them: your armor type, weapons you can equip, cloaks, rings and bags.
+- Class quests: you no longer see quests meant for another race or faction. A Gnome Mage was offered the Skyborne Mage's first letter, and other races got the Skyborne starting letters and other races' first Warlock quests. Quests you can take in both factions now show the quest giver of your own faction.
+- Paladin: A Taste of Darkness is gone from the Quests page, because it isn't in the game on Forever. The Paladin chains (Aeonas, the Undead Paladin charger, Oi! and others) now show their steps in order instead of as separate quests.
 
 ### 1.10.35
 
