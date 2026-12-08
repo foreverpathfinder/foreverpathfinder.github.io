@@ -1,7 +1,7 @@
 {
  "cls": "paladin",
  "src": "https://foreverchanges.pro/talents/paladin",
- "fetched": "2026-11-14",
+ "fetched": "2026-12-08",
  "wfSame": true,
  "trees": [
   {
@@ -173,8 +173,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "8% of base mana · 40 yd range · Instant",
-     "r1": "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time.",
-     "rmax": "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
+     "r1": "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time.",
+     "rmax": "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
     },
     "consecrated-ground": {
      "index": 12,
@@ -201,8 +201,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "160 Mana · 20 yd range · Instant · 10 sec cooldown",
-     "r1": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally.",
-     "rmax": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+     "r1": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally.",
+     "rmax": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
     },
     "boundless-light": {
      "index": 14,
@@ -425,8 +425,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "While Righteous Fury is active, all damage taken is reduced by 3%.",
-     "rmax": "While Righteous Fury is active, all damage taken is reduced by 9%."
+     "r1": "While Righteous Fury is active, all damage taken is reduced by 4%.",
+     "rmax": "While Righteous Fury is active, all damage taken is reduced by 12%."
     },
     "anticipation": {
      "index": 11,
@@ -467,8 +467,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "100 Mana · Instant · 10 sec cooldown",
-     "r1": "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges.",
-     "rmax": "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
+     "r1": "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges.",
+     "rmax": "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
     },
     "reckoning": {
      "index": 14,

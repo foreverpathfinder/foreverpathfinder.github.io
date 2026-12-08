@@ -1,7 +1,7 @@
 {
  "cls": "priest",
  "src": "https://foreverchanges.pro/talents/priest",
- "fetched": "2026-11-14",
+ "fetched": "2026-12-08",
  "wfSame": true,
  "trees": [
   {
@@ -653,8 +653,8 @@
      "req": "mind-flay",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage.",
-     "rmax": "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."
+     "r1": "Each instance of damage of Mind Flay deals 18% more damage than its previous instance of damage.",
+     "rmax": "Each instance of damage of Mind Flay deals 35% more damage than its previous instance of damage."
     },
     "dark-inspiration": {
      "index": 9,
@@ -681,8 +681,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "40 Mana · 30 yd range · Instant · 30 sec cooldown",
-     "r1": "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec.",
-     "rmax": "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec."
+     "r1": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect.",
+     "rmax": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
     },
     "shadow-weaving": {
      "index": 11,
@@ -695,8 +695,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
-     "rmax": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+     "r1": "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.",
+     "rmax": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
     },
     "silence": {
      "index": 12,

@@ -1,6 +1,6 @@
 # Quest di classe: fonti e controlli
 
-Generato da `node src/tools/classquests.js <cartella>` il 2026-12-02 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
+Generato da `node src/tools/classquests.js <cartella>` il 2026-12-08 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
 
 ## Fonti
 
@@ -9,7 +9,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - **QuestieDB per Forever** (repo `Questie/QuestieDB`, dati del client di Forever più tracce raccolte in gioco): elenco, classi, razze, catene (`preQuestSingle`/`preQuestGroup`), esclusive, chi dà la quest, nomi spagnoli e francesi (`l10n/Forever`).
 - **Wowhead Forever** (database di Forever): elenchi «Class-specific» per classe (`wowhead.com/forever/quests?filter=37;<classe>;0`) e quest giver della mappa del mondo.
 - **Polestar forever-db** 2026.11.2 (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.
-- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 23 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 204), Polestar (`guides/forever`, 283, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
+- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 24 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 210), Polestar (`guides/forever`, 285, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
 - **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.
 - **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: Dragonslayer's Helm (78132): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Shield (78133): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Lance (78134): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Brought to Heel (81919): un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi; Beach Bot (84135): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Poacher's Den (84211): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Rift Away (84213): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); A Scribbled Letter (92479): si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato; Junkboxes Needed (98529): Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed).
 - **Serie di Wowhead Forever** (riquadro «Series» delle pagine, letto il 2 dicembre 2026) per le catene che nessun’altra fonte ordina: Orders from the Grand Crusader → A Brother In Need → By The Light's Grace → Aeonas the Vindicated; Some Good News → The Mysterious Merchant → Elrick, Paladin of the Silver Hand; The Ritual → The Price of Hope; The Bloody Missive → In Search of Aeonas → Materials of Significance; Oi! → Oh No Ye Don't! → A Wee Bit O' Necromancy → Send Me On Me Way → A Thane's Gratitude; Coming to Terms → Continue Your Training; Report to Danitha → A Paladin's Steed; Battle at the Mannoroc Coven → The Broken Hammer → A Lost Brother; A Worthy Endeavor → Due Sacrifice → Acts of Mercy → Exorcising Terrordale → An Offering of Vengeance; Ott of Tarren Mill → Collection of Goods; Blessed Arcanite Barding → The Divination Scryer → Justice and Retribution.
@@ -63,7 +63,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Simple Scroll (3095, 1) — undead
 - Speak with Dillinger (1818, 10) → Ulag the Cleaver (1819, 10) → Speak with Coleman (1820, 10) → Agamand Heirlooms (1821, 11) → Heirloom Weapon (1822, 11) — undead
 
-### Paladin (44)
+### Paladin (43)
 
 - Consecrated Letter (3101, 1) — human
 - The Symbol of Life (1790, 12) — human
@@ -75,10 +75,9 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - A Strange Artifact (78088 f, 30) → Advice From Stormwind (78089 f, 30) → A Second Opinion (78090 f, 30) → Earning Your Salt (78091 f, 30) → It Must Be Destroyed (78092 f, 30) → Return to Delgren (78093 f, 30) — human, dwarf
 - The Tome of Nobility (1661, 40) — human, dwarf
 - The Tome of Nobility (4485, 40) — human, dwarf
-- Orders from the Grand Crusader (79945 f, 40) → A Brother In Need (79946 f, 40) → By The Light's Grace (79963 f, 40) → Aeonas the Vindicated (79970 f, 40) — human, dwarf
 - Battle at the Mannoroc Coven (96438 f, 40) → The Broken Hammer (79939 f, 40) → A Lost Brother (79940 f, 40) — human, dwarf
 - Aeonas's Secret Refuge (96449 f, 40) — human, dwarf
-- Some Good News (81762 f, 50) → The Mysterious Merchant (81764 f, 50) → Elrick, Paladin of the Silver Hand (81765 f, 50) — human, dwarf
+- Orders from the Grand Crusader (79945 f, 40) → A Brother In Need (79946 f, 40) → By The Light's Grace (79963 f, 40) → Aeonas the Vindicated (79970 f, 40) → Some Good News (81762 f, 50) → The Mysterious Merchant (81764 f, 50) → Elrick, Paladin of the Silver Hand (81765 f, 50) — human, dwarf
 - The Bloody Missive (81766 f, 50) → In Search of Aeonas (96476 f, 53) → Materials of Significance (81790 f, 53) — human, dwarf
 - Chillwind Point (8415, 52) → Dispelling Evil (8414, 52) → Inert Scourgestones (8416, 52) → Forging the Mightstone (8418, 52) — human, dwarf
 - The Ritual (81885 f, 53) → The Price of Hope (82135 f, 53) — human, dwarf
@@ -86,8 +85,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Oi! (84318 f, 57) → Oh No Ye Don't! (84319 f, 58) → A Wee Bit O' Necromancy (84330 f, 59) → Send Me On Me Way (84414 f, 59) → A Thane's Gratitude (84332 f, 59) — human, dwarf
 - The Light and How To Swing It (7501, 60) — human, dwarf, undead
 - Foror's Compendium (7507, 60) → The Forging of Quel'Serrar (7508, 60) → The Forging of Quel'Serrar (7509, 60) — human, dwarf, undead
-- Lord Grayson Shadowbreaker (7638, 60) → Emphasis on Sacrifice (7637, 60) → To Show Due Judgment (7639, 60) → Exorcising Terrordale (7640, 60) → The Work of Grimand Elmore (7641, 60) → Collection of Goods (7642, 60) → Grimand's Finest Work (7648, 60) — human, dwarf
-- Lord Grayson Shadowbreaker (7638, 60) → Emphasis on Sacrifice (7637, 60) → To Show Due Judgment (7639, 60) → Exorcising Terrordale (7640, 60) → The Work of Grimand Elmore (7641, 60) → Collection of Goods (7642, 60) → Ancient Equine Spirit (7643, 60) → Blessed Arcanite Barding (7644, 60) → The Divination Scryer (7646, 60) → Judgment and Redemption (7647, 60) → Again Into the Great Ossuary (7666, 60) — human, dwarf
+- Lord Grayson Shadowbreaker (7638, 60) → Emphasis on Sacrifice (7637, 60) → To Show Due Judgment (7639, 60) → Exorcising Terrordale (7640, 60) → The Work of Grimand Elmore (7641, 60) → Collection of Goods (7642, 60) → Grimand's Finest Work (7648, 60) → Ancient Equine Spirit (7643, 60) → Blessed Arcanite Barding (7644, 60) → The Divination Scryer (7646, 60) → Judgment and Redemption (7647, 60) → Again Into the Great Ossuary (7666, 60) — human, dwarf
 - Manna-Enriched Horse Feed (7645, 60) — human, dwarf
 - Consecrated Rune (3107, 1) — dwarf
 - The Symbol of Life (1789, 12) — dwarf
@@ -103,6 +101,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Seeking the Kor Gem (95042 f, 25) — undead
 - Report to Danitha (97022 f, 40) → A Paladin's Steed (94971 f, 40) — undead
 - Oi! (84318 f, 57) → Oh No Ye Don't! (84319 f, 58) — undead
+- The Knight of Mourning (93030 f, 58) — undead
 - The Reliquary of Tyr (99187 f, 58) — undead
 - A Worthy Endeavor (97174 f, 60) → Due Sacrifice (97175 f, 60) → Acts of Mercy (97177 f, 60) → Exorcising Terrordale (97176 f, 60) → An Offering of Vengeance (97182 f, 60) — undead
 - Ott of Tarren Mill (97178 f, 60) → Collection of Goods (97179 f, 60) — undead
@@ -133,7 +132,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Etched Note (3092, 1) — tauren
 - The Hunter's Path (6065, 10) → Taming the Beast (6061, 10) → Taming the Beast (6087, 10) → Taming the Beast (6088, 10) → Training the Beast (6089, 10) — tauren
 
-### Rogue (35)
+### Rogue (31)
 
 - Encrypted Letter (3102, 1) — human
 - Seek out SI: 7 (2205, 10) → Snatch and Grab (2206, 10) — human, skyborne_a
@@ -143,12 +142,9 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - The Horn of Xelthos (78261 f, 23) → The Horn of Xelthos (78307 f, 23) → The Eye of Bhossca (78676 f, 35) → The Eye of Bhossca (78699 f, 35) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - The Manor, Ravenholdt (6681, 24) → Syndicate Sabotage (96779 f, 24) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - The Manor, Ravenholdt (6681, 24) → A Way In (96783 f, 36) → Master of Disguise (96784 f, 36) → Ain't No Telling (96785 f, 36) → The Syndicate Sting (96786 f, 36) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
-- The Manor, Ravenholdt (6681, 24) → What's the Big Idea? (96781 f, 36) → Covert Extraction (96782 f, 36) — human, dwarf, gnome, nightelf, skyborne_a
+- The Manor, Ravenholdt (6681, 24) → What's the Big Idea? (96781 f, 36) → Covert Extraction (96782 f, 36) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - The Manor, Ravenholdt (6681, 24) → Syndicate Emblems (6701, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
-- Best Laid Plans (80453 f, 50) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
-- One Last Drop (80454 f, 50) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
-- Biding Our Time (80455 f, 50) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
-- Fool Me Twice (80526 f, 50) → The Talisman of Kazdor (80411 f, 50) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
+- Fool Me Twice (80526 f, 50) → The Talisman of Kazdor (80411 f, 50) → Best Laid Plans (80453 f, 50) → One Last Drop (80454 f, 50) → Biding Our Time (80455 f, 50) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - A Simple Request (8233, 52) → Sealed Azure Bag (8234, 52) → Encoded Fragments (8235, 52) → The Azure Key (8236, 52) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - Garona: A Study on Stealth and Treachery (7498, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
 - Junkboxes Needed (8249, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, undead, skyborne_h
@@ -164,18 +160,18 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Therzok (1859, 10) → The Shattered Hand (1963, 13) → The Shattered Hand (1858, 13) — orc
 - Find the Shattered Hand (2378, 16) → Zando'zan (2379, 16) → Wrenix of Ratchet (2382, 16) → Plundering the Plunderers (2381, 18) — orc, troll, undead, skyborne_h
 - The Shattered Salute (2460, 20) → Deep Cover (2458, 20) → Mission: Possible But Not Probable (2478, 24) → Hinott's Assistance (2479, 26) → Hinott's Assistance (2480, 20) — orc, troll, undead, skyborne_h
-- The Manor, Ravenholdt (6681, 24) → What's the Big Idea? (96781 f, 36) — orc, troll, undead, skyborne_h
 - Junkboxes Needed (98529 f, 60) — orc, troll, undead, skyborne_h
 - Encrypted Tablet (3083, 1) — troll
 - Encrypted Scroll (3096, 1) — undead
 - Mennet Carkad (1885, 10) → The Deathstalkers (1886, 13) → The Deathstalkers (1898, 13) → The Deathstalkers (1899, 13) → The Deathstalkers (1978, 13) — undead
 - Fenwick Thatros (1998, 16) → Tools of the Trade (1999, 20) — undead
 
-### Priest (27)
+### Priest (33)
 
 - Hallowed Letter (3103, 1) — human
 - In Favor of the Light (5623, 4) → Garments of the Light (5624, 4) — human
 - Divine Grace (94773 f, 10) — human
+- Confounding Flash (94823 f, 10) — human
 - Arcane Feedback (5676, 20) — human
 - The Troll Scroll (79731 f, 35) — human, dwarf, gnome, nightelf, troll, undead
 - Cenarion Aid (8254, 52) → Of Coursers We Know (8255, 52) → The Ichor of Undeath (8256, 52) → Blood of Morphaz (8257, 52) — human, dwarf, gnome, nightelf, troll, undead
@@ -184,13 +180,18 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Hallowed Rune (3110, 1) — dwarf
 - In Favor of the Light (5626, 4) → Garments of the Light (5625, 4) — dwarf, gnome
 - Desperate Prayer (5639, 10) — dwarf
+- Divine Grace (94778 f, 10) — dwarf, gnome
+- Confounding Flash (94817 f, 10) — dwarf
 - A Lack of Fear (5645, 20) — dwarf
+- Contingency Plan (94820 f, 20) — dwarf, nightelf
 - Hallowed Memorandum (98574 f, 1) — gnome
-- Confounding Flash (94817 f, 10) — gnome
+- Confounding Flash (94824 f, 10) — gnome
 - Contingency Plan (94818 f, 20) — gnome
 - Hallowed Sigil (3119, 1) — nightelf
 - In Favor of Elune (5622, 4) → Garments of the Moon (5621, 4) — nightelf
 - Returning Home (5628, 10) → Stars of Elune (5627, 10) — nightelf
+- Divine Grace (94775 f, 10) — nightelf
+- Confounding Flash (94821 f, 10) — nightelf
 - Elune's Grace (5674, 20) — nightelf
 - Hallowed Tablet (3085, 1) — troll
 - In Favor of Spirituality (5649, 4) → Garments of Spirituality (5648, 4) — troll
@@ -201,7 +202,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Touch of Weakness (5658, 10) — undead
 - Dark Sacrifice (5679, 20) — undead
 
-### Shaman (41)
+### Shaman (38)
 
 - Archaic Rune (98581 f, 1) — dwarf
 - Call of Earth (94373 f, 4) → Call of Earth (94374 f, 4) → Call of Earth (94375 f, 4) — dwarf
@@ -224,16 +225,14 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Fire Sapta (1464, 13) — orc, troll, tauren, skyborne_h
 - Call of Water (1528, 20) → Call of Water (1530, 22) → Call of Water (1535, 22) → Call of Water (1536, 22) → Call of Water (1534, 23) → Call of Water (220, 23) → Call of Water (63, 23) → Call of Water (100, 23) → Call of Water (96, 23) — orc, troll
 - Call of Water (1528, 20) → Call of Water (1530, 22) → Call of Water (1535, 22) → Call of Water (1536, 22) → Call of Water (1534, 23) → Call of Water (220, 23) → Call of Water (63, 23) → Call of Water (100, 23) → Call of Water (1103, 23) — orc, troll, skyborne_h
-- Grant's Shield (79362 f, 25) — orc, troll, tauren
-- Silvia's Sword (79363 f, 27) — orc, troll, tauren
-- Call of Air (1531, 30) → Elemental Aid (79360 f, 33) → Eyes on the Sky (79364 f, 33) → Storm, Earth, and Fire (79361 f, 43) → Heed My Call (79366 f, 40) → The Tempest's Weapons (79442 f, 40) — orc, troll
+- Call of Air (1531, 30) → Elemental Aid (79360 f, 33) → Eyes on the Sky (79364 f, 33) → Storm, Earth, and Fire (79361 f, 43) → Heed My Call (79366 f, 40) → The Tempest's Weapons (79442 f, 40) — orc, troll, skyborne_h
 - With Wind Beneath Your Wings (79365 f, 40) — orc, tauren
 - Elemental Mastery (8410, 50) → Spirit Totem (8412, 52) → Da Voodoo (8413, 52) — orc, troll, tauren, skyborne_h
 - Material Assistance (7667, 60) → The Darkreaver Menace (8258, 60) — orc, troll, tauren, skyborne_h
 - Rune-Inscribed Tablet (3084, 1) — troll
 - Rune-Inscribed Note (3093, 1) — tauren
-- Earth Sapta (1462, 4) — tauren
 - Call of Earth (1519, 4) → Call of Earth (1520, 4) → Call of Earth (1521, 4) — tauren
+- Call of Earth (1519, 4) → Call of Earth (1520, 4) → Earth Sapta (1462, 4) — tauren
 - Call of Fire (1523, 10) → Call of Fire (1524, 11) → Call of Fire (1525, 12) → Call of Fire (1526, 13) → Call of Fire (1527, 13) — tauren
 - Call of Water (1529, 20) → Call of Water (1530, 22) → Call of Water (1535, 22) → Call of Water (1536, 22) → Call of Water (1534, 23) → Call of Water (220, 23) → Call of Water (63, 23) → Call of Water (100, 23) → Call of Water (96, 23) — tauren
 - Call of Water (1529, 20) → Call of Water (1530, 22) → Call of Water (1535, 22) → Call of Water (1536, 22) → Call of Water (1534, 23) → Call of Water (220, 23) → Call of Water (63, 23) → Call of Water (100, 23) → Call of Water (1103, 23) — tauren
@@ -243,7 +242,6 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Call of Fire (97243 f, 10) → Call of Fire (97244 f, 10) → Call of Fire (97245 f, 10) → Call of Fire (97257 f, 10) — skyborne_h
 - Call of Fire (98517 f, 10) — skyborne_h
 - Water Sapta (972, 20) — skyborne_h
-- Call of Air (96136 f, 35) → Elemental Aid (79360 f, 33) → Eyes on the Sky (79364 f, 33) → Storm, Earth, and Fire (79361 f, 43) → Heed My Call (79366 f, 40) → The Tempest's Weapons (79442 f, 40) — skyborne_h
 
 ### Mage (25)
 
@@ -333,7 +331,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - A Lesson to Learn (26, 16) — nightelf
 - A Lesson to Learn (27, 16) → Trial of the Lake (29, 16) → Trial of the Sea Lion (272, 16) → Aquatic Form (5061, 16) — nightelf
 - The Great Cat Spirit (98393 f, 20) → The Great Cat Spirit (98394 f, 20) → The Great Cat Spirit (98396 f, 20) → Blessings of the Great Cat Spirit (98731 f, 20) → To Darnassus (98397 f, 20) — nightelf
-- Wisdom of the Guardians (81924 f, 50) — nightelf, tauren
+- Wisdom of the Guardians (81924 f, 50) — nightelf, skyborne_a, tauren, skyborne_h
 - Torwa Pathfinder (9063, 52) → Bloodpetal Poison (9052, 52) → Toxic Test (9051, 52) → A Better Ingredient (9053, 52) — nightelf, skyborne_a, tauren, skyborne_h
 - The Emerald Dream... (7506, 60) — nightelf, skyborne_a, tauren, skyborne_h
 - A Student of Nature (92485 f, 2) — skyborne_a, skyborne_h
@@ -361,6 +359,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Trial of the Lake (29): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_a sì
 - Trial of the Sea Lion (30): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Aquatic Form (31): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
+- Earth Sapta (1462): quest prima: QuestieDB [1517,1520], Classic [], Polestar [1520]
 - Call of Earth (1517): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1516], Polestar [1516,1519]
 - Call of Earth (1518): quest prima: QuestieDB [1517,1520,92467,94374], Classic [1517], Polestar [1517]
 - Call of Earth (1520): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1519], Polestar [1516,1519]
@@ -423,10 +422,12 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Gathering the Cure (6128): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Curing the Sick (6129): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Power over Poison (6130): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
+- Ancient Equine Spirit (7643): quest prima: QuestieDB [7648], Classic [7642], Polestar [7642]
 - A Simple Request (8233): chi la dà: QuestieDB Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano, Wowhead Ormok/Syurna/Osborne the Night Man/Miles Dexter/Hulfdan Blackbeard, Polestar Osborne the Night Man/Ormok/Syurna/Miles Dexter/Hulfdan Blackbeard, Classic Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano (scelto Anishar)
 - Sealed Azure Bag (8234): quest prima: QuestieDB [], Classic [8233], Polestar [8233]
 - Magecraft (8250): chi la dà: QuestieDB Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo, Wowhead Archmage Shymm/Uthel'nay/Maginor Dumas/Pierce Shackleton/Dink, Polestar Maginor Dumas/Archmage Shymm/Pierce Shackleton/Uthel'nay/Dink, Classic Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo (scelto Juli Stormkettle); classi: QuestieDB mage, Wowhead mage, Polestar mage, guide Polestar priest+mage, APR mage, Classic mage
 - Cenarion Aid (8254): classi: QuestieDB priest, Wowhead priest, Polestar priest, guide Polestar priest+mage, APR priest, Classic priest
+- Of Coursers We Know (8255): quest prima: QuestieDB [], Classic [8254], Polestar [8254]
 - Elemental Mastery (8410): livello 50 in QuestieDB, 52 su Wowhead Forever
 - Spirit Totem (8412): quest prima: QuestieDB [8410], Classic [8410,8411], Polestar [8410,8411]
 - Dispelling Evil (8414): quest prima: QuestieDB [], Classic [8415], Polestar [8415]
@@ -439,10 +440,12 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - The Binding (65603): quest prima: QuestieDB [], Polestar [65602]
 - The Binding (65604): quest prima: QuestieDB [], Polestar [65610]
 - Wish You Were Here (65610): quest prima: QuestieDB [], Polestar [65601]
-- By The Light's Grace (79963): quest prima: QuestieDB [], Polestar [79946]
-- Aeonas the Vindicated (79970): quest prima: QuestieDB [], Polestar [79963]
 - A Newly Discovered Purpose... (81944): chi la dà: Brave Stonetorch è dell’altra fazione ma è l’unico NPC che la dà (QuestieDB)
+- Call of Earth (92467): quest prima: QuestieDB [1516,1519,92466,94373], Polestar [1516,1519,92466]
+- Call of Earth (92468): quest prima: QuestieDB [1517,1520,92467,94374], Polestar [92467]
 - A Scribbled Letter (92479): classi: QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter
+- Call of Earth (94374): quest prima: QuestieDB [1516,1519,92466,94373], Polestar [94373]
+- Call of Earth (94375): quest prima: QuestieDB [1517,1520,92467,94374], Polestar [94374]
 - A Paladin's Steed (94971): quest prima: QuestieDB [], Polestar [97022]
 - Call of Fire (97243): quest prima: QuestieDB [], Polestar [98517]
 
@@ -466,10 +469,6 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 - paladin 84414 Send Me On Me Way: tolta: il passo prima [84330] non è per questa razza — undead
 - rogue 1858 The Shattered Hand: tolta: il passo prima [1963] non è per questa razza — troll
 - rogue 1963 The Shattered Hand: tolta: il passo prima [1859] non è per questa razza — troll
-- rogue 96781 What's the Big Idea?: la catena si ferma qui: il passo dopo, 96782 Covert Extraction, non è per questa razza — orc, troll, undead, skyborne_h
-- shaman 97244 Call of Fire: tolta: il passo prima [97243] non è per questa razza — orc, troll, tauren
-- shaman 97245 Call of Fire: tolta: il passo prima [97244] non è per questa razza — orc, troll, tauren
-- shaman 97257 Call of Fire: tolta: il passo prima [97245] non è per questa razza — orc, troll, tauren
 - warlock 1478 Halgar's Summons: la catena si ferma qui: il passo dopo, 1473 Creature of the Void, non è per questa razza — orc, troll
 - warlock 1499 Vile Familiars: tolta: il passo prima [1485] non è per questa razza — undead
 - warrior 1705 Burning Blood: tolta: il passo prima [1700] non è per questa razza — dwarf, nightelf, skyborne_a
@@ -486,16 +485,22 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 
 Un database di Forever dà la classe, ma non abbastanza fonti per la regola sopra.
 
+- paladin 100282 Again Into the Great Ossuary: classe data da QuestieDB; contro: Wowhead (QuestieDB paladin, Wowhead shaman)
+- priest 93928 Of Mice and Milk: classe data da QuestieDB (QuestieDB priest+shaman)
+- shaman 100282 Again Into the Great Ossuary: classe data da Wowhead; contro: QuestieDB (QuestieDB paladin, Wowhead shaman)
+- shaman 79362 Grant's Shield: classe data da Wowhead (Wowhead shaman)
+- shaman 79363 Silvia's Sword: classe data da Wowhead (Wowhead shaman)
+- shaman 93928 Of Mice and Milk: classe data da QuestieDB (QuestieDB priest+shaman)
 - warrior 92479 A Scribbled Letter: classe data da Wowhead; contro: QuestieDB, RestedXP, WoW-Pro, APR, pagine web (QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter)
 
 ## Escluse di proposito
 
-- per 3 classi o più (non è di classe): 21 (Vile Familiars, A Gently Shaken Gift, Wild Leather Vest)
+- per 3 classi o più (non è di classe): 48 (Vile Familiars, A Gently Shaken Gift, Stalk With The Earthmother, Hearts of the Lost, Reading the Leylines, The Gift of Skysight, Wild Leather Vest)
 - quest di profession: 56 (On Iron Pauldrons, Horns of Frenzy, The Origins of Smithing, In Search of Galvan, Smelt On, Smelt Off, The Great Silver Deceiver, The Art of the Imbue, Expert Blacksmith!, …)
-- raid o set dei dungeon 0.5 (fuori dal leveling): 348 (Strength of Mount Mugamba, The Rage of Mount Mugamba, Paragons of Power: The Vindicator's Armguards, Paragons of Power: The Vindicator's Belt, Paragons of Power: The Vindicator's Breastplate, Presence of Might, Armaments of War, Conqueror's Spaulders, …)
+- raid o set dei dungeon 0.5 (fuori dal leveling): 437 (Strength of Mount Mugamba, The Rage of Mount Mugamba, Paragons of Power: The Vindicator's Armguards, Paragons of Power: The Vindicator's Belt, Paragons of Power: The Vindicator's Breastplate, Presence of Might, Armaments of War, Conqueror's Spaulders, …)
 - non è di classe in Forever: Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior: 3 (Dragonslayer's Helm, Dragonslayer's Shield, Dragonslayer's Lance)
-- non è di classe in Forever: catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr): 3 (Beach Bot, Poacher's Den, Rift Away)
+- non c’è in Forever: Accessories of the Lost (Essene Villard, Wetlands) follows Hearts of the Lost (87318), which is not in the live game (#1565); neither is this one: nobody has met Essene, and the live quest scans have nothing for it (Polestar forever-db, correzioni): 2 (Accessories of the Lost)
+- non c’è in Forever: Sentiments of the Lost (Essene Villard to Corma Villard, Wetlands), the last of the Hearts of the Lost chain (87318, #1565), is not in the live game either (Polestar forever-db, correzioni): 2 (Sentiments of the Lost)
 - non c’è in Forever: A Taste of Darkness (95771) is not in the game on Forever: the server's quest tables do not have it, no recorded player ever saw it, and the data has no giver, no ender and no objectives for it, so Lookup offered a quest no one can take (Polestar forever-db, correzioni): 1 (A Taste of Darkness)
-- non è di classe in Forever: un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi: 2 (Brought to Heel)
 - non c’è in Forever: Horns of Nez'ra (Rogue, Arantir in Lakeshire) is not in the game on Forever: Arantir does not offer it after Alther's Mill, and it is not on Forever's Rogue class quest list (Polestar forever-db, correzioni): 1 (Horns of Nez'ra)
 - segnata <NYI> nei dati del client: 14 (<NYI> A Blessing of Light, <NYI> The Light Protects You, <NYI> <TXT> In the Dark it was Created, <NYI> In the Dark It was Created, <NYI> <TXT> Undead Priest Robe, <NYI> No Longer a Shadow, <NYI> <TXT> Flirting With Darkness, <NYI> Flirting With Darkness)

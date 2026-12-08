@@ -9,11 +9,11 @@ druid liv. 16: A Lesson to Learn (Night Elf, livello 16, Aquatic Form): parla co
 druid liv. 16: A Lesson to Learn (Tauren, livello 16, Aquatic Form): parla con Turak  → c = druid
 druid liv. 20: The Great Cat Spirit (Night Elf, livello 20, Cat Form): parla con Math → c = druid
 druid liv. 20: The Great Cat Spirit (Tauren, livello 20, Cat Form): parla con Turak R → c = druid
+druid liv. 20: The Great Windborne Cat Spirit (Skyborne, livello 20, Cat Form): parla → c = druid
 druid liv. 14: Lessons Anew (Cure Poison) da Alfina Nightgaze (Dalaran): usa Teleport → c = druid
 druid liv. 14: Lessons Anew (Cure Poison) da Hana Lighthoof (Spirit Rise, Thunder Blu → c = druid
 druid liv. 16: A Lesson to Learn (Aquatic Form): dopo Lessons Anew chiedi al Druid Tr → c = druid
 mage liv. 2: A Student of the Arcane (Skyborne): quest di classe da Rorian the Days → c = mage
-mage liv. 2: A Student of the Arcane (Skyborne): quest di classe da Rorian the Days → f = A
 paladin liv. 1: Consecrated Letter: prendi la quest da Marshal McBride a Northshire Ab → c = paladin
 paladin liv. 1: Consecrated Rune: prendi la quest da Sten Stoutarm. Segui la catena de → c = paladin
 paladin liv. 1: A Difficult Path (1) poi Rediscovering the Light (2) e Coming to Terms → c = paladin
@@ -32,7 +32,6 @@ priest liv. 20: Shadowguard (20): quest razziale Troll. Prendila da Aelthalyste 
 rogue liv. 20: Quest dei Poison (Alleanza): 1) Mathias and the Defias (20) da Master  → c = rogue
 rogue liv. 20: Quest dei Poison (Orda): 1) The Shattered Salute (20) da Shenthul (Org → c = rogue
 shaman liv. 2: Embracing the Elements (Skyborne): quest di classe da Rorian the Dayse → c = shaman
-shaman liv. 2: Embracing the Elements (Skyborne): quest di classe da Rorian the Dayse → f = H
 shaman liv. 4: Call of Earth (Dwarf): parla con Teo Hammerstorm ad Anvilmar. Porta 2  → c = shaman
 shaman liv. 4: Call of Earth (Orc/Troll): parla con Canaga Earthcaller nella Valley o → c = shaman
 shaman liv. 4: Call of Earth (Tauren): parla con Seer Ravenfeather a Camp Narache (Mu → c = shaman
@@ -52,9 +51,18 @@ shaman liv. 30: Call of Air: da Xanis Flameweaver (Spirit Rise, Thunder Bluff), 
 warlock liv. 4: The Stolen Tome (Human, livello 4): parla con Drusilla La Salle, North → c = warlock
 warlock liv. 4: Beginnings (Gnome, livello 4): parla con Alamar Grimm ad Anvilmar. Por → c = warlock
 warlock liv. 3: Piercing the Veil (Undead, livello 3): parla con Venya Marthand a Deat → c = warlock
+warlock liv. 10: Gakin's Summons (Human, livello 10): parla con Remen Marcot a Goldshir → c = warlock
 warlock liv. 10: The Slaughtered Lamb (Gnome): parla con Lago Blackwrench a Ironforge e → c = warlock
+warlock liv. 10: Gan'rul's Summons (Orc/Troll, livello 10): parla con Ophek a Razor Hil → c = warlock
+warlock liv. 10: Halgar's Summons (Undead, livello 10): parla con Ageron Kargal a Brill → c = warlock
+warlock liv. 20: Devourer of Souls (Alliance, livello 20): parla con Gakin the Darkbind → c = warlock
+warlock liv. 20: Devourer of Souls (Orc/Troll, Succubus): parla con Gan'rul Bloodeye a  → c = warlock
+warlock liv. 20: Love Hurts (Orc/Troll, Incubus): parla con Cazul a Orgrimmar, poi con  → c = warlock
+warlock liv. 20: Devourer of Souls (Undead, Succubus): parla con Carendin Halgar a Unde → c = warlock
+warlock liv. 20: Hearts of the Lovers (Undead, Incubus): porta i cuori di Avelina Lilly → c = warlock
 warlock liv. 20: The Orb of Soran'ruk (da Doan Karhan, The Barrens 49.2 57.2): porta 3  → c = warlock
 warlock liv. 30: Seeking Strahad: parla con Gakin the Darkbinder (Stormwind), Gan'rul B → c = warlock
+warlock liv. 30: The Binding (Felhunter): usa il Tome of the Cabal per evocare e sottom → c = warlock
 elwynn liv. 14: Poor Old Blanchy (Verna Furlbrow, The Jansen Stead): completala per la → f = A
 elwynn liv. 18: Messenger to Darkshire: Magistrate Solomon (Lakeshire) la dà, Lord Ell → f = A
 elwynn liv. 30: Down the Coast da Lieutenant Farren Orinelle (Southshore), poi Farren' → f = A
@@ -284,6 +292,7 @@ tirisfal liv. 48: Shindigger's Camp: A Sticky Situation (Gilveradin Sunchaser); 
 tirisfal liv. 49: Camp Mojache: Vengeance on the Northspring, Dark Heart (Talo Thornhoof → f = H
 tirisfal liv. 55: Valormok: Delivery to Andron Gant (Jediga); Bloodvenom Post: Corrupted → f = H
 zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → r = skyborne_h
+zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → c = warrior,hunter,rogue,shaman,druid
 zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → f = H
 zephras_h liv. 13: Exploring the Horde (Thrall, Orgrimmar, liv. 13). 🟡 → r = skyborne_h
 zephras_h liv. 13: Exploring the Horde (Thrall, Orgrimmar, liv. 13). 🟡 → f = H
@@ -302,6 +311,7 @@ zephras_h liv. 48: Shindigger's Camp: A Sticky Situation (Gilveradin Sunchaser);
 zephras_h liv. 49: Camp Mojache: Vengeance on the Northspring, Dark Heart (Talo Thornhoof → f = H
 zephras_h liv. 55: Valormok: Delivery to Andron Gant (Jediga); Bloodvenom Post: Corrupted → f = H
 zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → r = skyborne_h
+zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → c = warrior,hunter,rogue,shaman,druid
 zephras_h liv. 4: The Gift of Skysight (Ventaari Brightwish, Thendal Village): sblocca S → f = H
 zephras_h liv. 13: Exploring the Horde (Thrall, Orgrimmar, liv. 13). 🟡 → r = skyborne_h
 zephras_h liv. 13: Exploring the Horde (Thrall, Orgrimmar, liv. 13). 🟡 → f = H

@@ -1,7 +1,7 @@
 {
  "cls": "rogue",
  "src": "https://foreverchanges.pro/talents/rogue",
- "fetched": "2026-11-14",
+ "fetched": "2026-12-08",
  "wfSame": true,
  "trees": [
   {
@@ -243,8 +243,8 @@
      "req": "venom",
      "flag": "New in Forever",
      "cost": "60 Energy · Melee range · Instant",
-     "r1": "Instantly attacks with both weapons for 90% weapon damage plus an additional 40 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points.",
-     "rmax": "Instantly attacks with both weapons for 90% weapon damage plus an additional 40 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points."
+     "r1": "Instantly attacks with both weapons for 100% weapon damage plus an additional 44 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points.",
+     "rmax": "Instantly attacks with both weapons for 100% weapon damage plus an additional 44 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points."
     }
    },
    "link": [
@@ -465,8 +465,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Increases the damage of your Sinister Strike and Eviscerate abilities by 5%.",
-     "rmax": "Increases the damage of your Sinister Strike and Eviscerate abilities by 15%."
+     "r1": "Increases the damage of your Sinister Strike and Eviscerate abilities by 10%.",
+     "rmax": "Increases the damage of your Sinister Strike and Eviscerate abilities by 30%."
     },
     "dual-wield-specialization": {
      "index": 14,
@@ -479,8 +479,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Increases the damage done by your off-hand weapon by 25%.",
-     "rmax": "Increases the damage done by your off-hand weapon by 50%."
+     "r1": "Increases the damage done by your off-hand weapon by 50%.",
+     "rmax": "Increases the damage done by your off-hand weapon by 100%."
     },
     "blade-flurry": {
      "index": 15,
@@ -786,8 +786,8 @@
      "req": "serrated-blades",
      "flag": "Changed from Classic",
      "cost": "35 Energy · Melee range · Instant",
-     "r1": "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points.",
-     "rmax": "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
+     "r1": "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points.",
+     "rmax": "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
     },
     "boot-knife": {
      "index": 16,
@@ -800,8 +800,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "Grants your Shank ability a 20% chance to add 2 Combo Points to the target.",
-     "rmax": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target."
+     "r1": "Grants your Shank ability a 20% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+     "rmax": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy."
     },
     "death-mark": {
      "index": 17,
@@ -814,8 +814,8 @@
      "req": "preparation",
      "flag": "New in Forever",
      "cost": "25 Energy · 20 yd range · Instant · 10 sec cooldown",
-     "r1": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (169.95 + 4.12% of attack power) damage cap\n2 points: 24% stored, (275.01 + 8.24% of attack power) damage cap\n3 points: 36% stored, (380.07 + 12.36% of attack power) damage cap\n4 points: 48% stored, (485.13 + 16.48% of attack power) damage cap\n5 points: 60% stored, (590.19 + 20.6% of attack power) damage cap",
-     "rmax": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (169.95 + 4.12% of attack power) damage cap\n2 points: 24% stored, (275.01 + 8.24% of attack power) damage cap\n3 points: 36% stored, (380.07 + 12.36% of attack power) damage cap\n4 points: 48% stored, (485.13 + 16.48% of attack power) damage cap\n5 points: 60% stored, (590.19 + 20.6% of attack power) damage cap"
+     "r1": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (254.93 + 6.18% of attack power) damage cap\n2 points: 24% stored, (412.52 + 12.36% of attack power) damage cap\n3 points: 36% stored, (570.11 + 18.54% of attack power) damage cap\n4 points: 48% stored, (727.7 + 24.72% of attack power) damage cap\n5 points: 60% stored, (885.29 + 30.9% of attack power) damage cap",
+     "rmax": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (254.93 + 6.18% of attack power) damage cap\n2 points: 24% stored, (412.52 + 12.36% of attack power) damage cap\n3 points: 36% stored, (570.11 + 18.54% of attack power) damage cap\n4 points: 48% stored, (727.7 + 24.72% of attack power) damage cap\n5 points: 60% stored, (885.29 + 30.9% of attack power) damage cap"
     }
    },
    "link": [
