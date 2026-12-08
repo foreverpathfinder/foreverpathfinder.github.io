@@ -1,7 +1,7 @@
 {
  "cls": "druid",
  "src": "https://foreverchanges.pro/talents/druid",
- "fetched": "2026-11-28",
+ "fetched": "2026-12-08",
  "wfSame": false,
  "trees": [
   {
@@ -319,8 +319,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 178 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
-     "rmax": "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 180 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
+     "r1": "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 178 additional base Armor per level and another 1.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+     "rmax": "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 180 additional base Armor per level and another 3.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
     },
     "shredding-attacks": {
      "index": 6,
@@ -403,8 +403,8 @@
      "req": "savage-fury",
      "flag": "New in Forever",
      "cost": "15 Rage · Melee range · Instant",
-     "r1": "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target.",
-     "rmax": "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
+     "r1": "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target. Its threat multiplier is now 1.5 on its weapon damage and 2.3 on its bleed (both were 3.33).",
+     "rmax": "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target. Its threat multiplier is now 1.5 on its weapon damage and 2.3 on its bleed (both were 3.33)."
     },
     "predatory-discipline": {
      "index": 12,
@@ -487,8 +487,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
-     "rmax": "Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge."
+     "r1": "Increases your dodge chance by 2%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
+     "rmax": "Increases your dodge chance by 10%, and gives you a 100% chance to gain 5 Rage each time you dodge."
     },
     "primal-bite": {
      "index": 18,
@@ -501,8 +501,8 @@
      "req": "leader-of-the-pack",
      "flag": "New in Forever",
      "cost": "20 Rage · Melee range · Instant · 6 sec cooldown",
-     "r1": "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat.",
-     "rmax": "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat."
+     "r1": "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat. Its threat multiplier is now 2.1 (was 3).",
+     "rmax": "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat. Its threat multiplier is now 2.1 (was 3)."
     },
     "shifting-power": {
      "index": 19,

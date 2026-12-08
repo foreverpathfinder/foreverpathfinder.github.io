@@ -1,3 +1,10 @@
+### 1.10.38
+
+- Updated for the December 4 class changes. Talent tooltips show the new values, and the class tips quote the new numbers: Hunter (Lone Wolf 15%, a weaker Summon Hawk, Trueshot Aura), Rogue (Aggression, Dual Wield Specialization), Shadow Priest (Shadow Weaving, Improved Mind Flay, Vampiric Embrace), Shaman (Call of Thunder, Maelstrom Weapon) and Druid (Lacerate).
+- Class quests, updated with the latest quest data for Forever: Horde Rogues now get the Ravenholdt chain up to Covert Extraction, Skyborne Horde Shamans get the usual Call of Air, Priests of several Alliance races get new early quests (Divine Grace, Confounding Flash, Contingency Plan), Skyborne Druids get Wisdom of the Guardians and Undead Paladins The Knight of Mourning.
+- Grant's Shield and Silvia's Sword are gone from the Horde Shaman quests: on Forever they are Duskwood quests for the Alliance.
+- The Path tab hides a few more quests your race, class or faction can't take.
+
 ### 1.10.37
 
 - Quests on the map now tell you why they're worth doing. Hover a quest giver's pin and each quest shows its reason under the name: a reward your class can use, the chain it starts (towards a dungeon, a class quest or a good reward), what it unlocks, and how much XP it gives.

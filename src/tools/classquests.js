@@ -67,7 +67,7 @@ const RB = { human: R.HUMAN, orc: R.ORC, dwarf: R.DWARF, nightelf: R.NIGHT_ELF, 
 const FAC = { human: 'A', dwarf: 'A', gnome: 'A', nightelf: 'A', skyborne_a: 'A', orc: 'H', troll: 'H', tauren: 'H', undead: 'H', skyborne_h: 'H' };
 const CLS = { warrior: C.WARRIOR, paladin: C.PALADIN, hunter: C.HUNTER, rogue: C.ROGUE, priest: C.PRIEST, shaman: C.SHAMAN, mage: C.MAGE, warlock: C.WARLOCK, druid: C.DRUID };
 const nbits = m => Object.values(CLS).filter(b => bit(m, b)).length;
-// raid e set 0.5 (zoneOrSort di QuestieDB): ZG, AQ e guerra di Silithus, Naxxramas, Atiesh, «An Earnest Proposition» e seguito
+// raid e set 0.5 (zoneOrSort di QuestieDB): ZG, AQ e guerra di Silithus, Naxxramas, Atiesh, «An Earnest Proposition» e seguito (Just Compensation, Anthion’s Parting Words, Saving the Best for Last)
 const RAID = new Set(['19', '1977', '3428', '3456', '1377', '-344', '1537', '1637', 'zoneIDs.IRONFORGE']);
 const zoneName = z => z && z.replace(/^zona zoneIDs\./, '').replace(/^zona /, '').split('_').map(w => w[0] + w.slice(1).toLowerCase()).join(' ');
 const npcOf = id => N[id] ? { n: N[id][0], z: /^zona \d+$/.test(N[id][1] || '') ? '' : (/^zona zoneIDs\./.test(N[id][1] || '') ? zoneName(N[id][1]) : N[id][1] || ''), f: N[id][2] || '' } : null;
@@ -102,7 +102,7 @@ for (const [cls, cb] of Object.entries(CLS)) {
     if (!t.db) continue; // senza un database che le dia la classe non è candidata (le guide da sole confermano soltanto)
     const tag = cls + ' ' + id + ' ' + q.n;
     if (/<NYI>|<TXT>/.test(q.n)) { OUT[tag] = 'segnata <NYI> nei dati del client'; continue; }
-    if (RAID.has(String(q.z)) || /Valthalak|Components of Importance|An Earnest Proposition/.test(q.n)) { OUT[tag] = 'raid o set dei dungeon 0.5 (fuori dal leveling)'; continue; }
+    if (RAID.has(String(q.z)) || /Valthalak|Components of Importance|An Earnest Proposition|Just Compensation|Anthion's Parting Words|Saving the Best for Last/.test(q.n)) { OUT[tag] = 'raid o set dei dungeon 0.5 (fuori dal leveling)'; continue; }
     if (q.sk || /^Camping 101/.test(q.n)) { OUT[tag] = 'quest di profession'; continue; }
     if (qc && nbits(qc) >= 3) { OUT[tag] = 'per 3 classi o più (non è di classe)'; continue; }
     if (PSREM[id] !== undefined) { OUT[tag] = 'non c’è in Forever: ' + PSREM[id].split('. ')[0] + ' (Polestar forever-db, correzioni)'; continue; }
@@ -123,7 +123,7 @@ const START = { human: ['Elwynn Forest'], dwarf: ['Dun Morogh'], gnome: ['Dun Mo
 const START_Z = new Set(Object.values(START).flat()), ZEPH = 'zona zoneIDs.ZEPHRAS_ISLE';
 const startOk = (id, rk, cls) => { if (Q[id].pre.some(p => IN[cls][p])) return true; /* solo i primi passi: a metà catena l'NPC può essere evocato (Minor Manifestation of Earth) */ const g = Q[id].by.map(b => N[b]).filter(Boolean).map(n => n[1]); if (!g.length || !g.every(z => START_Z.has(z))) return true; if (!g.every(z => z === ZEPH) && (Q[id].rq || Q[id].lv) >= 10) return true; return g.some(z => START[rk].includes(z)); };
 const raceOk = (id, rk) => {
-  const q = Q[id], r = ev(q.r, R) + (FIXR[id] || 0), pr = PS[id] && PS[id].races, gr = GV.r[id] || [];
+  const q = Q[id], r = Number(BigInt(ev(q.r, R)) | BigInt(FIXR[id] || 0)), pr = PS[id] && PS[id].races, gr = GV.r[id] || [];
   let yes = 0, no = 0; const v = x => x ? yes++ : no++;
   if (r) v(bit(r, RB[rk])); if (pr) v(bit(pr, RB[rk]));
   const gname = rk.startsWith('skyborne') ? 'skyborne' : rk;

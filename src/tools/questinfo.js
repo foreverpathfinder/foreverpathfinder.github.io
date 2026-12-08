@@ -28,7 +28,7 @@ const out = {};
 let n = 0;
 for (const [id, q] of Object.entries(Q)) {
   if (+id >= 77000 && +id <= 91999) continue; // Season of Discovery: in Forever non ci sono
-  const X = FIX[id] || {}, r = ev(q.r, R) + (X.r || 0), c = ev(q.c, C) || X.c || 0;
+  const X = FIX[id] || {}, r = Number(BigInt(ev(q.r, R)) | BigInt(X.r || 0)), c = ev(q.c, C) || X.c || 0;
   let f = r && sub(r, R.ALL_ALLIANCE) ? 1 : r && sub(r, R.ALL_HORDE) ? 2 : 0;
   if (!f && q.by.length) { const fr = q.by.map(b => (N[b] || [])[2] || ''); if (fr.every(x => x === 'A')) f = 1; else if (fr.every(x => x === 'H')) f = 2; }
   const e = [f, r, c, q.lv > 0 ? q.lv : q.rq || 0];

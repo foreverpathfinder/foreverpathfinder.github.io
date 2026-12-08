@@ -65,7 +65,7 @@
   "Improved Revive Pet": "Revive Pet 3/6 s più rapido e −20/−40% Mana: dopo la morte del Pet perdi meno tempo. Il 2° punto è dove le fonti divergono (Method: sì, per la sopravvivenza).",
   "Endurance Training": "+3% per rank (15% max) a Health e Armor del Pet. Serve anche come \"riempitivo\" legale: Unleashed Fury (riga 3) richiede 10 punti già spesi nell’albero (wowforever.be e Method lo fanno così).",
   "Unleashed Fury": "+3% per rank (15% max) al danno di Pet e Hawk: il talent che alza di più il danno totale in leveling.",
-  "Summon Hawk": "★ Livello 25: dive-bomb (32 + 5% RAP) e hawk per 18 s, max 2 hawk; cooldown di 6 s condiviso con Arcane Shot. Diventa il tuo attacco principale (Method, Zockify).",
+  "Summon Hawk": "★ Livello 25: dive-bomb (25 + 4% RAP) e hawk per 18 s, max 2 hawk; cooldown di 6 s condiviso con Arcane Shot. Diventa il tuo attacco principale (Method, Zockify).",
   "Ferocity": "+2% per rank (10% max) al crit di Pet e Hawk; richiesto da Frenzy.",
   "Bestial Swiftness": "+30% velocità al Pet: arriva prima al mob. Prerequisito di Intimidation.",
   "Intimidation": "Stun di 3 s sul prossimo colpo del Pet (+100% crit su quel colpo) e molta threat: serve per riprendere un mob che ti corre addosso.",
@@ -76,7 +76,7 @@
   "Careful Aim": "★ Converte il 20% per rank (100% max) della tua Intellect in Attack Power. Mobalytics (Crix) lo salta nel 1–30 perché l’Intellect è bassa; a 46–50 ha più senso.",
   "Hawk Eye": "+2 yd per rank (6 yd max) al range delle armi a distanza: più tempo per sparare prima del melee.",
   "Rapid Killing": "★ Rapid Fire −1/−2 min di cooldown; dopo un kill il prossimo Shot fa +10/20%.",
-  "Trueshot Aura": "Livello 56 in questa build: +15 RAP a party e raid entro 45 yd (raid-wide dal 15 ott); utile in gruppo e dungeon.",
+  "Trueshot Aura": "Livello 56 in questa build: +RAP a party e raid entro 45 yd (90 al rank massimo dal 4 dic, era 100) (raid-wide dal 15 ott); utile in gruppo e dungeon.",
   "Mortal Shots": "+6% per rank (30% max) al danno dei crit di tutte le abilità a distanza.",
   "Pathfinding": "Aspect of the Cheetah e Aspect of the Pack più veloci (+6% a 2/2): corri meno tra un mob e l’altro. È in riga 3: va preso dopo 10 punti in Beast Mastery (Feor al 20–21).",
   "Bestial Discipline": "Il Pet rigenera il Focus il 20% più in fretta e il 50% della tua rigenerazione di Mana continua mentre lanci (a 2/2): meno pause per bere."
@@ -147,7 +147,7 @@
   },
   {
    "title": "Varianti di talent e altre spec",
-   "html": "<p><b>Marksmanship / Survival</b>: Warcraft Tavern dice che il Hunter può levellare con qualsiasi spec ma <b>Beast Mastery è la più liscia</b>. Marksmanship fa più danno ma ti fa strappare la threat al Pet (kiting continuo); Survival è melee e trappole e si gioca \"più difficile\". Lone Wolf (MM, +20% danno senza Pet) non è consigliato in leveling. Su Mobalytics l’unica guida MM trovata è Robcat (6 ♥, 30 ott).</p><p><b>Varianti di dettaglio</b>: (1) <b>Pathfinding 2 + Bestial Swiftness al 20</b> (Crix, Zockify) al posto dei 2 Endurance Training: +6% velocità di Cheetah e Pet più veloce prima, ma il prerequisito dei 10 punti non è soddisfatto fino al 20. (2) Spirit Bond 2 (1% Health ogni 10 s a rank 1, ogni 5 s a rank 2, per te e il Pet) al posto di un punto Frenzy riduce il downtime. (3) Con Legacy <b>Talented</b> (5 punti) segui Method/Crix: Ferocity 5/5, Bestial Discipline 2/2, Frenzy 1.</p>"
+   "html": "<p><b>Marksmanship / Survival</b>: Warcraft Tavern dice che il Hunter può levellare con qualsiasi spec ma <b>Beast Mastery è la più liscia</b>. Marksmanship fa più danno ma ti fa strappare la threat al Pet (kiting continuo); Survival è melee e trappole e si gioca \"più difficile\". Lone Wolf (MM, +15% danno senza Pet) non è consigliato in leveling. Su Mobalytics l’unica guida MM trovata è Robcat (6 ♥, 30 ott).</p><p><b>Varianti di dettaglio</b>: (1) <b>Pathfinding 2 + Bestial Swiftness al 20</b> (Crix, Zockify) al posto dei 2 Endurance Training: +6% velocità di Cheetah e Pet più veloce prima, ma il prerequisito dei 10 punti non è soddisfatto fino al 20. (2) Spirit Bond 2 (1% Health ogni 10 s a rank 1, ogni 5 s a rank 2, per te e il Pet) al posto di un punto Frenzy riduce il downtime. (3) Con Legacy <b>Talented</b> (5 punti) segui Method/Crix: Ferocity 5/5, Bestial Discipline 2/2, Frenzy 1.</p>"
   }
  ],
  "spells": [

@@ -1,7 +1,7 @@
 {
  "cls": "hunter",
  "src": "https://foreverchanges.pro/talents/hunter",
- "fetched": "2026-11-14",
+ "fetched": "2026-12-08",
  "wfSame": false,
  "trees": [
   {
@@ -159,8 +159,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "11% of base mana · 35 yd range · 6 sec cooldown",
-     "r1": "Command a hawk to dive-bomb your targeted enemy, dealing 34 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",
-     "rmax": "Command a hawk to dive-bomb your targeted enemy, dealing 34 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
+     "r1": "Command a hawk to dive-bomb your targeted enemy, dealing 25 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",
+     "rmax": "Command a hawk to dive-bomb your targeted enemy, dealing 25 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
     },
     "spirit-bond": {
      "index": 11,
@@ -379,8 +379,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "You deal 20% increased damage with all attacks while you do not have an active pet.",
-     "rmax": "You deal 20% increased damage with all attacks while you do not have an active pet."
+     "r1": "You deal 15% increased damage with all attacks while you do not have an active pet.",
+     "rmax": "You deal 15% increased damage with all attacks while you do not have an active pet."
     },
     "trueshot-aura": {
      "index": 9,
@@ -393,8 +393,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "180 Mana · Instant",
-     "r1": "Increases the Ranged Attack Power of party or raid members within 45 yds by 20.",
-     "rmax": "Increases the Ranged Attack Power of party or raid members within 45 yds by 20."
+     "r1": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+     "rmax": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15."
     },
     "mortal-shots": {
      "index": 10,
@@ -707,8 +707,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "5.81% of base mana · Melee range · Instant · 8 sec cooldown",
-     "r1": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec.",
-     "rmax": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec."
+     "r1": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot.",
+     "rmax": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot."
     },
     "lightning-reflexes": {
      "index": 16,
