@@ -1,3 +1,10 @@
+### 1.10.39
+
+- Hunter and Warlock: the class tips now include the December 8–10 pet changes. Pets and demons have 25% more health and deal 17% less auto-attack damage, Mend Pet, Health Funnel and Healthstones heal 25% more, and the Summon Hawk nerf was partly undone.
+- Undead: Touch of the Grave now drains up to 4% of your health (it was 5%).
+- Class quests, updated with the latest quest data: Wisdom of the Guardians is back to Night Elf and Tauren Druids only, Undead Paladins no longer see the Oi! chain (it's for Human and Dwarf Paladins), and the Skyborne Alliance Druid's Child of Nature now points to Alfina Nightgaze.
+- Shaman: the Enhancement talent comparison now uses the Icy Veins guide updated on December 7.
+
 ### 1.10.38
 
 - Updated for the December 4 class changes. Talent tooltips show the new values, and the class tips quote the new numbers: Hunter (Lone Wolf 15%, a weaker Summon Hawk, Trueshot Aura), Rogue (Aggression, Dual Wield Specialization), Shadow Priest (Shadow Weaving, Improved Mind Flay, Vampiric Embrace), Shaman (Call of Thunder, Maelstrom Weapon) and Druid (Lacerate).

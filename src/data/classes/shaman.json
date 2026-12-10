@@ -120,11 +120,11 @@
    "l21_30": "Stormstrike al 25; Windfury Weapon al 30; ordine completo non dato"
   },
   {
-   "source": "Icy Veins – Enhancement Shaman Leveling (solo snippet WebSearch)",
-   "signal": "🟡 snippet, pagina non letta",
-   "l10_19": "Partenza Restoration (Mindfulness, Water Shield) per il Mana",
-   "l20": "Water Shield",
-   "l21_30": "Respec al 25 per Stormstrike; Improved Stormstrike core; Spirit Weapons"
+   "source": "Icy Veins – Enhancement Shaman Leveling (Wordup)",
+   "signal": "agg. 7 dic · ordine dal calcolatore della guida",
+   "l10_19": "10–14 Thundering Strikes · 15–17 Mental Dexterity · 18–19 Ancestral Knowledge",
+   "l20": "Shamanistic Focus",
+   "l21_30": "21–23 Anticipation · 24 Ancestral Knowledge · 25 Stormstrike · 26–27 Improved Ghost Wolf · 28–29 Flurry · 30–31 Improved Stormstrike · 32 Spirit Weapons · poi Resto fino a Water Shield (46) ed Elemental fino a Elemental Focus (57). In alternativa partenza Resto (Mindfulness, Water Shield) e respec al 25"
   },
   {
    "source": "Mobalytics – Shaman Leveling 1-60 (NickTew)",
@@ -1024,10 +1024,10 @@
   {
    "name": "Icy Veins – Enhancement Shaman Leveling",
    "url": "https://www.icy-veins.com/wow-forever/enhancement-shaman-leveling",
-   "author": "Icy Veins",
-   "date": "ott 2026",
-   "signal": "snippet WebSearch (pagina bloccata)",
-   "used": "alternativa Resto-first 🟡"
+   "author": "Wordup",
+   "date": "7 dic 2026",
+   "signal": "ordine dei talent dal calcolatore",
+   "used": "confronto dell’ordine dei talent"
   },
   {
    "name": "Rankedboost – best race Shaman",
@@ -1473,7 +1473,7 @@
   "Restoration (C): dal 17 nov ordine 10–60 di Icy Veins (4 nov), dal link del calcolatore; Warcraft Tavern arriva solo al 35. Elemental (B): dal 6 nov ordine 10–60 di Mobalytics Tiqqle.",
   "Enhancement (A): dal 6 nov ordine 10–60 di Tiqqle; wowforever.be (client) dopo il 41 va in Elemental invece che in Restoration.",
   "Stat priority in conflitto: Method (Agility > Strength > Stamina > Intellect) e Tavern (Hit/Expertise > Strength > Intellect > Crit) divergono.",
-  "Icy Veins (Enhancement) bloccata da Cloudflare; Mobalytics Tiqqle letta il 6 nov (ordine per livello).",
+  "Icy Veins (Enhancement) letta il 10 dic dal calcolatore della guida (agg. 7 dic); Mobalytics Tiqqle letta il 6 nov (ordine per livello).",
   "🟡 Build B, 3 nov: Lava Burst (30) è stato tolto dal gioco; al suo posto Call of Thunder, come la build Elemental di wowforever.gg del 3 nov."
  ]
 }

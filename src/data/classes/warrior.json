@@ -692,7 +692,7 @@
   "orc": "Blood Fury +10% Attack Power/Spell Power per 15 s (tooltip: 2 min CD; note 16 ott: 3 min 🟡), Hardiness -20% durata stun, Shatter Curse, Command (inutile). Savage rimosso.",
   "troll": "Berserking +10% attack/cast speed per 15 s (3 min CD; nerf rispetto al 30% di Classic), Beast Slaying +5% danni ai Beast, Regeneration (20% dal 16 ott 🟡), Rapid Regeneration (canalizzata).",
   "tauren": "Endurance +5% Health (utile al tank), War Stomp (0,5 s cast, stun 2 s su 5 nemici a 8 yd, 90 s CD), Plainsrunning fino a +30% velocità dopo 150 s di corsa e +3% mount, Cultivation (herbalism).",
-  "undead": "Will of the Forsaken (2 min CD, rimuove Charm/Fear/Sleep), Cannibalize (7% HP e mana ogni 2 s per 10 s da cadaveri Humanoid/Undead: heal gratis), Touch of the Grave (30% di drenare fino al 5% HP max, 15 s CD), Underwater Breathing.",
+  "undead": "Will of the Forsaken (2 min CD, rimuove Charm/Fear/Sleep), Cannibalize (7% HP e mana ogni 2 s per 10 s da cadaveri Humanoid/Undead: heal gratis), Touch of the Grave (30% di drenare fino al 4% HP max, 15 s CD), Underwater Breathing.",
   "skyborne_horde": "Windshaper: Wind Blessed, Elemental Insight, Walk on Air e Skysight (+15% velocità 15 s, 30% se Charged, 2 min CD) invece di Read Ley Line."
  },
  "forever": [
