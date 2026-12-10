@@ -144,6 +144,7 @@ for (const f of ['alliance', 'horde']) for (const [rk0, r] of Object.entries(JSO
 // PRE = scelte a mano dove le fonti sono pari
 const PRE = {
   1842: [1839], // Satyr Hooves la dà Ula'elek: viene dopo «Ula'elek and the Brutal Gauntlets» (Classic, Polestar), non dopo Brutal Hauberk (QuestieDB, Polestar)
+  1462: [1520], // Earth Sapta la dà Seer Ravenfeather a Mulgore: segue Call of Earth 1520 del Tauren (parentQuest di QuestieDB, Classic); Polestar dal 10 dic dà anche 1517 di Durotar, che ha la sua Earth Sapta 1463
 };
 // serie di Wowhead Forever (riquadro «Series» delle pagine delle quest, letto il 2 dic 2026) dove nessun'altra fonte dà l'ordine;
 // 81766 → 96476 → 81790: «Leads to the quest called Materials of Significance» (commento su In Search of Aeonas)

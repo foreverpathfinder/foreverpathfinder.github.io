@@ -1,6 +1,6 @@
 # Quest di classe: fonti e controlli
 
-Generato da `node src/tools/classquests.js <cartella>` il 2026-12-08 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
+Generato da `node src/tools/classquests.js <cartella>` il 2026-12-10 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
 
 ## Fonti
 
@@ -8,7 +8,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 
 - **QuestieDB per Forever** (repo `Questie/QuestieDB`, dati del client di Forever più tracce raccolte in gioco): elenco, classi, razze, catene (`preQuestSingle`/`preQuestGroup`), esclusive, chi dà la quest, nomi spagnoli e francesi (`l10n/Forever`).
 - **Wowhead Forever** (database di Forever): elenchi «Class-specific» per classe (`wowhead.com/forever/quests?filter=37;<classe>;0`) e quest giver della mappa del mondo.
-- **Polestar forever-db** 2026.11.2 (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.
+- **Polestar forever-db** 2026.12.1 (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.
 - **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 24 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 210), Polestar (`guides/forever`, 285, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
 - **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.
 - **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: Dragonslayer's Helm (78132): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Shield (78133): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Lance (78134): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Brought to Heel (81919): un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi; Beach Bot (84135): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Poacher's Den (84211): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Rift Away (84213): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); A Scribbled Letter (92479): si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato; Junkboxes Needed (98529): Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed).
@@ -63,7 +63,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Simple Scroll (3095, 1) — undead
 - Speak with Dillinger (1818, 10) → Ulag the Cleaver (1819, 10) → Speak with Coleman (1820, 10) → Agamand Heirlooms (1821, 11) → Heirloom Weapon (1822, 11) — undead
 
-### Paladin (43)
+### Paladin (42)
 
 - Consecrated Letter (3101, 1) — human
 - The Symbol of Life (1790, 12) — human
@@ -100,7 +100,6 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Diplomatic Incident (91858 f, 22) → A Curious Pair (91859 f, 22) → A Grim Fate (91860 f, 22) → Into Fenris Keep (91861 f, 22) → Lumina Windsinger (91862 f, 22) → The Windshaper's Wrath (96204 f, 22) → The Debt (95034 f, 24) → A Moon-Kissed Blade (95036 f, 25) → An Underrated Talent (95111 f, 25) → Ott's Masterwork (95125 f, 25) → The Moonsilver Blade (95126 f, 25) → Old Fire-Eye (95140 f, 26) — undead
 - Seeking the Kor Gem (95042 f, 25) — undead
 - Report to Danitha (97022 f, 40) → A Paladin's Steed (94971 f, 40) — undead
-- Oi! (84318 f, 57) → Oh No Ye Don't! (84319 f, 58) — undead
 - The Knight of Mourning (93030 f, 58) — undead
 - The Reliquary of Tyr (99187 f, 58) — undead
 - A Worthy Endeavor (97174 f, 60) → Due Sacrifice (97175 f, 60) → Acts of Mercy (97177 f, 60) → Exorcising Terrordale (97176 f, 60) → An Offering of Vengeance (97182 f, 60) — undead
@@ -331,7 +330,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - A Lesson to Learn (26, 16) — nightelf
 - A Lesson to Learn (27, 16) → Trial of the Lake (29, 16) → Trial of the Sea Lion (272, 16) → Aquatic Form (5061, 16) — nightelf
 - The Great Cat Spirit (98393 f, 20) → The Great Cat Spirit (98394 f, 20) → The Great Cat Spirit (98396 f, 20) → Blessings of the Great Cat Spirit (98731 f, 20) → To Darnassus (98397 f, 20) — nightelf
-- Wisdom of the Guardians (81924 f, 50) — nightelf, skyborne_a, tauren, skyborne_h
+- Wisdom of the Guardians (81924 f, 50) — nightelf, tauren
 - Torwa Pathfinder (9063, 52) → Bloodpetal Poison (9052, 52) → Toxic Test (9051, 52) → A Better Ingredient (9053, 52) — nightelf, skyborne_a, tauren, skyborne_h
 - The Emerald Dream... (7506, 60) — nightelf, skyborne_a, tauren, skyborne_h
 - A Student of Nature (92485 f, 2) — skyborne_a, skyborne_h
@@ -359,11 +358,11 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Trial of the Lake (29): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_a sì
 - Trial of the Sea Lion (30): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Aquatic Form (31): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
-- Earth Sapta (1462): quest prima: QuestieDB [1517,1520], Classic [], Polestar [1520]
-- Call of Earth (1517): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1516], Polestar [1516,1519]
-- Call of Earth (1518): quest prima: QuestieDB [1517,1520,92467,94374], Classic [1517], Polestar [1517]
-- Call of Earth (1520): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1519], Polestar [1516,1519]
-- Call of Earth (1521): quest prima: QuestieDB [1517,1520,92467,94374], Classic [1520], Polestar [1520]
+- Earth Sapta (1462): quest prima: QuestieDB [1517,1520], Classic [], Polestar [1517,1520]; quest prima scelte a mano: 1520 (QuestieDB [1517,1520])
+- Call of Earth (1517): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1516], Polestar [1516,1519,92466,94373]
+- Call of Earth (1518): quest prima: QuestieDB [1517,1520,92467,94374], Classic [1517], Polestar [1517,1520,92467,94374]
+- Call of Earth (1520): quest prima: QuestieDB [1516,1519,92466,94373], Classic [1519], Polestar [1516,1519,92466,94373]
+- Call of Earth (1521): quest prima: QuestieDB [1517,1520,92467,94374], Classic [1520], Polestar [1517,1520,92467,94374]
 - Call of Fire (1523): chi la dà: QuestieDB Beram Skychaser, Wowhead Xanis Flameweaver, Polestar Xanis Flameweaver, Classic Beram Skychaser (scelto Xanis Flameweaver)
 - The Tome of Divinity (1641): quest prima: QuestieDB [], Classic [2998,3681]
 - The Tome of Divinity (1642): quest prima: QuestieDB [1641], Classic [], Polestar [2998,3681]
@@ -416,13 +415,13 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - The Hunter's Path (6075): chi la dà: QuestieDB Regnus Thundergranite, Wowhead Tristane Shadowstone, Polestar Tristane Shadowstone, Classic Regnus Thundergranite (scelto Tristane Shadowstone)
 - Training the Beast (6081): razze: QuestieDB 146, Classic 130 (Forever ha combinazioni razza-classe nuove)
 - Taming the Beast (6082): classi: QuestieDB hunter, Wowhead hunter, Polestar hunter, guide Polestar warrior+hunter, RestedXP hunter, APR hunter, Classic hunter
-- Training the Beast (6086): classi: QuestieDB hunter, Wowhead hunter, Polestar hunter, guide Polestar warrior+hunter, RestedXP hunter, WoW-Pro hunter, Classic hunter
+- Training the Beast (6086): classi: QuestieDB hunter, Wowhead hunter, Polestar hunter, guide Polestar warrior+hunter, RestedXP hunter, Classic hunter
 - Power over Poison (6125): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_a sì
 - The Principal Source (6127): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Gathering the Cure (6128): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Curing the Sick (6129): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Power over Poison (6130): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
-- Ancient Equine Spirit (7643): quest prima: QuestieDB [7648], Classic [7642], Polestar [7642]
+- Ancient Equine Spirit (7643): quest prima: QuestieDB [7648], Classic [7642], Polestar [7648]
 - A Simple Request (8233): chi la dà: QuestieDB Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano, Wowhead Ormok/Syurna/Osborne the Night Man/Miles Dexter/Hulfdan Blackbeard, Polestar Osborne the Night Man/Ormok/Syurna/Miles Dexter/Hulfdan Blackbeard, Classic Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano (scelto Anishar)
 - Sealed Azure Bag (8234): quest prima: QuestieDB [], Classic [8233], Polestar [8233]
 - Magecraft (8250): chi la dà: QuestieDB Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo, Wowhead Archmage Shymm/Uthel'nay/Maginor Dumas/Pierce Shackleton/Dink, Polestar Maginor Dumas/Archmage Shymm/Pierce Shackleton/Uthel'nay/Dink, Classic Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo (scelto Juli Stormkettle); classi: QuestieDB mage, Wowhead mage, Polestar mage, guide Polestar priest+mage, APR mage, Classic mage
@@ -440,13 +439,22 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - The Binding (65603): quest prima: QuestieDB [], Polestar [65602]
 - The Binding (65604): quest prima: QuestieDB [], Polestar [65610]
 - Wish You Were Here (65610): quest prima: QuestieDB [], Polestar [65601]
-- A Newly Discovered Purpose... (81944): chi la dà: Brave Stonetorch è dell’altra fazione ma è l’unico NPC che la dà (QuestieDB)
-- Call of Earth (92467): quest prima: QuestieDB [1516,1519,92466,94373], Polestar [1516,1519,92466]
-- Call of Earth (92468): quest prima: QuestieDB [1517,1520,92467,94374], Polestar [92467]
+- A Newly Discovered Purpose... (81944): chi la dà: Brave Stonetorch è dell’altra fazione ma è l’unico NPC che la dà (QuestieDB, Polestar)
+- A Wee Bit O' Necromancy (84330): quest prima: QuestieDB [], Polestar [84319]
+- A Thane's Gratitude (84332): quest prima: QuestieDB [], Polestar [84414]
+- Send Me On Me Way (84414): quest prima: QuestieDB [], Polestar [84330]
 - A Scribbled Letter (92479): classi: QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter
-- Call of Earth (94374): quest prima: QuestieDB [1516,1519,92466,94373], Polestar [94373]
-- Call of Earth (94375): quest prima: QuestieDB [1517,1520,92467,94374], Polestar [94374]
 - A Paladin's Steed (94971): quest prima: QuestieDB [], Polestar [97022]
+- In Search of Aeonas (96476): quest prima: QuestieDB [], Polestar [81766]
+- The Darkreaver Menace (97169): quest prima: QuestieDB [], Polestar [97168]
+- Due Sacrifice (97175): quest prima: QuestieDB [], Polestar [97174]
+- Exorcising Terrordale (97176): quest prima: QuestieDB [], Polestar [97177]
+- Acts of Mercy (97177): quest prima: QuestieDB [], Polestar [97175]
+- Collection of Goods (97179): quest prima: QuestieDB [], Polestar [97178]
+- Ott's Finest Work (97180): quest prima: QuestieDB [], Polestar [7642,97179]
+- An Offering of Vengeance (97182): quest prima: QuestieDB [], Polestar [97176,97180]
+- The Divination Scryer (97184): quest prima: QuestieDB [], Polestar [7644,97183]
+- Justice and Retribution (97185): quest prima: QuestieDB [], Polestar [7646,97184]
 - Call of Fire (97243): quest prima: QuestieDB [], Polestar [98517]
 
 ## Catene interrotte per razza
@@ -464,7 +472,7 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 - mage 1960 Investigate the Alchemist Shop: tolta: il passo prima [1959] non è per questa razza — orc
 - mage 1961 Gathering Materials: tolta: il passo prima [1960] non è per questa razza — orc
 - mage 93797 Boughs in the Wind: tolta: il passo prima [93791] non è per questa razza — human, gnome
-- paladin 84319 Oh No Ye Don't!: la catena si ferma qui: il passo dopo, 84330 A Wee Bit O' Necromancy, non è per questa razza — undead
+- paladin 84319 Oh No Ye Don't!: tolta: il passo prima [84318] non è per questa razza — undead
 - paladin 84332 A Thane's Gratitude: tolta: il passo prima [84414] non è per questa razza — undead
 - paladin 84414 Send Me On Me Way: tolta: il passo prima [84330] non è per questa razza — undead
 - rogue 1858 The Shattered Hand: tolta: il passo prima [1963] non è per questa razza — troll
@@ -486,21 +494,21 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 Un database di Forever dà la classe, ma non abbastanza fonti per la regola sopra.
 
 - paladin 100282 Again Into the Great Ossuary: classe data da QuestieDB; contro: Wowhead (QuestieDB paladin, Wowhead shaman)
-- priest 93928 Of Mice and Milk: classe data da QuestieDB (QuestieDB priest+shaman)
 - shaman 100282 Again Into the Great Ossuary: classe data da Wowhead; contro: QuestieDB (QuestieDB paladin, Wowhead shaman)
 - shaman 79362 Grant's Shield: classe data da Wowhead (Wowhead shaman)
 - shaman 79363 Silvia's Sword: classe data da Wowhead (Wowhead shaman)
-- shaman 93928 Of Mice and Milk: classe data da QuestieDB (QuestieDB priest+shaman)
 - warrior 92479 A Scribbled Letter: classe data da Wowhead; contro: QuestieDB, RestedXP, WoW-Pro, APR, pagine web (QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter)
 
 ## Escluse di proposito
 
-- per 3 classi o più (non è di classe): 48 (Vile Familiars, A Gently Shaken Gift, Stalk With The Earthmother, Hearts of the Lost, Reading the Leylines, The Gift of Skysight, Wild Leather Vest)
-- quest di profession: 56 (On Iron Pauldrons, Horns of Frenzy, The Origins of Smithing, In Search of Galvan, Smelt On, Smelt Off, The Great Silver Deceiver, The Art of the Imbue, Expert Blacksmith!, …)
+- per 3 classi o più (non è di classe): 51 (Vile Familiars, A Gently Shaken Gift, Stalk With The Earthmother, Hearts of the Lost, Reading the Leylines, The Gift of Skysight, Wild Leather Vest, Of Mice and Milk)
+- quest di profession: 53 (On Iron Pauldrons, Horns of Frenzy, The Origins of Smithing, In Search of Galvan, Smelt On, Smelt Off, The Great Silver Deceiver, The Art of the Imbue, Expert Blacksmith!, …)
 - raid o set dei dungeon 0.5 (fuori dal leveling): 437 (Strength of Mount Mugamba, The Rage of Mount Mugamba, Paragons of Power: The Vindicator's Armguards, Paragons of Power: The Vindicator's Belt, Paragons of Power: The Vindicator's Breastplate, Presence of Might, Armaments of War, Conqueror's Spaulders, …)
 - non è di classe in Forever: Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior: 3 (Dragonslayer's Helm, Dragonslayer's Shield, Dragonslayer's Lance)
+- non è di classe in Forever: catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr): 3 (Beach Bot, Poacher's Den, Rift Away)
 - non c’è in Forever: Accessories of the Lost (Essene Villard, Wetlands) follows Hearts of the Lost (87318), which is not in the live game (#1565); neither is this one: nobody has met Essene, and the live quest scans have nothing for it (Polestar forever-db, correzioni): 2 (Accessories of the Lost)
 - non c’è in Forever: Sentiments of the Lost (Essene Villard to Corma Villard, Wetlands), the last of the Hearts of the Lost chain (87318, #1565), is not in the live game either (Polestar forever-db, correzioni): 2 (Sentiments of the Lost)
 - non c’è in Forever: A Taste of Darkness (95771) is not in the game on Forever: the server's quest tables do not have it, no recorded player ever saw it, and the data has no giver, no ender and no objectives for it, so Lookup offered a quest no one can take (Polestar forever-db, correzioni): 1 (A Taste of Darkness)
+- non è di classe in Forever: un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi: 2 (Brought to Heel)
 - non c’è in Forever: Horns of Nez'ra (Rogue, Arantir in Lakeshire) is not in the game on Forever: Arantir does not offer it after Alther's Mill, and it is not on Forever's Rogue class quest list (Polestar forever-db, correzioni): 1 (Horns of Nez'ra)
 - segnata <NYI> nei dati del client: 14 (<NYI> A Blessing of Light, <NYI> The Light Protects You, <NYI> <TXT> In the Dark it was Created, <NYI> In the Dark It was Created, <NYI> <TXT> Undead Priest Robe, <NYI> No Longer a Shadow, <NYI> <TXT> Flirting With Darkness, <NYI> Flirting With Darkness)
