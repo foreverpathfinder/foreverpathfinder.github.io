@@ -57,6 +57,7 @@ layer(Q, 'foreverBaseQuest.lua', QK, 'function ForeverBaseQuest:Load');
 layer(Q, 'foreverQuestTraces.lua', QK);
 layer(Q, 'foreverQuestFixes.lua', QK, 'function ForeverQuestFixes:Load');
 layer(N, 'foreverBaseNpc.lua', NK, 'function ForeverBaseNpc:Load');
+layer(N, 'foreverNPCFixes.lua', NK, 'function ForeverNpcFixes:Load'); // correzioni degli NPC (es. fazione di Orgrul, 13 dic)
 // nomi delle zone: commenti di areaIdToUiMapId.lua ("[331] = 1440, -- Ashenvale")
 const ZN = {}; for (const m of fs.readFileSync(D + 'areaIdToUiMapId.lua', 'utf8').matchAll(/\[(\d+)\]\s*=\s*\d+,\s*--\s*([^\n]+)/g)) ZN[m[1]] = m[2].trim();
 const arr = x => x == null ? [] : Array.isArray(x) ? x : Object.values(x);
@@ -86,7 +87,7 @@ console.log(Object.entries(out).map(([k, v]) => k + ' ' + v.length + (v.some(x =
       sk: q[QK.requiredSkill] ? 1 : 0, ex: arr(q[QK.exclusiveTo]).length, par: q[QK.parentQuest] || 0,
       ps: arr(q[QK.preQuestSingle]), pg: arr(q[QK.preQuestGroup]), x: arr(q[QK.exclusiveTo]), nx: q[QK.nextQuestInChain] || 0 }; }
   fs.writeFileSync(D + 'qall.json', JSON.stringify(all));
-  const np = {}; for (const [id, n] of Object.entries(N)) if (n && n[NK.name]) np[id] = [n[NK.name], npcZone(id), n[NK.friendlyToFaction] || ""];
+  const np = {}; for (const [id, n] of Object.entries(N)) if (n && n[NK.name]) np[id] = [n[NK.name], npcZone(id), typeof n[NK.friendlyToFaction] === "string" ? n[NK.friendlyToFaction] : ""];
   fs.writeFileSync(D + 'npc.json', JSON.stringify(np));
   fs.writeFileSync(D + 'zn.json', JSON.stringify(ZN));
   console.log('quest', Object.keys(all).length, 'npc', Object.keys(np).length);

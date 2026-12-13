@@ -43,6 +43,8 @@ const CMPRE = {}; for (const [id, x] of Object.entries(CM)) { if (x.prev > 0) (C
 // --- Wowhead Forever
 const WHC = { 1: 1, 2: 2, 3: 4, 4: 8, 5: 16, 7: 64, 8: 128, 9: 256, 11: 1024 }, WH = {};
 for (const l of rd('cls.txt').trim().split('\n')) { const [c, s] = l.split('='); for (const e of s.split(',')) { const [id, , lv] = e.split(':'); (WH[id] = WH[id] || { c: 0, lv: +lv }).c |= WHC[c]; } }
+// quest che QuestieDB ha solo come nome (tracce del 12 dic: Arcane Feedback, Again Into the Great Ossuary): livello da Wowhead Forever, se no dal Classic
+for (const [id, x] of Object.entries(Q)) if (!(x.lv > 0) && !(x.rq > 0)) x.lv = (WH[id] && WH[id].lv) || (CM[id] && +CM[id].lv) || 0;
 // --- Polestar forever-db e addon di guide
 const PSD = path.join(DIR, 'guides/polestar/forever-db/data'), jl = f => fs.readFileSync(path.join(PSD, f + '.jsonl'), 'utf8').trim().split(/\r?\n/).map(l => JSON.parse(l));
 const PS = {}; for (const x of jl('quest')) PS[x.id] = x;

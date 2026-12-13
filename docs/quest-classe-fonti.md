@@ -1,6 +1,6 @@
 # Quest di classe: fonti e controlli
 
-Generato da `node src/tools/classquests.js <cartella>` il 2026-12-10 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
+Generato da `node src/tools/classquests.js <cartella>` il 2026-12-13 (dati: `src/data/classquests.json`, pagina Classe › Quest dell’addon).
 
 ## Fonti
 
@@ -9,7 +9,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - **QuestieDB per Forever** (repo `Questie/QuestieDB`, dati del client di Forever più tracce raccolte in gioco): elenco, classi, razze, catene (`preQuestSingle`/`preQuestGroup`), esclusive, chi dà la quest, nomi spagnoli e francesi (`l10n/Forever`).
 - **Wowhead Forever** (database di Forever): elenchi «Class-specific» per classe (`wowhead.com/forever/quests?filter=37;<classe>;0`) e quest giver della mappa del mondo.
 - **Polestar forever-db** 2026.12.1 (repo `fitzforge/polestar`, cartella `forever-db`, CC BY 4.0): classi, razze, quest prima e chi dà la quest in Forever. Unisce più fonti (client di Forever, EG Link, ForeverTDB, QuestieDB, VMaNGOS, CMaNGOS) con correzioni a mano: non è del tutto indipendente da QuestieDB e dal Classic.
-- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 24 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 210), Polestar (`guides/forever`, 285, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
+- **Guide per Forever degli addon** (lette solo per il confronto, niente del loro testo è nell’addon): RestedXP (`RestedXP/RXPGuides`, `Guides/forever`, 25 file), WoW-Pro (`Ludovicus/WoW-Pro-Guides`, `WoWPro_Leveling/Forever`, 74), Azeroth Pilot Reloaded (`Routes/Forever`, 210), Polestar (`guides/forever`, 293, con le guide di classe). Da ciascuna: le classi dei passi che prendono o consegnano la quest, le razze dei passi di Polestar, le coppie «consegna una quest e prende la successiva nello stesso passo». Estratte da `node src/tools/guidevotes.js <cartella>`.
 - **CMaNGOS classic-db** (`cmangos/classic-db`, Classic 1.12): classi, razze, catena e chi dà la quest nel Classic. Vota come le altre, ma non basta mai da solo: Forever può essere diverso.
 - **Pagine web e commenti dei giocatori** (controllati a mano il 1° dicembre 2026, solo per le quest rimaste da verificare: commenti di Wowhead Forever, Warcraft Wiki, guide di Forever): un voto di Forever come le guide, o la prova che in Forever una quest non è di classe. Sono in `WEB` dentro `classquests.js`, ognuna con la sua fonte: Dragonslayer's Helm (78132): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Shield (78133): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Dragonslayer's Lance (78134): Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior; Brought to Heel (81919): un commento su Wowhead Forever: «Not limited to Paladin, Hunter and Druid anymore in Forever»; Wowhead non le dà classi; Beach Bot (84135): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Poacher's Den (84211): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); Rift Away (84213): catena della Red Bag aperta a tutte le classi in Forever (Wowhead senza classe, guide di wowforever.be e kami-labs.fr); A Scribbled Letter (92479): si consegna a Tordrin Sternblade, trainer degli Human Hunter (warcraft.wiki.gg/wiki/Tordrin_Sternblade, guide Hunter di Forever); il campo Warrior di Wowhead è sbagliato; Junkboxes Needed (98529): Rogue, Orda, da Fahrad (outof.games/realms/forever/quest/98529-junkboxes-needed).
 - **Serie di Wowhead Forever** (riquadro «Series» delle pagine, letto il 2 dicembre 2026) per le catene che nessun’altra fonte ordina: Orders from the Grand Crusader → A Brother In Need → By The Light's Grace → Aeonas the Vindicated; Some Good News → The Mysterious Merchant → Elrick, Paladin of the Silver Hand; The Ritual → The Price of Hope; The Bloody Missive → In Search of Aeonas → Materials of Significance; Oi! → Oh No Ye Don't! → A Wee Bit O' Necromancy → Send Me On Me Way → A Thane's Gratitude; Coming to Terms → Continue Your Training; Report to Danitha → A Paladin's Steed; Battle at the Mannoroc Coven → The Broken Hammer → A Lost Brother; A Worthy Endeavor → Due Sacrifice → Acts of Mercy → Exorcising Terrordale → An Offering of Vengeance; Ott of Tarren Mill → Collection of Goods; Blessed Arcanite Barding → The Divination Scryer → Justice and Retribution.
@@ -41,7 +41,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Essence of the Exile (1714, 37) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
 - A Troubled Spirit (8417, 50) → Warrior Kinship (8423, 52) → War on the Shadowsworn (8424, 52) → Voodoo Feathers (8425, 52) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
 - Codex of Defense (7499, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
-- Foror's Compendium (7507, 60) → The Forging of Quel'Serrar (7508, 60) → The Forging of Quel'Serrar (7509, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
+- Nostro's Compendium (7507, 60) → The Forging of Quel'Serrar (7508, 60) → The Forging of Quel'Serrar (7509, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
 - Legacy of Valor (84124 f, 60) — human, dwarf, gnome, nightelf, skyborne_a, orc, troll, tauren, undead, skyborne_h
 - Simple Rune (3106, 1) — dwarf
 - Muren Stormpike (1679, 10) → Vejrek (1678, 11) → Tormus Deepforge (1680, 11) → Ironband's Compound (1681, 11) → Grey Iron Weapons (1682, 10) — dwarf, gnome
@@ -63,7 +63,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Simple Scroll (3095, 1) — undead
 - Speak with Dillinger (1818, 10) → Ulag the Cleaver (1819, 10) → Speak with Coleman (1820, 10) → Agamand Heirlooms (1821, 11) → Heirloom Weapon (1822, 11) — undead
 
-### Paladin (42)
+### Paladin (41)
 
 - Consecrated Letter (3101, 1) — human
 - The Symbol of Life (1790, 12) — human
@@ -84,7 +84,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - A Newly Discovered Purpose... (81944 f, 53) — human, dwarf
 - Oi! (84318 f, 57) → Oh No Ye Don't! (84319 f, 58) → A Wee Bit O' Necromancy (84330 f, 59) → Send Me On Me Way (84414 f, 59) → A Thane's Gratitude (84332 f, 59) — human, dwarf
 - The Light and How To Swing It (7501, 60) — human, dwarf, undead
-- Foror's Compendium (7507, 60) → The Forging of Quel'Serrar (7508, 60) → The Forging of Quel'Serrar (7509, 60) — human, dwarf, undead
+- Nostro's Compendium (7507, 60) → The Forging of Quel'Serrar (7508, 60) → The Forging of Quel'Serrar (7509, 60) — human, dwarf, undead
 - Lord Grayson Shadowbreaker (7638, 60) → Emphasis on Sacrifice (7637, 60) → To Show Due Judgment (7639, 60) → Exorcising Terrordale (7640, 60) → The Work of Grimand Elmore (7641, 60) → Collection of Goods (7642, 60) → Grimand's Finest Work (7648, 60) → Ancient Equine Spirit (7643, 60) → Blessed Arcanite Barding (7644, 60) → The Divination Scryer (7646, 60) → Judgment and Redemption (7647, 60) → Again Into the Great Ossuary (7666, 60) — human, dwarf
 - Manna-Enriched Horse Feed (7645, 60) — human, dwarf
 - Consecrated Rune (3107, 1) — dwarf
@@ -103,8 +103,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - The Knight of Mourning (93030 f, 58) — undead
 - The Reliquary of Tyr (99187 f, 58) — undead
 - A Worthy Endeavor (97174 f, 60) → Due Sacrifice (97175 f, 60) → Acts of Mercy (97177 f, 60) → Exorcising Terrordale (97176 f, 60) → An Offering of Vengeance (97182 f, 60) — undead
-- Ott of Tarren Mill (97178 f, 60) → Collection of Goods (97179 f, 60) — undead
-- Ott's Finest Work (97180 f, 60) — undead
+- Ott of Tarren Mill (97178 f, 60) → Collection of Goods (97179 f, 60) → Ott's Finest Work (97180 f, 60) — undead
 - Blessed Arcanite Barding (97183 f, 60) → The Divination Scryer (97184 f, 60) → Justice and Retribution (97185 f, 60) — undead
 - Manna-Enriched Horse Feed (97186 f, 60) — undead
 
@@ -165,13 +164,13 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Mennet Carkad (1885, 10) → The Deathstalkers (1886, 13) → The Deathstalkers (1898, 13) → The Deathstalkers (1899, 13) → The Deathstalkers (1978, 13) — undead
 - Fenwick Thatros (1998, 16) → Tools of the Trade (1999, 20) — undead
 
-### Priest (33)
+### Priest (28)
 
 - Hallowed Letter (3103, 1) — human
 - In Favor of the Light (5623, 4) → Garments of the Light (5624, 4) — human
 - Divine Grace (94773 f, 10) — human
-- Confounding Flash (94823 f, 10) — human
 - Arcane Feedback (5676, 20) — human
+- Arcane Feedback (5678 f, 20) — human
 - The Troll Scroll (79731 f, 35) — human, dwarf, gnome, nightelf, troll, undead
 - Cenarion Aid (8254, 52) → Of Coursers We Know (8255, 52) → The Ichor of Undeath (8256, 52) → Blood of Morphaz (8257, 52) — human, dwarf, gnome, nightelf, troll, undead
 - Holy Bologna: What the Light Won't Tell You (7504, 60) — human, dwarf, gnome, nightelf, troll, undead
@@ -179,18 +178,13 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Hallowed Rune (3110, 1) — dwarf
 - In Favor of the Light (5626, 4) → Garments of the Light (5625, 4) — dwarf, gnome
 - Desperate Prayer (5639, 10) — dwarf
-- Divine Grace (94778 f, 10) — dwarf, gnome
-- Confounding Flash (94817 f, 10) — dwarf
-- A Lack of Fear (5645, 20) — dwarf
-- Contingency Plan (94820 f, 20) — dwarf, nightelf
+- Chastise (5645, 20) — dwarf
 - Hallowed Memorandum (98574 f, 1) — gnome
-- Confounding Flash (94824 f, 10) — gnome
+- Confounding Flash (94817 f, 10) — gnome
 - Contingency Plan (94818 f, 20) — gnome
 - Hallowed Sigil (3119, 1) — nightelf
 - In Favor of Elune (5622, 4) → Garments of the Moon (5621, 4) — nightelf
 - Returning Home (5628, 10) → Stars of Elune (5627, 10) — nightelf
-- Divine Grace (94775 f, 10) — nightelf
-- Confounding Flash (94821 f, 10) — nightelf
 - Elune's Grace (5674, 20) — nightelf
 - Hallowed Tablet (3085, 1) — troll
 - In Favor of Spirituality (5649, 4) → Garments of Spirituality (5648, 4) — troll
@@ -215,8 +209,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Call of Air (94789 f, 30) → Elemental Aid (96264 f, 33) → Storm, Earth, and Fire (79358 f, 43) → Heed My Call (96135 f, 40) → The Tempest's Weapons (96016 f, 40) — dwarf
 - Challenge of the Desert Wolf (95753 f, 45) — dwarf, orc, troll, tauren, skyborne_h
 - Frost Shock and You (7505, 60) — dwarf, orc, troll, tauren, skyborne_h
-- Material Assistance (97168 f, 60) — dwarf
-- The Darkreaver Menace (97169 f, 60) — dwarf
+- Material Assistance (97168 f, 60) → The Darkreaver Menace (97169 f, 60) — dwarf
 - Rune-Inscribed Parchment (3089, 1) — orc
 - Earth Sapta (1463, 4) — orc, troll
 - Call of Earth (1516, 4) → Call of Earth (1517, 4) → Call of Earth (1518, 4) — orc, troll
@@ -228,6 +221,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - With Wind Beneath Your Wings (79365 f, 40) — orc, tauren
 - Elemental Mastery (8410, 50) → Spirit Totem (8412, 52) → Da Voodoo (8413, 52) — orc, troll, tauren, skyborne_h
 - Material Assistance (7667, 60) → The Darkreaver Menace (8258, 60) — orc, troll, tauren, skyborne_h
+- Again Into the Great Ossuary (7669 f, 60) — orc, troll, tauren, skyborne_h
 - Rune-Inscribed Tablet (3084, 1) — troll
 - Rune-Inscribed Note (3093, 1) — tauren
 - Call of Earth (1519, 4) → Call of Earth (1520, 4) → Call of Earth (1521, 4) — tauren
@@ -270,7 +264,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Glyphic Scroll (3098, 1) — undead
 - Speak with Anastasia (1881, 10) → The Balnir Farmstead (1882, 10) — undead
 
-### Warlock (49)
+### Warlock (50)
 
 - Tainted Letter (3105, 1) — human
 - The Stolen Tome (1598, 4) — human
@@ -302,8 +296,9 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Halgar's Summons (1478, 10) — orc, troll
 - Gan'rul's Summons (1506, 10) → Creature of the Void (1501, 11) → The Binding (1504, 11) — orc, troll, undead
 - Devourer of Souls (1507, 20) → Blind Cazul (1508, 20) → News of Dogran (1509, 20) → News of Dogran (1510, 20) → Ken'zigla's Draught (1511, 20) → Dogran's Captivity (1515, 20) → Love's Gift (1512, 20) → The Binding (1513, 20) — orc, troll
-- Devourer of Souls (1507, 20) → Love Hurts (65601 f, 20) → Wish You Were Here (65610 f, 27) → The Binding (65604 f, 20) — orc, troll
+- Devourer of Souls (1507, 20) → Love Hurts (65601 f, 20) — orc, troll
 - Hearts of the Lovers (65593 f, 20) → The Binding (65597 f, 20) — orc, troll
+- Wish You Were Here (65610 f, 27) → The Binding (65604 f, 20) — orc, troll, undead
 - Seeking Strahad (2996, 30) → Tome of the Cabal (1801, 30) → Tome of the Cabal (1803, 30) → Tome of the Cabal (1805, 30) → The Binding (1795, 30) — orc, troll
 - In Search of Menara Voidrender (4737, 31) → Components for the Enchanted Gold Bloodrobe (1796, 31) → Components for the Enchanted Gold Bloodrobe (4781, 34) → Components for the Enchanted Gold Bloodrobe (4782, 34) → Components for the Enchanted Gold Bloodrobe (4783, 37) → Fine Gold Thread (4785, 37) — orc, troll
 - In Search of Menara Voidrender (4737, 31) → Components for the Enchanted Gold Bloodrobe (1796, 31) → Components for the Enchanted Gold Bloodrobe (4781, 34) → Components for the Enchanted Gold Bloodrobe (4782, 34) → Components for the Enchanted Gold Bloodrobe (4783, 37) → Components for the Enchanted Gold Bloodrobe (4784, 37) → The Completed Robe (4786, 38) — orc, troll
@@ -315,7 +310,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Halgar's Summons (1478, 10) → Creature of the Void (1473, 10) → The Binding (1471, 10) — undead
 - Devourer of Souls (1472, 20) → Hearts of the Pure (1476, 20) → The Binding (1474, 20) — undead
 - Devourer of Souls (1472, 20) → Hearts of the Lovers (65593 f, 20) → The Binding (65597 f, 20) — undead
-- Love Hurts (65601 f, 20) → Wish You Were Here (65610 f, 27) → The Binding (65604 f, 20) — undead
+- Love Hurts (65601 f, 20) — undead
 - Seeking Strahad (3001, 30) → Tome of the Cabal (1801, 30) → Tome of the Cabal (1803, 30) → Tome of the Cabal (1805, 30) → The Binding (1795, 30) — undead
 - In Search of Menara Voidrender (4739, 31) → Components for the Enchanted Gold Bloodrobe (1796, 31) → Components for the Enchanted Gold Bloodrobe (4781, 34) → Components for the Enchanted Gold Bloodrobe (4782, 34) → Components for the Enchanted Gold Bloodrobe (4783, 37) → Fine Gold Thread (4785, 37) — undead
 - In Search of Menara Voidrender (4739, 31) → Components for the Enchanted Gold Bloodrobe (1796, 31) → Components for the Enchanted Gold Bloodrobe (4781, 34) → Components for the Enchanted Gold Bloodrobe (4782, 34) → Components for the Enchanted Gold Bloodrobe (4783, 37) → Components for the Enchanted Gold Bloodrobe (4784, 37) → The Completed Robe (4786, 38) — undead
@@ -397,7 +392,7 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Garments of the Light (5625): razze: QuestieDB 68, Classic 4 (Forever ha combinazioni razza-classe nuove)
 - In Favor of the Light (5626): razze: QuestieDB 68, Classic 4 (Forever ha combinazioni razza-classe nuove)
 - Desperate Prayer (5639): razze: QuestieDB 4, Classic 5 (Forever ha combinazioni razza-classe nuove)
-- A Lack of Fear (5645): nome su Wowhead Forever «Chastise»; chi la dà: QuestieDB Toldren Deepiron, Wowhead High Priestess Laurena, Polestar High Priestess Laurena, Classic Toldren Deepiron (scelto High Priestess Laurena)
+- Chastise (5645): nome nel Classic «A Lack of Fear»; chi la dà: QuestieDB Toldren Deepiron, Wowhead High Priestess Laurena, Polestar High Priestess Laurena, Classic Toldren Deepiron (scelto High Priestess Laurena)
 - Touch of Weakness (5658): chi la dà: QuestieDB Father Lankester, Wowhead Aelthalyste, Polestar Aelthalyste, Classic Father Lankester (scelto Aelthalyste)
 - Elune's Grace (5674): chi la dà: QuestieDB Astarii Starseeker, Wowhead Nara Meideros, Polestar Nara Meideros, Classic Astarii Starseeker (scelto Nara Meideros)
 - Arcane Feedback (5676): chi la dà: QuestieDB Brother Joshua, Wowhead High Priestess Laurena, Polestar High Priestess Laurena, Classic Brother Joshua (scelto High Priestess Laurena)
@@ -421,7 +416,9 @@ Ogni fonte può sbagliare, QuestieDB e il Classic compresi: per questo nessuna d
 - Gathering the Cure (6128): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Curing the Sick (6129): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
 - Power over Poison (6130): razze diverse da QuestieDB per la maggioranza delle fonti: skyborne_h sì
+- Nostro's Compendium (7507): nome nel Classic «Foror's Compendium»
 - Ancient Equine Spirit (7643): quest prima: QuestieDB [7648], Classic [7642], Polestar [7648]
+- Again Into the Great Ossuary (7669): quest prima: QuestieDB [], Polestar [7668,8258]
 - A Simple Request (8233): chi la dà: QuestieDB Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano, Wowhead Ormok/Syurna/Osborne the Night Man/Miles Dexter/Hulfdan Blackbeard, Polestar Osborne the Night Man/Ormok/Syurna/Miles Dexter/Hulfdan Blackbeard, Classic Ormok/Anishar/Miles Dexter/Ormyr Flinteye/Lord Tony Romano (scelto Anishar)
 - Sealed Azure Bag (8234): quest prima: QuestieDB [], Classic [8233], Polestar [8233]
 - Magecraft (8250): chi la dà: QuestieDB Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo, Wowhead Archmage Shymm/Uthel'nay/Maginor Dumas/Pierce Shackleton/Dink, Polestar Maginor Dumas/Archmage Shymm/Pierce Shackleton/Uthel'nay/Dink, Classic Thurston Xane/Pierce Shackleton/Juli Stormkettle/Elsharin/Enyo (scelto Juli Stormkettle); classi: QuestieDB mage, Wowhead mage, Polestar mage, guide Polestar priest+mage, APR mage, Classic mage
@@ -494,14 +491,16 @@ Di solito è giusto (la quest dopo è di un’altra razza); con le combinazioni 
 Un database di Forever dà la classe, ma non abbastanza fonti per la regola sopra.
 
 - paladin 100282 Again Into the Great Ossuary: classe data da QuestieDB; contro: Wowhead (QuestieDB paladin, Wowhead shaman)
+- paladin 96383 Legacy Reward: Spectral Bear Cub: classe data da QuestieDB (QuestieDB warrior+paladin)
 - shaman 100282 Again Into the Great Ossuary: classe data da Wowhead; contro: QuestieDB (QuestieDB paladin, Wowhead shaman)
 - shaman 79362 Grant's Shield: classe data da Wowhead (Wowhead shaman)
 - shaman 79363 Silvia's Sword: classe data da Wowhead (Wowhead shaman)
 - warrior 92479 A Scribbled Letter: classe data da Wowhead; contro: QuestieDB, RestedXP, WoW-Pro, APR, pagine web (QuestieDB hunter, Wowhead warrior, RestedXP hunter, WoW-Pro hunter, APR hunter, pagine web hunter)
+- warrior 96383 Legacy Reward: Spectral Bear Cub: classe data da QuestieDB (QuestieDB warrior+paladin)
 
 ## Escluse di proposito
 
-- per 3 classi o più (non è di classe): 51 (Vile Familiars, A Gently Shaken Gift, Stalk With The Earthmother, Hearts of the Lost, Reading the Leylines, The Gift of Skysight, Wild Leather Vest, Of Mice and Milk)
+- per 3 classi o più (non è di classe): 52 (Vile Familiars, A Gently Shaken Gift, Stalk With The Earthmother, Hearts of the Lost, Reading the Leylines, The Gift of Skysight, Wild Leather Vest, Of Mice and Milk)
 - quest di profession: 53 (On Iron Pauldrons, Horns of Frenzy, The Origins of Smithing, In Search of Galvan, Smelt On, Smelt Off, The Great Silver Deceiver, The Art of the Imbue, Expert Blacksmith!, …)
 - raid o set dei dungeon 0.5 (fuori dal leveling): 437 (Strength of Mount Mugamba, The Rage of Mount Mugamba, Paragons of Power: The Vindicator's Armguards, Paragons of Power: The Vindicator's Belt, Paragons of Power: The Vindicator's Breastplate, Presence of Might, Armaments of War, Conqueror's Spaulders, …)
 - non è di classe in Forever: Wowhead Forever: per entrambe le fazioni, senza classe; nessuna pagina la dà al Warrior: 3 (Dragonslayer's Helm, Dragonslayer's Shield, Dragonslayer's Lance)

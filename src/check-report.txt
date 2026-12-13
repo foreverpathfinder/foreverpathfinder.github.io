@@ -25,6 +25,7 @@ priest liv. 10: Desperate Prayer (10): quest razziale Dwarf. Prendila da Maxan A
 priest liv. 10: Confounding Flash (10): quest razziale Gnome. Prendila da Maxan Anvol  → c = priest
 priest liv. 10: Touch of Weakness (10): quest razziale Undead. Prendila da Aelthalyste → c = priest
 priest liv. 10: Hex of Weakness (10): quest razziale Troll. Prendila da Tai'jin (Razor → c = priest
+priest liv. 20: Chastise (20): quest razziale Dwarf. Prendila da High Priest Rohan (Ir → c = priest
 priest liv. 20: Contingency Plan (20): quest razziale Gnome. Prendila da High Priestes → c = priest
 priest liv. 20: Elune's Grace (20): quest razziale Night Elf. Prendila da High Priest  → c = priest
 priest liv. 20: Dark Sacrifice (20): quest razziale Undead. Prendila da Aelthalyste (U → c = priest
