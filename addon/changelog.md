@@ -1,3 +1,9 @@
+### 1.10.40
+
+- Mage, Priest and Warlock: the class tips now include the December 11 hotfix. Low ranks of Ice Barrier, Mana Shield, Fire Ward, Frost Ward and Power Word: Shield absorb more, and low ranks of Drain Life hit harder. The Mage talent tooltips show the new Ice Barrier value and the Winter's Chill change.
+- Priest racial quests, updated with the latest quest data: Divine Grace is for Human Priests and Confounding Flash and Contingency Plan for Gnome Priests; the other races no longer see them. Human Priests also get Arcane Feedback, and the Dwarf Priest quest A Lack of Fear now shows its Forever name, Chastise.
+- Class quests: Again Into the Great Ossuary added for Horde Shamans, and a few chains (Ott's Finest Work for Undead Paladins, Material Assistance for Dwarf Shamans) now show their steps in order.
+
 ### 1.10.39
 
 - Hunter and Warlock: the class tips now include the December 8–10 pet changes. Pets and demons have 25% more health and deal 17% less auto-attack damage, Mend Pet, Health Funnel and Healthstones heal 25% more, and the Summon Hawk nerf was partly undone.

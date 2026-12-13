@@ -1,7 +1,7 @@
 {
  "cls": "mage",
  "src": "https://foreverchanges.pro/talents/mage",
- "fetched": "2026-11-14",
+ "fetched": "2026-12-13",
  "wfSame": true,
  "trees": [
   {
@@ -785,8 +785,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times.",
-     "rmax": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times."
+     "r1": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 20% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. Frostbolt's chance is reduced for ranks with shorter base cast times.",
+     "rmax": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a 100% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by 20% and it gains an additional 7% of your spell damage, stacking up to 5 times. Frostbolt's chance is reduced for ranks with shorter base cast times."
     },
     "ice-barrier": {
      "index": 17,
@@ -799,8 +799,8 @@
      "req": "cold-snap",
      "flag": "Changed from Classic",
      "cost": "305 Mana · Instant · 30 sec cooldown",
-     "r1": "Shield yourself, absorbing 493 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
-     "rmax": "Shield yourself, absorbing 493 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage."
+     "r1": "Shield yourself, absorbing 591 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+     "rmax": "Shield yourself, absorbing 591 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage."
     }
    },
    "link": [
