@@ -82,7 +82,7 @@
   "Trial by Fire": "Fire Nova +20% danno e -4 s di cooldown; Magma Totem +20 s (2/2).",
   "Anticipation": "Dodge in più: meno danno preso, meno pause per curarti.",
   "Improved Lightning Shield": "+15% danno dei globi di Lightning Shield (18–19, come wowforever.gg del 3 nov): Improved Ghost Wolf ora è in riga 4 e non si può prendere prima del 25.",
-  "Tidal Focus": "-5% Mana sulle cure e +5% Hit (5/5): primo passo verso Water Shield.",
+  "Tidal Focus": "-10% Mana sulle cure (dal 15 dic) e +5% Hit (5/5): primo passo verso Water Shield.",
   "Mindfulness": "Il 50% della rigenerazione del Mana continua mentre lanci (3/3): meno pause per bere.",
   "Totemic Focus": "-25% Mana sui totem (5/5): li rimetti a ogni pull senza svuotarti.",
   "Water Shield": "★ 3 globi d'acqua: quando vieni colpito ridanno il 2% del Mana massimo. Risolve il Mana di Enhancement (Tiqqle e NickTew lo prendono al 42).",
@@ -938,7 +938,8 @@
   "Racial 26–27 ott (Blizzard via Warcraft Tavern): Dwarf Artisan's Precision, Orc senza Axe Spec/Savage, Troll Berserking 15 s, Orc Blood Fury 2 min.",
   "Tavern: le build sono pensate per la Beta cap 30; le build 60 arriveranno al lancio. Dati pre-lancio.",
   "★ Al lancio (note Blizzard del 3 nov): Earth Shock, Flame Shock e Frost Shock tornano ai danni di Classic; Lightning Bolt fa più danno; Stormstrike 150% del danno dell'arma e 6 s di cooldown; Maelstrom Weapon si attiva il doppio; Mental Dexterity fino al 150% dell'Intellect in Attack Power; Riptide solo cura nel tempo, 12 s di cooldown.",
-  "★ Hotfix del 12 nov: Stormstrike al 100% del danno dell'arma e 8 s di cooldown; Mental Dexterity fino al 100% dell'Intellect in Attack Power; Maelstrom Weapon rifatto (−20% a stack su cast e Mana del Lightning Bolt, da circa 6 a circa 10 attivazioni al minuto secondo i rank); imbue e totem dell'arma ora funzionano insieme."
+  "★ Hotfix del 12 nov: Stormstrike al 100% del danno dell'arma e 8 s di cooldown; Mental Dexterity fino al 100% dell'Intellect in Attack Power; Maelstrom Weapon rifatto (−20% a stack su cast e Mana del Lightning Bolt, da circa 6 a circa 10 attivazioni al minuto secondo i rank); imbue e totem dell'arma ora funzionano insieme.",
+  "15 dic: Riptide ha 8 s di cooldown (era 12), cura subito alla prima applicazione, prende il 20% dello spell power a tick (era 10%) e dà +50% a Chain Heal (era 25%); Purification accorcia Healing Wave e Chain Heal di 0,1–0,5 s; Tidal Focus riduce il Mana delle cure del 2–10% (era 1–5%); Mana Tide Totem dà il 25% di Mana in più."
  ],
  "sources": [
   {

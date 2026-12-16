@@ -81,14 +81,14 @@
   "Improved Overpower": "+50% crit su Overpower (54–55): ponte verso Anger Management, come la build Protection di wowforever.gg (3 nov).",
   "Improved Rend": "+35% al danno di Rend (3/3): il primo DoT del Warrior da due mani (Ahlaundoh, 10–12).",
   "Deep Wounds": "I crit fanno sanguinare il bersaglio (60% del danno medio dell'arma in 12 s): danno in più senza Rage.",
-  "Spearing Strike": "Attacco da 75% weapon damage, +75% contro Giants, Dragonkin e bersagli a cavallo (Ahlaundoh al 25).",
+  "Spearing Strike": "Attacco da 75% weapon damage, +75% contro Giants, Dragonkin, bersagli a cavallo e bersagli con uno scudo che assorbe danni fisici; dal 15 dic dà 15 Rage invece di costarli, con 15 s di cooldown (Ahlaundoh al 25).",
   "Two-Handed Weapon Specialization": "+6% danni con le armi a due mani (3/3): la base della build Arms.",
   "Impale": "+20% al bonus dei crit delle tue abilità (2/2): Mortal Strike e Overpower colpiscono più forte.",
   "Sweeping Strikes": "I prossimi 5 attacchi in melee colpiscono anche un secondo mob vicino: per i pull da due (30).",
   "Last Stand": "Attivo: +30% della vita massima per 20 s, poi la perdi; 3 min di cooldown. Salva i pull andati male.",
   "Improved Shield Wall": "Accorcia il cooldown di Shield Wall (2 rank): lo hai più spesso per i pull grandi.",
   "Lingering Rage": "Fuori dal combattimento la Rage inizia a calare 10 s più tardi (a 5/5): arrivi al pull successivo con Rage.",
-  "Enrage": "Quando subisci un colpo hai il 30% di probabilità di fare +10% di danno fisico per 12 s (a 5/5): con lo scudo ti colpiscono spesso, quindi è quasi sempre attivo."
+  "Enrage": "Quando subisci un colpo hai il 30% di probabilità di fare +10% di danno fisico per 12 s, e dal 15 dic sempre +25% dopo un critico subito (a 5/5): con lo scudo ti colpiscono spesso, quindi è quasi sempre attivo."
  },
  "compare": [
   {
@@ -704,7 +704,8 @@
   "★ 8 ott: Rage per quest warrior ribilanciata (circa 20–40% per livello); Demoralizing Shout genera threat; 16 ott: Overpower funziona su mob molto più bassi, Slam non subisce pushback.",
   "★ Dual Talent Specialization al livello 40 (wowforever.be, Warcraft Tavern). Zephras Isle ha nuovi Warrior Trainer (Warcraft Tavern).",
   "🟡 Hotfix server del 30 ott (216 talent/spell toccati, aggregatore non verificato): impossibile sapere se riguardano il Warrior; ricontrolla i tooltip in gioco.",
-  "★ Al lancio (note Blizzard del 3 nov): Defensive Stance +80% di threat (era 30%), Defiance fino al 20%, Two-Handed Weapon Specialization 2/4/6%, Slam 15 s di cooldown; Improved Tactical Mastery ora 3 rank (5/10/15 Rage), Flurry 3 rank e senza Death Wish, Bloodthirst richiede Death Wish, Enrage in riga 3."
+  "★ Al lancio (note Blizzard del 3 nov): Defensive Stance +80% di threat (era 30%), Defiance fino al 20%, Two-Handed Weapon Specialization 2/4/6%, Slam 15 s di cooldown; Improved Tactical Mastery ora 3 rank (5/10/15 Rage), Flurry 3 rank e senza Death Wish, Bloodthirst richiede Death Wish, Enrage in riga 3.",
+  "15 dic: Spearing Strike dà 15 Rage invece di costarli, ha 15 s di cooldown (era 20) e fa il danno in più anche contro chi ha uno scudo che assorbe danni fisici; Mortal Strike fa il 150% del danno dell’arma (era 100%); Enrage dà anche +5/10/15/20/25% di danno fisico per 12 s dopo ogni critico subito; Iron Will ora ha 3 rank (5/10/15% di durata in meno per Fear e Stun)."
  ],
  "sources": [
   {

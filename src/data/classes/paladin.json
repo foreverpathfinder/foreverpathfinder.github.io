@@ -860,7 +860,8 @@
   "★ Lay on Hands 20 min (era 1 ora); Resistance Aura su tutto il raid; niente Seal twisting baseline.",
   "★ Vindication non alza più il tuo AP (31 ott). Retribution Aura bug fix 8 ott. Human Ruthless e Dwarf Earth Fury 15 ott. Two-Handed Weapon Specialization: 24 set a 2/4/6%, ora 6% a tutto il danno Physical e Holy con una Two-Handed (dal 18 nov, non solo gli attacchi) e −20% threat.",
   "★ Blizzard 8 ott: l'XP dei dungeon sarà vicina a quella delle quest ma non tornerà ai livelli Classic; Legacy Talented dà talent dal 5.",
-  "★ Al lancio (note Blizzard del 3 nov): Vengeance si cumula fino a 5 volte (15% a rank 3 invece di 9%), Two-Handed Weapon Specialization alza anche il danno Holy (fino al 6%), lo scudo di Templar's Bulwark ora è un effetto Magic che si può dissipare."
+  "★ Al lancio (note Blizzard del 3 nov): Vengeance si cumula fino a 5 volte (15% a rank 3 invece di 9%), Two-Handed Weapon Specialization alza anche il danno Holy (fino al 6%), lo scudo di Templar's Bulwark ora è un effetto Magic che si può dissipare.",
+  "15 dic: Holy Shock cura il doppio; Oath of Light non costa più Mana e al 60 dà +600 a Holy Shock (era 345) e +350 a Flash of Light (era 175); Infusion of Light non ha più cariche e accorcia di 1 s tutti i Holy Light per 15 s; Illumination rimborsa il 70% del costo (era 50%); Light's Vigil costa il 20% di Mana in meno."
  ],
  "sources": [
   {
@@ -1229,7 +1230,7 @@
        "Light's Vigil"
       ]
      ],
-     "text": "Flash of Light è la cura più efficiente; Holy Light quando arriva tanto danno e il mana basta; Holy Shock istantaneo nelle emergenze. Light's Vigil su un compagno, poi Holy Shock su di lui: cura tutto il gruppo, ma costa molto (Icy Veins)."
+     "text": "Flash of Light è la cura più efficiente; Holy Light quando arriva tanto danno e il mana basta; Holy Shock istantaneo nelle emergenze. Light's Vigil su un compagno, poi Holy Shock su di lui: cura tutto il gruppo, ma costa molto, anche se dal 15 dic il 20% in meno (Icy Veins)."
     },
     {
      "title": "Danno · da solo",

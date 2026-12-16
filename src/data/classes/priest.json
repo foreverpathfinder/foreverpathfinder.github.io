@@ -373,13 +373,13 @@
    30,
    "Penance",
    "spell_holy_penance",
-   "★ Nuova spell (talento Disc, 150 Mana, CD 12 s; il client la elenca come Lv 30): 45 Holy ×3 o 134 cura ×3. Non nel build Shadow: solo nelle varianti Disc/ibrido (Penance al 37). Rank 2 al 40, 3 al 50, 4 al 60."
+   "★ Nuova spell (talento Disc, 150 Mana, CD 12 s; il client la elenca come Lv 30): 45 Holy ×3 o 260 cura ×3 (dal 15 dic, era 134). Non nel build Shadow: solo nelle varianti Disc/ibrido (Penance al 37). Rank 2 al 40, 3 al 50, 4 al 60."
   ],
   [
    40,
    "Greater Heal",
    "spell_holy_greaterheal",
-   "Cura grossa 3 s (819–920 Rank 1); al 40 anche Mind Blast Rank 6, Mind Flay Rank 3, Inner Fire Rank 4, PW:Fortitude/Divine Spirit Rank 2; talenti ★ Power Infusion (Disc, +20% spell) e Prayer of Mending (Holy)."
+   "Cura grossa 3 s (819–920 Rank 1); al 40 anche Mind Blast Rank 6, Mind Flay Rank 3, Inner Fire Rank 4, PW:Fortitude/Divine Spirit Rank 2; talenti ★ Power Infusion (Disc, +20% spell, dal 15 dic anche a te) e Prayer of Mending (Holy)."
   ],
   [
    42,
@@ -883,7 +883,8 @@
   "★ Spirit Tap: 100% Spirit +50% regen mentre lanci per 15 s dopo kill non-trivial o morte di un nemico con Vampiric Embrace (wf client).",
   "Legacy (Talented) dai 25/45/60 livelli (wowforeverguides 🟡); Thrill of Adventure e The Quick and the Dead consigliati (ConquestCapped).",
   "★ Al lancio (note Blizzard del 3 nov): Power Word: Shield si può sostituire con uno di rank uguale o più alto, Shadow Word: Death non ti fa più danno se manca, le cure di Vampiric Embrace non fanno più crit, Dark Sacrifice non rompe più il crowd control.",
-  "11 dic: i rank bassi di Power Word: Shield assorbono di più (rank 1–6 +30%, rank 7 +20%, rank 8 +15%, rank 9 +7%); il rank 10 resta uguale."
+  "11 dic: i rank bassi di Power Word: Shield assorbono di più (rank 1–6 +30%, rank 7 +20%, rank 8 +15%, rank 9 +7%); il rank 10 resta uguale.",
+  "15 dic: Soul Warding riduce del 60% il costo di Power Word: Shield (era 15%); Penance cura il doppio; Power Infusion vale anche per il Priest, e Power Word: Shield ne approfitta."
  ],
  "sources": [
   {
