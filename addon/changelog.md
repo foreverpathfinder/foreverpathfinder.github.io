@@ -1,6 +1,7 @@
-### 1.10.41
+### 1.10.42
 
 - Warrior, Paladin, Priest and Shaman: talents and class tips updated for the December 15 changes. Spearing Strike now gives 15 Rage, Mortal Strike hits for 150% weapon damage, Enrage also triggers on critical hits you take, and Iron Will is now 3 ranks. Holy Shock and Penance heal twice as much. Oath of Light no longer costs mana, Soul Warding makes Power Word: Shield 60% cheaper, and Riptide, Purification, Tidal Focus and Mana Tide Totem are stronger for Restoration Shamans.
+- Warlock: the guide we follow for both Warlock builds was refreshed on December 17 with no talent changes, so your builds stay the same.
 
 ### 1.10.40
 
