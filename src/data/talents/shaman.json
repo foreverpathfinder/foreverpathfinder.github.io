@@ -1,7 +1,7 @@
 {
  "cls": "shaman",
  "src": "https://foreverchanges.pro/talents/shaman",
- "fetched": "2026-12-08",
+ "fetched": "2026-12-16",
  "wfSame": true,
  "trees": [
   {
@@ -561,8 +561,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Reduces the Mana cost of your healing spells by 1% and improves your chance to hit by 1%.",
-     "rmax": "Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%."
+     "r1": "Reduces the Mana cost of your healing spells by 2% and improves your chance to hit by 1%.",
+     "rmax": "Reduces the Mana cost of your healing spells by 10% and improves your chance to hit by 5%."
     },
     "mindfulness": {
      "index": 2,
@@ -701,8 +701,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "10 Mana · Instant · 5 min cooldown",
-     "r1": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards.",
-     "rmax": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards."
+     "r1": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 110 mana every 3 seconds to group members within 30 yards.",
+     "rmax": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 110 mana every 3 seconds to group members within 30 yards."
     },
     "healing-way": {
      "index": 12,
@@ -741,10 +741,10 @@
      "max": 5,
      "needs": 25,
      "req": "",
-     "flag": "",
+     "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Increases the effectiveness of your healing spells by 2%.",
-     "rmax": "Increases the effectiveness of your healing spells by 10%."
+     "r1": "Increases the effectiveness of your healing spells by 2% and reduces the cast time of Healing Wave and Chain Heal by 0.1 sec.",
+     "rmax": "Increases the effectiveness of your healing spells by 10% and reduces the cast time of Healing Wave and Chain Heal by 0.5 sec."
     },
     "riptide": {
      "index": 15,
@@ -756,9 +756,9 @@
      "needs": 30,
      "req": "healing-way",
      "flag": "New in Forever",
-     "cost": "150 Mana · 40 yd range · Instant · 12 sec cooldown",
-     "r1": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",
-     "rmax": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%."
+     "cost": "150 Mana · 40 yd range · Instant · 8 sec cooldown",
+     "r1": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",
+     "rmax": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%."
     }
    },
    "link": [

@@ -1,8 +1,8 @@
 {
  "cls": "warrior",
  "src": "https://foreverchanges.pro/talents/warrior",
- "fetched": "2026-11-14",
- "wfSame": true,
+ "fetched": "2026-12-16",
+ "wfSame": false,
  "trees": [
   {
    "key": "arms",
@@ -130,9 +130,9 @@
      "needs": 15,
      "req": "",
      "flag": "New in Forever",
-     "cost": "15 Rage · Melee range · Instant · 20 sec cooldown",
-     "r1": "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted.",
-     "rmax": "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
+     "cost": "Melee range · Instant · 15 sec cooldown",
+     "r1": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted.",
+     "rmax": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted."
     },
     "two-handed-weapon-specialization": {
      "index": 9,
@@ -241,10 +241,10 @@
      "max": 1,
      "needs": 30,
      "req": "sweeping-strikes",
-     "flag": "",
+     "flag": "Changed from Classic",
      "cost": "30 Rage · Melee range · Instant · 6 sec cooldown",
-     "r1": "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
-     "rmax": "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
+     "r1": "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+     "rmax": "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
     }
    }
   },
@@ -361,8 +361,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Gives you a 30% chance to deal 2% increased Physical damage for 12 sec after being the victim of any damaging attack.",
-     "rmax": "Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack."
+     "r1": "Gives you a 30% chance to deal 2% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 5% increased Physical damage after being the victim of a Critical Strike. Lasts 12 sec.",
+     "rmax": "Gives you a 30% chance to deal 10% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 25% increased Physical damage after being the victim of a Critical Strike. Lasts 12 sec."
     },
     "dual-wield-specialization": {
      "index": 8,
@@ -567,12 +567,12 @@
      "icon": "spell_magic_magearmor",
      "row": 1,
      "col": 3,
-     "max": 5,
+     "max": 3,
      "needs": 0,
      "req": "",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "Reduces the duration of Stun and Fear effects inflicted on you by 3%.",
+     "r1": "Reduces the duration of Stun and Fear effects inflicted on you by 5%.",
      "rmax": "Reduces the duration of Stun and Fear effects inflicted on you by 15%."
     },
     "anticipation": {

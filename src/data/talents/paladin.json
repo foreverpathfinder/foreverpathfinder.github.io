@@ -1,7 +1,7 @@
 {
  "cls": "paladin",
  "src": "https://foreverchanges.pro/talents/paladin",
- "fetched": "2026-12-08",
+ "fetched": "2026-12-16",
  "wfSame": true,
  "trees": [
   {
@@ -117,8 +117,8 @@
      "req": "reverence",
      "flag": "Changed from Classic",
      "cost": "",
-     "r1": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell.",
-     "rmax": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell."
+     "r1": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 70% of the base cost of the spell.",
+     "rmax": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 70% of the base cost of the spell."
     },
     "holy-conduit": {
      "index": 8,
@@ -159,8 +159,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec.",
-     "rmax": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1.0 sec."
+     "r1": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by 0.5 sec for 15 sec.",
+     "rmax": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by 1.0 sec for 15 sec."
     },
     "oath-of-light": {
      "index": 11,
@@ -172,7 +172,7 @@
      "needs": 15,
      "req": "",
      "flag": "New in Forever",
-     "cost": "8% of base mana · 40 yd range · Instant",
+     "cost": "40 yd range · Instant",
      "r1": "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time.",
      "rmax": "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
     },
@@ -201,8 +201,8 @@
      "req": "",
      "flag": "Changed from Classic",
      "cost": "160 Mana · 20 yd range · Instant · 10 sec cooldown",
-     "r1": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally.",
-     "rmax": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally."
+     "r1": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 264 to 284 healing to an ally.",
+     "rmax": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 264 to 284 healing to an ally."
     },
     "boundless-light": {
      "index": 14,
@@ -242,7 +242,7 @@
      "needs": 30,
      "req": "holy-shock",
      "flag": "New in Forever",
-     "cost": "730 Mana · 40 yd range · 1.5 sec cast · 6 sec cooldown",
+     "cost": "585 Mana · 40 yd range · 1.5 sec cast · 6 sec cooldown",
      "r1": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 326 to 344. Only one Vigil per Paladin may be active in each party.",
      "rmax": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 326 to 344. Only one Vigil per Paladin may be active in each party."
     }

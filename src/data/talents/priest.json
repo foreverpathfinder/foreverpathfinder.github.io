@@ -1,7 +1,7 @@
 {
  "cls": "priest",
  "src": "https://foreverchanges.pro/talents/priest",
- "fetched": "2026-12-08",
+ "fetched": "2026-12-16",
  "wfSame": true,
  "trees": [
   {
@@ -201,8 +201,8 @@
      "req": "improved-power-word-shield",
      "flag": "New in Forever",
      "cost": "",
-     "r1": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%.",
-     "rmax": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."
+     "r1": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60%.",
+     "rmax": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60%."
     },
     "penance": {
      "index": 14,
@@ -215,8 +215,8 @@
      "req": "",
      "flag": "New in Forever",
      "cost": "150 Mana · 36 yd range · Channeled · 12 sec cooldown",
-     "r1": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec.",
-     "rmax": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec."
+     "r1": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 260 healing to an ally, instantly and every 1 sec for 2 sec.",
+     "rmax": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 260 healing to an ally, instantly and every 1 sec for 2 sec."
     },
     "renewed-hope": {
      "index": 15,
@@ -257,8 +257,8 @@
      "req": "penance",
      "flag": "Changed from Classic",
      "cost": "20% of base mana · 30 yd range · Instant · 3 min cooldown",
-     "r1": "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.",
-     "rmax": "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."
+     "r1": "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec.",
+     "rmax": "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec."
     }
    },
    "link": [

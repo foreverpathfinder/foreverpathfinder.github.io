@@ -1,3 +1,7 @@
+### 1.10.41
+
+- Warrior, Paladin, Priest and Shaman: talents and class tips updated for the December 15 changes. Spearing Strike now gives 15 Rage, Mortal Strike hits for 150% weapon damage, Enrage also triggers on critical hits you take, and Iron Will is now 3 ranks. Holy Shock and Penance heal twice as much. Oath of Light no longer costs mana, Soul Warding makes Power Word: Shield 60% cheaper, and Riptide, Purification, Tidal Focus and Mana Tide Totem are stronger for Restoration Shamans.
+
 ### 1.10.40
 
 - Mage, Priest and Warlock: the class tips now include the December 11 hotfix. Low ranks of Ice Barrier, Mana Shield, Fire Ward, Frost Ward and Power Word: Shield absorb more, and low ranks of Drain Life hit harder. The Mage talent tooltips show the new Ice Barrier value and the Winter's Chill change.
